@@ -157,6 +157,36 @@
   details.gKural summary{cursor:pointer;font-weight:bold}
   details.gKural ul{margin:6px 0 0;padding-left:18px;line-height:1.5}
 
+  /* ata'nın masası */
+  .ataKart{border-color:#e30a17;background:linear-gradient(180deg,rgba(70,6,10,.94),rgba(20,3,5,.96));box-shadow:0 0 0 4px rgba(227,10,23,.18),0 10px 30px rgba(0,0,0,.55)}
+  .ataKart h2{color:#fff;letter-spacing:3px}
+  .ataSahne{position:relative;width:100%;max-width:520px;margin:4px auto 0;aspect-ratio:360/240}
+  .ataSahne svg{position:absolute;inset:0;width:100%;height:100%}
+  .cerceveIc{position:absolute;left:43.6%;top:15.4%;width:18.3%;height:40%;overflow:hidden;background:#140406;display:flex;align-items:center;justify-content:center}
+  .cerceveIc img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.25) contrast(1.05)}
+  .cerceveIc .yedek{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4%;width:100%;height:100%;color:#f3e3c3;
+    font:bold clamp(6px,1.9vw,10px)/1.15 Georgia,serif;text-align:center;letter-spacing:.5px}
+  .cerceveIc.fotoYok img{display:none}
+  .cerceveIc.fotoYok .yedek{display:flex}
+  .cerceveIc .yedek svg{position:static;width:78%;height:auto}
+  .rezerve{display:inline-block;margin:10px 0 4px;padding:6px 14px;border:1.5px solid #c9962a;border-radius:6px;background:rgba(0,0,0,.35);
+    font:italic clamp(14px,3.9vw,18px) Georgia,serif;color:#f3dcc0}
+  .ataYazi{font-size:14px;opacity:.85;margin:6px 0 10px;line-height:1.5}
+  .ataSoz{min-height:64px;font:italic clamp(15px,4vw,19px)/1.45 Georgia,serif;color:#fff;padding:4px 6px;transition:opacity .6s}
+  .ataSoz small{display:block;font:bold 11px Arial,sans-serif;letter-spacing:2px;color:#e8a0a0;margin-top:4px;font-style:normal}
+  .ataKart button{background:linear-gradient(180deg,#ff6b6b,#e30a17 55%,#a0000c);color:#fff;box-shadow:0 5px 0 #5a0006,0 8px 18px rgba(0,0,0,.45);margin-top:6px}
+  .karanfilSay{font-size:13px;opacity:.8;margin-top:8px}
+  .ozelBant{position:relative;z-index:7;display:none;padding:9px 12px;font:bold clamp(13px,3.6vw,16px) Arial,sans-serif;letter-spacing:.5px}
+  .ozelBant.ac{display:block}
+  .ozelBant.bayram{background:#e30a17;color:#fff}
+  .ozelBant.yas{background:#000;color:#f3e3c3;border-bottom:1px solid #444}
+  .perde.saygiPerde{background:#000;flex-direction:column;z-index:20}
+  .saygiPerde .saat{font:bold clamp(54px,18vw,96px)/1 Georgia,serif;color:#f3e3c3;letter-spacing:4px}
+  .saygiPerde .bas2{font:bold clamp(18px,5vw,24px) Arial,sans-serif;color:#fff;letter-spacing:3px;margin:12px 0 6px}
+  .saygiPerde .alt4{font:italic 16px Georgia,serif;color:#ccc;max-width:360px;line-height:1.5}
+  .saygiPerde .geri{font:bold 22px Arial,sans-serif;color:#e30a17;margin:18px 0}
+  .saygiPerde button{background:rgba(255,255,255,.1);color:#ddd;box-shadow:none;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:8px 16px}
+
   /* seri kartı */
   .seriKart{border-color:var(--seri);box-shadow:0 0 0 4px rgba(255,122,26,.18),0 10px 30px rgba(0,0,0,.5)}
   .seriKart h2{color:#ffb070}
@@ -369,7 +399,17 @@
   <button id="seriDevam">DEVAM ET</button>
 </div>
 
+<!-- 10 kasım saygı duruşu -->
+<div class="perde saygiPerde" id="saygiPerde">
+  <div class="saat">09.05</div>
+  <div class="bas2">SAYGI DURUŞU</div>
+  <div class="alt4">10 Kasım 1938. Seni unutmadık, unutmayacağız.<br>Çay ocağı bir dakika susuyor.</div>
+  <div class="geri" id="saygiGeri">60</div>
+  <button id="saygiKapat">Kapat</button>
+</div>
+
 <div class="bant" id="bant"><b>SON DAKİKA</b><div><span id="bantYazi"></span></div></div>
+<div class="ozelBant" id="ozelBant"></div>
 
 <div class="hud">
   <div class="hud-ust">
@@ -447,6 +487,85 @@
         <li>Kesin doğrulama yok: bu defter onur sözüne dayanır. Çay meclisi sana güveniyor.</li>
       </ul>
     </details>
+  </div>
+
+  <!-- ata'nın masası -->
+  <div class="kart ataKart" id="ataKart">
+    <h2>🇹🇷 ATA'NIN MASASI</h2>
+    <div class="ataSahne">
+      <svg viewBox="0 0 360 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0a0c"/><stop offset="1" stop-color="#22060a"/></linearGradient>
+          <linearGradient id="ahsap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b3a16"/><stop offset=".5" stop-color="#9a5a26"/><stop offset="1" stop-color="#6b3a16"/></linearGradient>
+          <clipPath id="ataBardak"><path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"/></clipPath>
+          <g id="karanfil">
+            <path d="M0,0 C2,8 -2,16 1,24" stroke="#2f7a2a" stroke-width="1.6" fill="none" transform="rotate(-70)"/>
+            <circle cx="-3" cy="-2" r="3.2" fill="#c4000f"/><circle cx="2" cy="-3" r="3" fill="#e30a17"/><circle cx="0" cy="1" r="3" fill="#a0000c"/><circle cx="3" cy="1.5" r="2.4" fill="#ff3b3b"/>
+          </g>
+        </defs>
+        <rect width="360" height="152" fill="url(#duvar)"/>
+        <rect y="150" width="360" height="90" fill="#16040a"/>
+        <!-- 09.05'te duran saat -->
+        <circle cx="45" cy="45" r="22" fill="#f3e3c3" stroke="#c9962a" stroke-width="3"/>
+        <g stroke="#3a1a05" stroke-width="1.2">
+          <line x1="45" y1="26" x2="45" y2="29"/><line x1="64" y1="45" x2="61" y2="45"/><line x1="45" y1="64" x2="45" y2="61"/><line x1="26" y1="45" x2="29" y2="45"/>
+        </g>
+        <line x1="45" y1="45" x2="35" y2="44.6" stroke="#1a0a02" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="45" y1="45" x2="52.5" y2="32" stroke="#1a0a02" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="45" cy="45" r="1.8" fill="#1a0a02"/>
+        <text x="45" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e8c9a0">09.05</text>
+        <!-- duvarda bayrak -->
+        <g transform="translate(292,18)">
+          <rect width="48" height="32" fill="#e30a17"/>
+          <circle cx="17" cy="16" r="8" fill="#fff"/><circle cx="19" cy="16" r="6.4" fill="#e30a17"/>
+          <polygon points="26.5,16 31.4,14.4 31.4,11.2 34.4,15.2 39.2,14 36.2,16 39.2,18 34.4,16.8 31.4,20.8 31.4,17.6" fill="#fff"/>
+        </g>
+        <!-- boş sandalye -->
+        <g fill="#5a2e10" stroke="#3a1a06" stroke-width="1">
+          <rect x="18" y="100" width="6" height="110" rx="2"/><rect x="58" y="100" width="6" height="110" rx="2"/>
+          <rect x="18" y="108" width="46" height="6" rx="2"/><rect x="18" y="124" width="46" height="5" rx="2"/>
+          <polygon points="12,168 70,168 76,178 6,178"/>
+          <rect x="8" y="178" width="5" height="40"/><rect x="69" y="178" width="5" height="40"/>
+        </g>
+        <!-- masa -->
+        <polygon points="95,150 330,150 346,166 80,166" fill="url(#ahsap)"/>
+        <rect x="80" y="166" width="266" height="8" fill="#5a2e10"/>
+        <rect x="90" y="174" width="8" height="62" fill="#4a2408"/><rect x="328" y="174" width="8" height="62" fill="#4a2408"/>
+        <!-- çerçeve (fotoğraf HTML katmanında) -->
+        <polygon points="160,140 225,140 232,152 153,152" fill="#2a1206" opacity=".55"/>
+        <rect x="150" y="30" width="80" height="110" rx="3" fill="#1a0a04" stroke="#c9962a" stroke-width="5"/>
+        <g id="yasKurdele" style="display:none"><path d="M196,30 L230,30 L230,64 Z" fill="#000"/><path d="M214,30 L230,46" stroke="#333" stroke-width="2"/></g>
+        <!-- rezerve kartı -->
+        <polygon points="96,148 136,148 132,126 100,126" fill="#f3e3c3" stroke="#c9962a" stroke-width="1.5"/>
+        <text x="116" y="141" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="7.5" fill="#7a0a10">REZERVE</text>
+        <!-- hiç soğumayan çay -->
+        <g class="buhar" style="opacity:1">
+          <path d="M260,78 C254,70 266,64 260,56" style="stroke:rgba(255,255,255,.55);stroke-width:2"/>
+          <path d="M268,76 C262,68 274,62 268,54" style="stroke:rgba(255,255,255,.55);stroke-width:2;animation-delay:1.2s"/>
+        </g>
+        <ellipse cx="264" cy="153" rx="30" ry="5.5" fill="#c9962a"/>
+        <g transform="translate(222,72) scale(.42)">
+          <g clip-path="url(#ataBardak)"><rect x="40" y="52" width="120" height="170" fill="#b23a12"/><rect x="40" y="52" width="40" height="170" fill="#d9531a" opacity=".6"/></g>
+          <path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.8)" stroke-width="4"/>
+          <path d="M58,40 L142,40" stroke="#f5c542" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <rect x="300" y="143" width="8" height="8" rx="1" fill="#fff"/><rect x="310" y="145" width="8" height="7" rx="1" fill="#f3f3f3"/>
+        <!-- bırakılan karanfiller -->
+        <g id="karanfiller"></g>
+      </svg>
+      <div class="cerceveIc" id="cerceveIc">
+        <img id="ataFoto" alt="Mustafa Kemal Atatürk">
+        <div class="yedek">
+          <svg viewBox="0 0 48 32"><rect width="48" height="32" fill="#e30a17"/><circle cx="17" cy="16" r="8" fill="#fff"/><circle cx="19" cy="16" r="6.4" fill="#e30a17"/><polygon points="26.5,16 31.4,14.4 31.4,11.2 34.4,15.2 39.2,14 36.2,16 39.2,18 34.4,16.8 31.4,20.8 31.4,17.6" fill="#fff"/></svg>
+          <span>MUSTAFA<br>KEMAL<br>ATATÜRK</span><span style="opacity:.75">1881 – 1938</span>
+        </div>
+      </div>
+    </div>
+    <div class="rezerve">“Bu masa sonsuza kadar rezervedir.”</div>
+    <div class="ataYazi">Çaycı abi her sabah ilk çayı bu masaya koyar. Bardak hiç boşalmaz, çay hiç soğumaz, sandalye hiç boş sayılmaz. Duvardaki saat 09.05'te durdu.</div>
+    <div class="ataSoz" id="ataSoz"></div>
+    <button id="karanfilBtn">🌹 Masaya bir karanfil bırak</button>
+    <div class="karanfilSay" id="karanfilSay"></div>
   </div>
 
   <!-- seri -->
@@ -552,6 +671,7 @@ const VARSAYILAN = {
   basarim:{}, ses:true, sayac:{},
   seri:0, enSeri:0, seriSon:"", seriGunler:{}, hedef:3, kaybetti:false, soz:null, sozTamam:0, sozBozulan:0, enSoz:0,
   gun:null, sandikSayisi:0, gorevToplam:0, ilkGun:"", ziyaret:0,
+  karanfil:0, karanfilSon:"", saygiGun:"",
   gercekToplam:0, gercekGunEn:0, gercekGunler:{}, gercekSon:0, kartlar:[], sozKullanilan:[], enSonZaman:0
 };
 let S = Object.assign({}, VARSAYILAN, oku(ANAHTAR, {}));
@@ -1287,6 +1407,127 @@ function albumCiz(){
 }
 const kartSay = tur => KARTLAR.filter(k => k[3] === tur && S.kartlar.includes(k[0])).length;
 
+/* ================= ATA'NIN MASASI ================= */
+// Fotoğraf: depoya "ataturk.jpg" adıyla yüklenen dosya. Yoksa çerçevede bayrak görünür.
+(function(){
+  const img = $("ataFoto"), kutu = $("cerceveIc");
+  kutu.classList.add("fotoYok");
+  img.onload = () => kutu.classList.remove("fotoYok");
+  img.onerror = () => kutu.classList.add("fotoYok");
+  img.src = "ataturk.jpg";
+})();
+const ataSozleri = [
+  ["Yurtta sulh, cihanda sulh.", ""],
+  ["Hayatta en hakiki mürşit ilimdir.", ""],
+  ["Egemenlik kayıtsız şartsız milletindir.", ""],
+  ["Ne mutlu Türk'üm diyene!", "10. Yıl Nutku, 1933"],
+  ["Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır.", ""],
+  ["Ey Türk gençliği! Birinci vazifen, Türk istiklâlini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.", "Gençliğe Hitabe, 1927"],
+  ["Muhtaç olduğun kudret, damarlarındaki asil kanda mevcuttur.", "Gençliğe Hitabe, 1927"],
+  ["Cumhuriyet, fikren, ilmen ve bedenen kuvvetli ve yüksek seciyeli nesiller ister.", ""],
+  ["Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir.", ""],
+  ["Öğretmenler! Yeni nesil sizin eseriniz olacaktır.", ""]
+];
+let ataSozNo = Math.floor(Math.random() * ataSozleri.length);
+function ataSozGoster(){
+  const k = $("ataSoz"), [soz, kaynak] = ataSozleri[ataSozNo % ataSozleri.length];
+  k.style.opacity = 0;
+  setTimeout(() => { k.innerHTML = "“" + soz + "”<small>— MUSTAFA KEMAL ATATÜRK" + (kaynak ? " · " + kaynak.toLocaleUpperCase("tr") : "") + "</small>"; k.style.opacity = 1; }, 600);
+  ataSozNo++;
+}
+ataSozGoster(); setInterval(ataSozGoster, 9000);
+const karanfilYerleri = [[122,157,-8],[186,156,6],[146,160,-3],[208,159,10],[104,161,4],[230,158,-12],[170,161,2],[292,158,-6],[248,160,8],[316,160,-2]];
+function ataCiz(){
+  const n = Math.min(S.karanfil, karanfilYerleri.length);
+  let h = "";
+  for (let i = 0; i < n; i++){ const [x, y, r] = karanfilYerleri[i]; h += '<use href="#karanfil" transform="translate(' + x + ',' + y + ') rotate(' + r + ')"/>'; }
+  if ($("karanfiller").innerHTML !== h) $("karanfiller").innerHTML = h;
+  const bugunBirakti = S.karanfilSon === bugun();
+  $("karanfilBtn").disabled = bugunBirakti;
+  $("karanfilBtn").textContent = bugunBirakti ? "🌹 Bugünkü karanfilin masada" : "🌹 Masaya bir karanfil bırak";
+  $("karanfilSay").textContent = S.karanfil
+    ? "Bu masaya bugüne kadar " + S.karanfil + " karanfil bırakıldı. Her gün bir karanfil bırakılabilir."
+    : "Her gün bir karanfil bırakılabilir.";
+}
+$("karanfilBtn").addEventListener("click", () => {
+  if (S.karanfilSon === bugun()) return;
+  S.karanfil++; S.karanfilSon = bugun();
+  [523,659,784].forEach((f,i)=>setTimeout(()=>tin(f,.9,.08,"sine"),i*220));
+  abi("Karanfilini Ata'nın masasına koydum abi. Çayını da tazeledim.");
+  ataCiz(); kaydet();
+});
+
+/* ----- özel günler ----- */
+const OZEL_GUNLER = {
+  "4-23":  ["bayram", "🇹🇷 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!"],
+  "5-19":  ["bayram", "🇹🇷 19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı kutlu olsun!"],
+  "8-30":  ["bayram", "🇹🇷 30 Ağustos Zafer Bayramı kutlu olsun!"],
+  "10-29": ["bayram", "🇹🇷 29 Ekim Cumhuriyet Bayramı kutlu olsun! Çay ocağı bugün bayraklarla süslendi."],
+  "11-10": ["yas",    "🖤 10 Kasım 1938 · Seni unutmadık, unutmayacağız. Çay ocağı saat 09.05'te bir dakika susacak."]
+};
+const bayrakSvg = '<svg viewBox="0 0 48 32" width="100%"><rect width="48" height="32" fill="#e30a17"/><circle cx="17" cy="16" r="8" fill="#fff"/><circle cx="19" cy="16" r="6.4" fill="#e30a17"/><polygon points="26.5,16 31.4,14.4 31.4,11.2 34.4,15.2 39.2,14 36.2,16 39.2,18 34.4,16.8 31.4,20.8 31.4,17.6" fill="#fff"/></svg>';
+function bayrakYagdir(adet){
+  for (let i = 0; i < adet; i++){
+    const d = document.createElement("div");
+    d.className = "yagmur";
+    d.style.width = (26 + Math.random()*30) + "px"; d.style.left = (Math.random()*100) + "vw";
+    d.style.setProperty("--r", (Math.random()*120 - 60) + "deg");
+    d.style.animationDuration = (3 + Math.random()*3) + "s"; d.style.animationDelay = (Math.random()*1.5) + "s";
+    d.innerHTML = bayrakSvg;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 8000);
+  }
+}
+function ozelGun(){
+  const d = new Date();
+  return OZEL_GUNLER[(d.getMonth()+1) + "-" + d.getDate()] || null;
+}
+function ozelGunUygula(acilis){
+  const o = ozelGun(), b = $("ozelBant");
+  if (!o){ b.className = "ozelBant"; $("yasKurdele").style.display = "none"; return; }
+  b.className = "ozelBant ac " + o[0]; b.textContent = o[1];
+  $("yasKurdele").style.display = o[0] === "yas" ? "" : "none";
+  if (acilis && o[0] === "bayram") setTimeout(() => bayrakYagdir(40), 600);
+  if (o[0] === "yas") $("bantYazi").textContent = "Bugün 10 Kasım. Çay ocağı saat 09.05'te bir dakika susacak.   ✦   Ata'nın masasına bugün karanfil bırakmayı unutma.";
+}
+/* ----- 10 Kasım 09.05 saygı duruşu ----- */
+let saygiZaman = null, siren = null;
+function sirenCal(sure){
+  const a = ctx(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = "sine";
+  const t0 = a.currentTime;
+  for (let t = 0; t < sure; t += 6){
+    o.frequency.setValueAtTime(420, t0 + t);
+    o.frequency.linearRampToValueAtTime(720, t0 + t + 3);
+    o.frequency.linearRampToValueAtTime(420, t0 + t + 6);
+  }
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(.12, t0 + 1.5);
+  g.gain.setValueAtTime(.12, t0 + sure - 2);
+  g.gain.exponentialRampToValueAtTime(.0001, t0 + sure);
+  o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + sure + .1);
+  siren = o;
+}
+function saygiBaslat(){
+  S.saygiGun = bugun(); kaydet();
+  $("saygiPerde").classList.add("ac");
+  let kalan = 60; $("saygiGeri").textContent = kalan;
+  sirenCal(60);
+  clearInterval(saygiZaman);
+  saygiZaman = setInterval(() => { kalan--; $("saygiGeri").textContent = kalan; if (kalan <= 0) saygiBitir(); }, 1000);
+}
+function saygiBitir(){
+  clearInterval(saygiZaman);
+  try{ if (siren) siren.stop(); }catch(e){}
+  $("saygiPerde").classList.remove("ac");
+  abi("Seni unutmadık Atam. Masan hep hazır, çayın hep sıcak.");
+}
+$("saygiKapat").addEventListener("click", saygiBitir);
+function saygiKontrol(){
+  const d = new Date();
+  if (d.getMonth() === 10 && d.getDate() === 10 && d.getHours() === 9 && d.getMinutes() === 5 && S.saygiGun !== bugun()) saygiBaslat();
+}
+
 /* ================= gizli altın semaver ================= */
 function altinAyarla(acik){ altinModu = acik; document.body.classList.toggle("altin-modu", acik); if (acik) boya("altin"); else demUygula(); }
 let baslikTik = 0, baslikZaman = 0;
@@ -1498,7 +1739,7 @@ function ciz(){
   $("hedefYazi").textContent = "Bugün: " + g.bardak + " / " + S.hedef + " bardak" + (yandi ? " ✅" : "");
   sozCiz();
   $("termosBilgi").textContent = "Termosların: " + S.termos + "/" + MAX_TERMOS + " · En uzun seri: " + S.enSeri + " gün";
-  gercekCiz(); gorevCiz(); dukkanCiz(); albumCiz(); basarimCiz();
+  gercekCiz(); ataCiz(); gorevCiz(); dukkanCiz(); albumCiz(); basarimCiz();
   $("istat").innerHTML = [
     [S.gercekToplam, "gerçek çay"], [S.bardak, "oyun bardağı"], [S.enSeri + " gün", "en uzun seri"],
     [bicim(S.xp), "toplam XP"], [S.kartlar.length + "/" + KARTLAR.length, "çay kartı"], [Object.keys(S.basarim).length + "/" + (V.length + G.length), "başarım"]
@@ -1520,6 +1761,7 @@ let tik = 0, sonGun = bugun(); const oturumBas = Date.now();
 setInterval(() => {
   if (bugun() !== sonGun){ sonGun = bugun(); seriKontrol(false); gunluk(); ciz(); kaydet(); }
   if (Date.now() - oturumBas > 30*60000) bayrak("oturum30");
+  saygiKontrol();
   const c = $("cipCift");
   if (ciftAktif()){
     const kalan = Math.ceil((S.ciftBitis - Date.now())/1000);
@@ -1541,12 +1783,16 @@ setInterval(() => {
   yudumlariCiz();
   kontrol(); basarimHazir = true;
   ciz(); kaydet();
-  if (saatGeriMi()) abi("Abi telefonun saati geri alınmış gibi duruyor. Gerçek çay defteri saat düzelene kadar kilitli.");
+  ozelGunUygula(true); saygiKontrol();
+  const og = ozelGun();
+  if (og && og[0] === "yas") abi("Bugün 10 Kasım abi. Ata'nın masasına çayını koydum. Saat 09.05'te hep birlikte susacağız.");
+  else if (og) abi("Bayramın kutlu olsun abi! Bugün çaylar bayram çayı, bayraklar asıldı.");
+  else if (saatGeriMi()) abi("Abi telefonun saati geri alınmış gibi duruyor. Gerçek çay defteri saat düzelene kadar kilitli.");
   else if (!S.toplamYudum) abi("Hoş geldin " + ISIM + " abi! Bardağa dokun, iç. Gerçekten çay içersen aşağıdaki deftere yaz, ödülü büyük.");
   else if (!g.gercek) abi("Hoş geldin abi! Bugün gerçek bir çay içtin mi? Deftere yazmayı unutma.");
   else if (!bugunYandiMi()) abi("Hoş geldin abi! Bugün " + (S.hedef - Math.min(g.bardak, S.hedef)) + " bardak daha içersen serin yanar.");
   else abi("Bugünkü hedef tamam abi, ama bir çay daha kimseye zarar vermez.");
-  setTimeout(() => yagdir(18), 400);
+  if (!og || og[0] !== "yas") setTimeout(() => yagdir(18), 400);
 })();
 </script>
 </body>
