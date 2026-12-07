@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>☕ YÜCE ÇAY İMPARATORLUĞU ☕</title>
+<title>🫖 YÜCE ÇAY İMPARATORLUĞU 🫖</title>
 <style>
   :root{
     --altin:#f5c542; --altin2:#fff1a8; --cay:#b23a12; --cay2:#e0631d;
@@ -144,15 +144,15 @@
   .ayar .demAd{font-size:clamp(18px,4.6vw,23px);color:var(--altin);font-weight:bold}
   .ayar .demYorum{font-size:14px;font-style:italic;opacity:.85;min-height:20px}
 
-  /* oralet köşesi */
-  .oralet{border-color:#ff8c1a;background:linear-gradient(180deg,rgba(120,50,0,.85),rgba(40,12,0,.92));
-    box-shadow:0 0 0 4px rgba(255,140,26,.18),0 10px 30px rgba(0,0,0,.5)}
-  .oralet h2{color:#ffb347;margin:2px 0 6px;font-size:clamp(19px,5vw,26px)}
-  .oralet p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
-  .oralet button{background:linear-gradient(180deg,#ffe0b0,#ff9d2e 55%,#d06a00);box-shadow:0 5px 0 #7a3a00,0 8px 18px rgba(0,0,0,.45)}
+  /* kahve köşesi */
+  .kahve{border-color:#c08a5a;background:linear-gradient(180deg,rgba(60,32,14,.92),rgba(20,10,4,.95));
+    box-shadow:0 0 0 4px rgba(192,138,90,.2),0 10px 30px rgba(0,0,0,.5)}
+  .kahve h2{color:#e8c39e;margin:2px 0 6px;font-size:clamp(19px,5vw,26px)}
+  .kahve p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
+  .kahve button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
   .ihanet{font-size:13px;opacity:.8;margin-top:8px}
-  body.oralet-modu .hale{background:radial-gradient(circle,rgba(255,150,40,.55),transparent 65%)}
-  body.oralet-modu .isinlar{background:repeating-conic-gradient(rgba(255,140,26,.16) 0deg 7deg,transparent 7deg 18deg)}
+  body.kahve-modu .hale{background:radial-gradient(circle,rgba(190,130,80,.5),transparent 65%)}
+  body.kahve-modu .isinlar{background:repeating-conic-gradient(rgba(190,130,80,.16) 0deg 7deg,transparent 7deg 18deg)}
 
   /* sertifika */
   .sertifika{
@@ -266,12 +266,12 @@
 
   <div class="kehanet" id="kehanet">Demlik konuşmak için bekliyor…</div>
 
-  <div class="kart oralet">
-    <h2>🍊 ORALET KÖŞESİ</h2>
-    <p>Çayın turuncu, asi, toz hâlindeki kuzeni.<br>
-    Çay ocağının gizli kahramanı. Kışın en soğuk gününün ilacı.<br>
+  <div class="kart kahve">
+    <h2>☕ KAHVE KÖŞESİ</h2>
+    <p>Çayın ezelî rakibi. Kırk yıl hatırı olduğunu iddia eden siyah sıvı.<br>
+    Fincanı küçük, egosu büyük. Telvesinde kendini anlatır.<br>
     İmparatorluk ona resmî olarak <b>“tolerans gösterilen içecek”</b> statüsü vermiştir.</p>
-    <button id="oraletBtn">🍊 Oralete Geç</button>
+    <button id="kahveBtn">☕ Kahveye Geç</button>
     <div class="ihanet" id="ihanet"></div>
   </div>
 
@@ -336,10 +336,11 @@ const haberler = [
   "Araştırma: 'Son çay' cümlesi 40 yıldır yalan söylüyor",
   "Çay ocağındaki abi 3 saniyede 48 bardak doldurarak dünya rekoru kırdı",
   "Bilim dünyası doğruladı: evrenin gerçek rengi tavşan kanı",
-  "Oralet, çay ocaklarında 'turuncu tehdit' olarak sınıflandırıldı",
-  "Kış geldi: oralet satışları %400 arttı, çay lobisi endişeli",
-  "Çaycı abi itiraf etti: 'Bazen ben de gizlice oralet içiyorum'",
-  "Yüce Çay Meclisi toplandı, gündem: oralete vize verilsin mi?"
+  "Kahve, çay ocaklarında 'siyah tehdit' olarak sınıflandırıldı",
+  "Şehirde yeni kahveci açıldı, çay lobisi olağanüstü toplandı",
+  "Çaycı abi itiraf etti: 'Bazen ben de gizlice kahve içiyorum'",
+  "Yüce Çay Meclisi toplandı, gündem: kahveye vize verilsin mi?",
+  "Kırk yıl hatır meselesi mahkemelik oldu: çay, kahveden hatır alacağını istiyor"
 ];
 $("bantYazi").textContent = haberler.join("   ✦   ");
 
@@ -410,12 +411,12 @@ function guncelle(){
   $("sertKim").textContent = ISIM || "Çay Efendisi";
   $("sertSayi").textContent = sayi;
   $("sertUnvan").textContent = "“" + rutbeler[i][1] + "”";
-  $("ihanet").textContent = oraletSayi
-    ? "Kayıtlı oralet ihaneti: " + oraletSayi + (oraletSayi > 9 ? " (artık sen bir oralet casususun)" : "")
-    : "Kayıtlı oralet ihaneti: 0 (sicilin temiz)";
+  $("ihanet").textContent = kahveSayi
+    ? "Kayıtlı kahve ihaneti: " + kahveSayi + (kahveSayi > 9 ? " (artık sen bir kahve casususun)" : "")
+    : "Kayıtlı kahve ihaneti: 0 (sicilin temiz)";
 }
-let oraletSayi = oku("oralet_sayi", 0);
-let oraletModu = false;
+let kahveSayi = oku("kahve_sayi", 0);
+let kahveModu = false;
 $("sertTarih").textContent = new Date().toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
 guncelle();
 
@@ -430,13 +431,13 @@ $("sahne").addEventListener("click", () => {
   $("buhar").style.opacity = 0;
   bosalt();
   sekerSayi = 0;
-  if (oraletModu){
-    oraletSayi++; yaz("oralet_sayi", oraletSayi);
+  if (kahveModu){
+    kahveSayi++; yaz("kahve_sayi", kahveSayi);
     setTimeout(() => {
       guncelle();
-      if (oraletSayi === 1) duyuru("⚠️ İHANET TESPİT EDİLDİ ⚠️");
-      else if (oraletSayi % 5 === 0) duyuru("🍊 " + oraletSayi + ". ORALET 🍊");
-      $("kehanet").textContent = "🍊 " + oraletSozleri[Math.floor(Math.random()*oraletSozleri.length)];
+      if (kahveSayi === 1) duyuru("⚠️ İHANET TESPİT EDİLDİ ⚠️");
+      else if (kahveSayi % 5 === 0) duyuru("☕ " + kahveSayi + ". KAHVE ☕");
+      $("kehanet").textContent = "☕ " + kahveSozleri[Math.floor(Math.random()*kahveSozleri.length)];
       setTimeout(() => {
         doldur(); kasik(); $("buhar").style.opacity = 1;
         setTimeout(() => { mesgul = false; }, 900);
@@ -509,7 +510,7 @@ $("kehanetBtn").addEventListener("click", () => {
 /* ---------- çay yağmuru ---------- */
 const miniBardak = renk => '<svg viewBox="0 30 200 205" width="100%"><path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z" fill="' + renk + '" stroke="#fff" stroke-width="6"/><path d="M58,40 L142,40" stroke="#f5c542" stroke-width="10"/><ellipse cx="100" cy="214" rx="86" ry="17" fill="#f5c542"/></svg>';
 function yagdir(adet){
-  const renk = oraletModu ? "#ff8c1a" : (altinModu ? "#f5c542" : "#c0461a");
+  const renk = kahveModu ? "#4a2a12" : (altinModu ? "#f5c542" : "#c0461a");
   for (let i = 0; i < adet; i++){
     const d = document.createElement("div");
     d.className = "yagmur";
@@ -541,7 +542,7 @@ const paletler = {
   tavsan: ["#7a1c05","#d9531a","#b23a12","#5e1404"],
   koyu:   ["#3d0a02","#8a2a0c","#6a1d06","#2a0601"],
   komur:  ["#120302","#2e0a04","#1f0603","#080101"],
-  oralet: ["#d65a00","#ffb347","#ff8c1a","#b84a00"],
+  kahve:  ["#1a0d04","#6b3f1d","#3d2210","#0f0702"],
   altin:  ["#8a6a00","#fff1a8","#f5c542","#7a5200"]
 };
 function boya(ad){
@@ -561,35 +562,36 @@ function demUygula(){
   const d = demler[+$("dem").value];
   $("demAd").textContent = d[1];
   $("demYorum").textContent = d[2];
-  if (!oraletModu && !altinModu) boya(d[0]);
+  if (!kahveModu && !altinModu) boya(d[0]);
 }
 $("dem").addEventListener("input", () => { demUygula(); tin(600 + (+$("dem").value)*250, .2, .15); });
 demUygula();
 
-/* ---------- oralet ---------- */
-const oraletSozleri = [
-  "Turuncu bir ihanet. Ama sıcacık.",
+/* ---------- kahve (ihanet) ---------- */
+const kahveSozleri = [
+  "Siyah bir ihanet. Ama köpüklü.",
   "Çay meclisi bunu görmedi sayacak. Bu seferlik.",
-  "Oralet içmek suç değil, sadece… şüpheli.",
-  "Portakal mı bu, kimya mı? Kimse bilmiyor. Herkes seviyor.",
+  "Kahve içmek suç değil, sadece… şüpheli.",
+  "Kırk yıl hatırı varmış. Çayın hatırı kırk bin yıl.",
+  "Telveye bakıyorum: içinde bir çay bardağı görüyorum. Pişmansın.",
   "Rize'de bir demlik sessizce ağladı.",
-  "Kışın oralet içen adamı kimse yargılayamaz.",
-  "Bu bir oralet değil, bu bir yaşam tercihi."
+  "Bir yudum kahve, yüz yudum vicdan azabı.",
+  "Bu bir kahve değil, bu bir sadakat testi. Kaybettin."
 ];
-$("oraletBtn").addEventListener("click", () => {
-  oraletModu = !oraletModu;
-  document.body.classList.toggle("oralet-modu", oraletModu);
-  if (oraletModu){
+$("kahveBtn").addEventListener("click", () => {
+  kahveModu = !kahveModu;
+  document.body.classList.toggle("kahve-modu", kahveModu);
+  if (kahveModu){
     altinModu = false;
-    boya("oralet");
-    $("oraletBtn").textContent = "☕ Çaya Dön (Tövbe Et)";
-    $("kehanet").textContent = "🍊 Oralet moduna geçtin. Bardağa dokun, turuncu günaha gir.";
+    boya("kahve");
+    $("kahveBtn").textContent = "🫖 Çaya Dön (Tövbe Et)";
+    $("kehanet").textContent = "☕ Kahve moduna geçtin. Bardağa dokun, siyah günaha gir.";
     [700,900,700,500].forEach((f,i)=>setTimeout(()=>tin(f,.25,.15),i*110));
   } else {
     demUygula();
-    $("oraletBtn").textContent = "🍊 Oralete Geç";
-    $("kehanet").textContent = "☕ Tövben kabul edildi. Yüce Çay seni affetti.";
-    duyuru("☕ TÖVBE KABUL ☕"); fanfar();
+    $("kahveBtn").textContent = "☕ Kahveye Geç";
+    $("kehanet").textContent = "🫖 Tövben kabul edildi. Yüce Çay seni affetti.";
+    duyuru("🫖 TÖVBE KABUL 🫖"); fanfar();
   }
 });
 
@@ -599,7 +601,7 @@ const cayciSozleri = [
   "İki dakika abi, demlik yeni kondu.",
   "Açık mı olsun demli mi abi?",
   "Hesaba yazdım abi, ay sonu bakarız.",
-  "Oralet mi? Bizde o yok abi… şaka şaka, var.",
+  "Kahve mi? Abi burası çay ocağı, sen iyi misin?",
   "Abi bu kaçıncı, saymayı bıraktım.",
   "Tepsiyi düşürdüm abi, beş dakika.",
   "Simit de ister misin abi? Fırından yeni geldi.",
@@ -624,7 +626,7 @@ document.querySelector("h1").addEventListener("click", () => {
     baslikTik = 0;
     altinModu = !altinModu;
     if (altinModu){
-      if (oraletModu) $("oraletBtn").click();
+      if (kahveModu) $("kahveBtn").click();
       boya("altin");
       duyuru("✨ ALTIN SEMAVER MODU ✨"); fanfar(); yagdir(70);
       $("kehanet").textContent = "✨ Gizli Altın Semaver'i buldun. Artık sıvı altın içiyorsun.";
