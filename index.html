@@ -178,6 +178,21 @@
   .hedefSec button{font-size:13px;padding:7px 10px;border-radius:12px;background:rgba(0,0,0,.35);color:#ffd9b8;box-shadow:none;border:1px solid rgba(255,122,26,.5)}
   .hedefSec button.sec{background:var(--seri);color:#2a0d00}
   .termosBilgi{font-size:13px;opacity:.85;margin-top:10px}
+  .sozBaslik{font:bold 12px Arial,sans-serif;letter-spacing:2px;color:#ffb070;margin:14px 0 6px}
+  .sozSec{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+  .sozSec button{padding:9px 4px;border-radius:14px;background:rgba(0,0,0,.35);color:#ffd9b8;box-shadow:none;border:1.5px solid rgba(255,122,26,.55);
+    display:flex;flex-direction:column;align-items:center;gap:3px;font:bold 15px Arial,sans-serif}
+  .sozSec button small{font:bold 13px Arial,sans-serif;color:#ffd84a}
+  .sozSec button:hover{border-color:var(--seri)}
+  .sozAktif{background:rgba(0,0,0,.3);border:1.5px solid var(--seri);border-radius:14px;padding:12px;text-align:left}
+  .sozAktif .ust{display:flex;align-items:center;gap:10px}
+  .sozAktif .hedefSayi{font:bold 30px/1 Arial,sans-serif;color:var(--seri);text-shadow:0 0 12px rgba(255,122,26,.6)}
+  .sozAktif b{color:#ffd0a0;font-size:16px}
+  .sozAktif .odulY{font:bold 14px Arial,sans-serif;color:#ffd84a}
+  .sozAktif .sb{height:12px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+  .sozAktif .sb div{height:100%;background:linear-gradient(90deg,#ff4d00,var(--seri),#ffd27a)}
+  .sozAktif .alt3{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.9}
+  .sozAktif button{font-size:12px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.08);color:#f0c9a0;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
 
   .gorev{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(0,0,0,.3);border-radius:12px;padding:9px 10px;margin-bottom:8px}
   .gorev .ik{font-size:24px;flex:none}
@@ -445,7 +460,8 @@
     <div class="hafta" id="haftaKart"></div>
     <div class="hedefBar"><div id="hedefBar"></div></div>
     <div class="hedefYazi" id="hedefYazi"></div>
-    <div class="hedefSec" id="hedefSec"></div>
+    <div class="sozBaslik">🎯 SERİ HEDEFİ</div>
+    <div id="sozKutu"></div>
     <div class="termosBilgi" id="termosBilgi"></div>
   </div>
 
@@ -534,7 +550,7 @@ const VARSAYILAN = {
   semaver:0, simit:0, skin:"klasik", skinler:["klasik"],
   termos:0, termosKullanilan:0, ciftBitis:0, ciftKullanilan:0, ciftBardak:0,
   basarim:{}, ses:true, sayac:{},
-  seri:0, enSeri:0, seriSon:"", seriGunler:{}, hedef:3, kaybetti:false,
+  seri:0, enSeri:0, seriSon:"", seriGunler:{}, hedef:3, kaybetti:false, soz:null, sozTamam:0, sozBozulan:0, enSoz:0,
   gun:null, sandikSayisi:0, gorevToplam:0, ilkGun:"", ziyaret:0,
   gercekToplam:0, gercekGunEn:0, gercekGunler:{}, gercekSon:0, kartlar:[], sozKullanilan:[], enSonZaman:0
 };
@@ -543,6 +559,7 @@ for (const k of ["basarim","sayac","seriGunler","gercekGunler"]) if (!S[k] || ty
 for (const k of ["skinler","kartlar","sozKullanilan","bardakDemler"]) if (!Array.isArray(S[k])) S[k] = k === "skinler" ? ["klasik"] : [];
 if (!Array.isArray(S.demBardak) || S.demBardak.length !== 4) S.demBardak = [0,0,0,0];
 if (!Array.isArray(S.enDemSeri) || S.enDemSeri.length !== 4) S.enDemSeri = [0,0,0,0];
+S.hedef = 3;  // günlük şart sabit: oyunda 3 bardak
 function kaydet(){ S.enSonZaman = Math.max(S.enSonZaman || 0, Date.now()); yaz(ANAHTAR, S); }
 const say = (k, n) => { S.sayac[k] = (S.sayac[k] || 0) + (n || 1); };
 const bayrak = k => { S.sayac[k] = 1; };
@@ -795,6 +812,10 @@ function seriKontrol(acilis){
     const eski = S.seri;
     if (eski >= 3){ bayrak("kul"); S.kaybetti = true; }
     S.seri = 0;
+    if (S.soz){
+      const sz = S.soz; S.soz = null; S.sozBozulan++;
+      setTimeout(() => tost("💔", "SERİ SÖZÜ BOZULDU", sz.gun + " günlük hedef kaçtı", "Yeni bir söz verip yeniden başlayabilirsin."), acilis ? 3800 : 2900);
+    }
     setTimeout(() => tost("💨", "SERİN SÖNDÜ", eski + " günlük seri bitti", "Bardak soğudu. Bugün yeniden başla!"), acilis ? 900 : 0);
     abi("Abi nerelerdeydin? Serin söndü, çay soğudu. Bugün baştan başlıyoruz.");
   }
@@ -807,17 +828,56 @@ function seriIlerle(){
   if (S.seri > S.enSeri) S.enSeri = S.seri;
   if (S.kaybetti && S.seri >= 3) bayrak("anka");
   if (k === S.ilkGun) bayrak("hizliBaslangic");
-  if (S.hedef === 8) bayrak("cilginHedef");
   const anahtarlar = Object.keys(S.seriGunler).sort();
   while (anahtarlar.length > 400) delete S.seriGunler[anahtarlar.shift()];
-  let altin = 1, not = "";
-  const yp = 10 * S.hedef;
-  const kilometre = {3:1, 7:2, 14:2, 30:5, 50:5, 100:10, 365:30};
-  if (kilometre[S.seri]){ altin += kilometre[S.seri]; not = S.seri + " GÜN! Kilometre taşı"; }
-  altinVer(altin); yaprakVer(yp);
-  seriKutla(not, "+" + altin + " 🪙   +" + yp + " 🍃");
-  abi(S.seri === 1 ? "Serin başladı abi! Yarın da gel, bardak sönmesin." : S.seri + " gündür buradasın abi, sana ayrı bardak ayırdım.");
+  const yp = 30;
+  yaprakVer(yp);
+  let not = "", odul = "+" + yp + " 🍃";
+  if (S.soz){
+    const ilerleme = S.seri - S.soz.bas;
+    if (ilerleme >= S.soz.gun){
+      altinVer(S.soz.odul);
+      not = "SÖZÜNÜ TUTTUN!";
+      odul = S.soz.gun + " günlük seri hedefi tamam · +" + S.soz.odul + " 🪙   +" + yp + " 🍃";
+      S.sozTamam++; if (S.soz.gun > S.enSoz) S.enSoz = S.soz.gun;
+      S.soz = null;
+      setTimeout(() => { yagdir(80); fanfar(); }, 900);
+    } else {
+      odul += "  ·  Seri hedefi: " + ilerleme + "/" + S.soz.gun + " gün";
+    }
+  }
+  seriKutla(not, odul);
+  abi(not ? "Abi sözünü tuttun! Çay ocağında senin adına davul zurna çalıyoruz." :
+      S.seri === 1 ? "Serin başladı abi! Yarın da gel, bardak sönmesin." : S.seri + " gündür buradasın abi, sana ayrı bardak ayırdım.");
 }
+
+/* ----- seri hedefi (duolingo tarzı söz) ----- */
+const SOZLER = [[7,10],[14,20],[30,40],[50,60],[100,100],[200,150],[365,250]];
+function sozCiz(){
+  let h;
+  if (S.soz){
+    const ilerleme = Math.max(0, S.seri - S.soz.bas), kalan = S.soz.gun - ilerleme;
+    h = '<div class="sozAktif"><div class="ust"><span class="hedefSayi">' + S.soz.gun + '</span><div><b>günlük seri sözü verdin</b><div class="odulY">Ödül: ' + S.soz.odul + ' 🪙</div></div></div>'
+      + '<div class="sb"><div style="width:' + Math.min(100, ilerleme / S.soz.gun * 100) + '%"></div></div>'
+      + '<div class="alt3"><span>' + ilerleme + ' / ' + S.soz.gun + ' gün · ' + kalan + ' gün kaldı</span><button id="sozBirak">Vazgeç</button></div></div>';
+  } else {
+    h = '<div class="aciklama" style="margin:0 0 8px">Duolingo gibi: bir seri hedefi seç, o kadar gün serini söndürmeden gel, altını kap. Seri sönerse söz bozulur.</div><div class="sozSec">'
+      + SOZLER.map(([g, o]) => '<button data-soz="' + g + '">' + g + ' gün<small>' + o + ' 🪙</small></button>').join("") + '</div>';
+  }
+  if ($("sozKutu").innerHTML !== h) $("sozKutu").innerHTML = h;
+}
+$("sozKutu").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "sozBirak"){
+    if (confirm("Seri hedefinden vazgeçersen ödülü alamazsın. Emin misin?")){ S.soz = null; S.sozBozulan++; abi("Peki abi, söz bozuldu. Yenisini verirsin."); }
+  } else if (b.dataset.soz){
+    const g = +b.dataset.soz, o = SOZLER.find(x => x[0] === g)[1];
+    S.soz = {gun:g, odul:o, bas:S.seri, tarih:bugun()};
+    duyuru("🎯 SÖZ VERİLDİ!<small>" + g + " günlük seri · ödül " + o + " 🪙</small>"); seriSesi();
+    abi(g >= 100 ? "Abi " + g + " gün mü?! Ben de bu sözün arkasındayım, her gün çayın hazır." : g + " gün söz verdin abi. Her gün gel, çayın benden.");
+  }
+  kontrol(); ciz(); kaydet();
+});
 const seriSozleri = ["Bardağın yanıyor! Yarın da gel, sönmesin.","Demliğin sıcak kaldı. Çay ocağı seni bekliyor.",
   "Bu seri çay kadar sıcak, çay kadar demli.","Semaver sana selam gönderdi.","Rize'de bir çay bahçesi senin adını fısıldıyor."];
 function haftaHTML(){
@@ -842,12 +902,6 @@ function seriKutla(not, odul){
 }
 $("seriDevam").addEventListener("click", () => { $("seriPerde").classList.remove("ac"); yagdir(30); kontrol(); ciz(); kaydet(); });
 $("cipSeri").addEventListener("click", () => { say("seriTik"); kontrol(); kaydet(); document.querySelector(".seriKart").scrollIntoView({behavior:"smooth", block:"center"}); });
-const HEDEFLER = [[2,"Rahat"],[3,"Normal"],[5,"Ciddi"],[8,"Çılgın"]];
-$("hedefSec").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  S.hedef = +b.dataset.h; tin(900,.15,.15);
-  hedefKontrol(); ciz(); kaydet();
-});
 function hedefKontrol(){ if (gunluk().bardak >= S.hedef) seriIlerle(); }
 
 /* ================= demlilik ================= */
@@ -1290,7 +1344,7 @@ const V = [
   ["seri365","🎂","Bir Yıl Çay","365 günlük seri",() => S.enSeri >= 365],
   ["termos1","🧊","Sıcak Tuttu","Bir termos serini kurtarsın",() => S.termosKullanilan >= 1],
   ["termos5","🛟","Yedek Lastik","Termoslar 5 gün kurtarsın",() => S.termosKullanilan >= 5],
-  ["cilgin","🤯","Çılgın Hedef","8 bardaklık hedefle bir günü tamamla",() => sy("cilginHedef")],
+  ["soz1","🎯","Sözünü Tuttun","Bir seri hedefini tamamla",() => S.sozTamam >= 1],
   ["gorev1","📋","İlk Görev","Bir görevi tamamla",() => S.gorevToplam >= 1],
   ["gorev25","📑","Görev Adamı","25 görev tamamla",() => S.gorevToplam >= 25],
   ["sandik1","📦","İlk Sandık","Günlük sandığı aç",() => S.sandikSayisi >= 1],
@@ -1442,7 +1496,7 @@ function ciz(){
   $("haftaKart").innerHTML = haftaHTML();
   $("hedefBar").style.width = (v / S.hedef * 100) + "%";
   $("hedefYazi").textContent = "Bugün: " + g.bardak + " / " + S.hedef + " bardak" + (yandi ? " ✅" : "");
-  $("hedefSec").innerHTML = HEDEFLER.map(([n, ad]) => '<button data-h="' + n + '" class="' + (S.hedef === n ? "sec" : "") + '">' + ad + " · " + n + ' bardak</button>').join("");
+  sozCiz();
   $("termosBilgi").textContent = "Termosların: " + S.termos + "/" + MAX_TERMOS + " · En uzun seri: " + S.enSeri + " gün";
   gercekCiz(); gorevCiz(); dukkanCiz(); albumCiz(); basarimCiz();
   $("istat").innerHTML = [
