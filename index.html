@@ -3,22 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#200608">
 <title>🫖 YÜCE ÇAY İMPARATORLUĞU 🫖</title>
 <style>
   :root{
-    --altin:#f5c542; --altin2:#fff1a8; --cay:#b23a12; --cay2:#e0631d;
-    --gece:#12060a;
+    --altin:#f5c542; --altin2:#fff1a8; --cay:#b23a12; --gece:#12060a;
+    --kart1:rgba(80,20,5,.88); --kart2:rgba(30,6,6,.93);
   }
   *{box-sizing:border-box}
   html{background:#12060a}
-  html,body{margin:0;min-height:100vh;}
+  html,body{margin:0;min-height:100vh}
   body{
     background:radial-gradient(ellipse at center,#4a1208 0%,#200608 55%,var(--gece) 100%);
     color:#fff4d6;font-family:Georgia,"Times New Roman",serif;
-    overflow-x:hidden;text-align:center;
+    overflow-x:hidden;text-align:center;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none;
   }
+  button,input{touch-action:manipulation}
 
-  /* dönen kutsal ışık hüzmeleri */
+  /* ---------- arka plan ---------- */
   .isinlar{
     position:fixed;left:50%;top:42%;width:240vmax;height:240vmax;
     transform:translate(-50%,-50%);z-index:0;pointer-events:none;
@@ -26,33 +29,57 @@
     animation:don 40s linear infinite;
     -webkit-mask:radial-gradient(circle,#000 0%,transparent 60%);
             mask:radial-gradient(circle,#000 0%,transparent 60%);
+    transition:background .6s;
   }
   @keyframes don{to{transform:translate(-50%,-50%) rotate(360deg)}}
-
   .parilti{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .parilti i{
-    position:absolute;width:4px;height:4px;border-radius:50%;
+  .parilti i{position:absolute;width:4px;height:4px;border-radius:50%;
     background:var(--altin2);box-shadow:0 0 8px 2px var(--altin);
-    animation:goz 3s ease-in-out infinite;opacity:0;
-  }
+    animation:goz 3s ease-in-out infinite;opacity:0}
   @keyframes goz{50%{opacity:1;transform:scale(1.8)}}
+  body.kahve-modu .isinlar{background:repeating-conic-gradient(rgba(190,130,80,.16) 0deg 7deg,transparent 7deg 18deg)}
+  body.altin-modu .isinlar{background:repeating-conic-gradient(rgba(255,230,120,.28) 0deg 7deg,transparent 7deg 18deg)}
 
-  /* son dakika bandı */
-  .bant{
-    position:relative;z-index:3;background:#c4000f;color:#fff;height:36px;
-    font:bold 15px/36px Arial,sans-serif;letter-spacing:.5px;
-    overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--altin);
-    display:flex;
-  }
-  .bant b{flex:none;background:#fff;color:#c4000f;padding:0 12px}
+  /* ---------- son dakika ---------- */
+  .bant{position:relative;z-index:7;background:#c4000f;color:#fff;height:34px;
+    font:bold 14px/34px Arial,sans-serif;letter-spacing:.5px;overflow:hidden;white-space:nowrap;display:flex}
+  .bant b{flex:none;background:#fff;color:#c4000f;padding:0 10px}
   .bant div{flex:1;overflow:hidden}
-  .bant span{display:inline-block;padding-left:100%;animation:kay 60s linear infinite}
+  .bant span{display:inline-block;padding-left:100%;animation:kay 75s linear infinite}
   @keyframes kay{to{transform:translateX(-100%)}}
 
-  main{position:relative;z-index:2;padding:18px 14px 40px;max-width:760px;margin:auto}
+  /* ---------- HUD ---------- */
+  .hud{
+    position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
+    padding:8px 12px;background:linear-gradient(180deg,rgba(18,4,4,.96),rgba(40,10,6,.92));
+    border-bottom:2px solid var(--altin);box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .lv{flex:none;width:50px;height:50px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--altin2),var(--altin) 45%,#9c6b00);
+    color:#3a1500;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 0 0 3px #5a2a00,0 0 16px rgba(245,197,66,.6);font-weight:bold}
+  .lv small{font:bold 9px Arial,sans-serif;letter-spacing:1px;margin-bottom:-2px}
+  .lv span{font-size:21px;line-height:1}
+  .lv.zipla{animation:zipla .6s}
+  @keyframes zipla{30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(.95)}}
+  .xpkutu{flex:1;min-width:0;text-align:left}
+  .xpust{display:flex;justify-content:space-between;font-size:12px;gap:6px}
+  .xpust b{color:var(--altin);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+  .xpbar{height:12px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin-top:4px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+  .xpbar div{height:100%;width:0;background:linear-gradient(90deg,#d9531a,var(--altin),var(--altin2));
+    transition:width .35s;box-shadow:0 0 10px rgba(245,197,66,.8)}
+  .yaprak{flex:none;font:bold 15px Arial,sans-serif;color:#b7f28a;background:rgba(0,0,0,.35);
+    padding:6px 9px;border-radius:20px;border:1px solid rgba(183,242,138,.4);min-width:62px}
+  .yaprak.pop{animation:pop .3s}
+  @keyframes pop{50%{transform:scale(1.2)}}
+  .sesBtn{flex:none;background:none;border:none;font-size:22px;padding:4px;cursor:pointer;box-shadow:none}
+  .sesBtn:active{transform:scale(.9)}
+
+  main{position:relative;z-index:2;padding:10px 14px 40px;max-width:760px;margin:auto}
 
   h1{
-    margin:18px 0 4px;font-size:clamp(32px,8vw,68px);line-height:1.02;
+    margin:14px 0 4px;font-size:clamp(30px,8vw,64px);line-height:1.02;cursor:default;
     text-transform:uppercase;letter-spacing:2px;
     background:linear-gradient(100deg,#b8860b 0%,var(--altin2) 25%,var(--altin) 45%,#fff 50%,var(--altin) 55%,#b8860b 80%,var(--altin2) 100%);
     background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -60,18 +87,17 @@
     filter:drop-shadow(0 4px 0 #5a1a00) drop-shadow(0 0 18px rgba(245,197,66,.5));
   }
   @keyframes parla{to{background-position:-250% 0}}
-  .alt{font-style:italic;font-size:clamp(15px,3.6vw,20px);color:var(--altin2);margin:0 0 6px}
-  .ithaf{font-size:clamp(14px,3.4vw,18px);opacity:.85;margin:0}
+  .alt{font-style:italic;font-size:clamp(14px,3.6vw,19px);color:var(--altin2);margin:0 0 4px}
+  .ithaf{font-size:clamp(13px,3.4vw,17px);opacity:.85;margin:0}
 
-  /* kutsal bardak */
-  .sahne{position:relative;width:min(300px,72vw);margin:10px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .sahne svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(245,197,66,.45));transition:transform .1s}
-  .sahne:active svg{transform:scale(.96)}
-  .hale{
-    position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);
+  /* ---------- sahne ---------- */
+  .sahne{position:relative;width:min(290px,70vw);margin:6px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sahne svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(245,197,66,.45));transition:transform .08s}
+  .sahne.bas svg{transform:scale(.95)}
+  .hale{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);
     border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.45),transparent 65%);
-    animation:nefes 3s ease-in-out infinite;z-index:-1;
-  }
+    animation:nefes 3s ease-in-out infinite;z-index:-1;transition:background .5s}
+  body.kahve-modu .hale{background:radial-gradient(circle,rgba(190,130,80,.5),transparent 65%)}
   @keyframes nefes{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.7}}
   .buhar{transition:opacity .4s}
   .buhar path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:3;stroke-linecap:round;
@@ -79,102 +105,164 @@
   .buhar path:nth-child(2){animation-delay:1s}
   .buhar path:nth-child(3){animation-delay:2s}
   @keyframes tut{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-28px)}}
-  #cayRect{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+  #cayRect{transition:transform .25s ease-out}
+  #cayRect.yavas{transition:transform .7s cubic-bezier(.5,0,.3,1)}
+  #kahveYuzey{transition:transform .3s ease-out,opacity .3s}
   .seker{transition:transform .7s cubic-bezier(.5,0,1,1),opacity .3s}
+  #kahveGrubu{display:none}
+  body.kahve-modu #kahveGrubu{display:inline}
+  body.kahve-modu #cayGrubu{display:none}
 
-  .ipucu{font-size:14px;opacity:.7;margin:4px 0 14px}
+  /* bardak görünümleri */
+  .sahne.gokkusagi #camGrubu{animation:renk 3s linear infinite}
+  @keyframes renk{to{filter:hue-rotate(360deg)}}
+  .sahne.kristal svg{filter:drop-shadow(0 0 26px rgba(120,230,255,.7))}
+  .sahne.elmas svg{animation:elmas 1.6s ease-in-out infinite}
+  @keyframes elmas{50%{filter:drop-shadow(0 0 40px #fff) drop-shadow(0 0 12px #bfefff)}}
 
-  /* sayaç ve rütbe */
+  .combo{position:absolute;right:-4px;top:8%;font:bold clamp(20px,6vw,30px)/1 Arial,sans-serif;
+    color:#ffdf5a;text-shadow:0 0 12px #ff6a00,0 3px 0 #7a2a00;transform:rotate(12deg);
+    opacity:0;transition:opacity .25s;pointer-events:none}
+  .combo.goster{opacity:1;animation:titre .3s}
+  @keyframes titre{50%{transform:rotate(12deg) scale(1.3)}}
+  .yudumlar{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}
+  .yudumlar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--altin);display:block;transition:background .2s}
+  .yudumlar i.dolu{background:var(--altin);box-shadow:0 0 8px var(--altin)}
+  .ipucu{font-size:13px;opacity:.7;margin:2px 0 10px}
+
+  /* uçan yazılar */
+  .ucan{position:fixed;z-index:10;pointer-events:none;font:bold 20px Arial,sans-serif;
+    color:var(--altin2);text-shadow:0 2px 0 #5a1a00,0 0 10px rgba(255,180,0,.8);
+    animation:uc 1s ease-out forwards;white-space:nowrap}
+  .ucan.yesil{color:#b7f28a;text-shadow:0 2px 0 #1d3a00}
+  @keyframes uc{from{transform:translate(-50%,0) scale(.8)}to{transform:translate(-50%,-80px) scale(1.15);opacity:0}}
+  body.titre{animation:sars .25s}
+  @keyframes sars{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+
+  /* ---------- kartlar ---------- */
   .kart{
-    background:linear-gradient(180deg,rgba(80,20,5,.85),rgba(30,6,6,.9));
-    border:2px solid var(--altin);border-radius:18px;padding:14px 16px;margin:10px auto;
+    background:linear-gradient(180deg,var(--kart1),var(--kart2));
+    border:2px solid var(--altin);border-radius:18px;padding:14px 14px;margin:12px auto;
     box-shadow:0 0 0 4px rgba(245,197,66,.15),0 10px 30px rgba(0,0,0,.5);
   }
-  .sayi{font-size:clamp(46px,13vw,80px);font-weight:bold;color:var(--altin);line-height:1;
-    text-shadow:0 0 20px rgba(245,197,66,.6)}
-  .rutbe{font-size:clamp(18px,4.6vw,24px);margin-top:6px;color:#fff}
-  .rutbe small{display:block;font-size:13px;opacity:.7;margin-bottom:2px;letter-spacing:2px}
-  .cubuk{height:12px;background:rgba(255,255,255,.12);border-radius:8px;margin:10px 0 2px;overflow:hidden}
-  .cubuk div{height:100%;width:0;background:linear-gradient(90deg,var(--cay),var(--altin));transition:width .6s}
-  .sonraki{font-size:12px;opacity:.65}
+  .kart h2{color:var(--altin);margin:2px 0 10px;font-size:clamp(19px,5vw,25px);letter-spacing:1px}
+  .ayar label{display:block;font-size:12px;letter-spacing:2px;opacity:.75;margin-bottom:4px}
+  .ayar input[type=range]{width:100%;accent-color:var(--altin);height:28px}
+  .demAd{font-size:clamp(18px,4.6vw,22px);color:var(--altin);font-weight:bold}
+  .demYorum{font-size:14px;font-style:italic;opacity:.85;min-height:20px}
+  .carpan{display:inline-block;margin-left:6px;font:bold 13px Arial,sans-serif;color:#b7f28a}
 
-  .butonlar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+  .butonlar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 8px}
   button{
-    font:bold clamp(15px,3.8vw,18px) Georgia,serif;color:#2a0d00;cursor:pointer;
+    font:bold clamp(14px,3.8vw,17px) Georgia,serif;color:#2a0d00;cursor:pointer;
     background:linear-gradient(180deg,var(--altin2),var(--altin) 55%,#c48a14);
-    border:none;border-radius:40px;padding:13px 20px;
-    box-shadow:0 5px 0 #7a4b00,0 8px 18px rgba(0,0,0,.45);
-    transition:transform .08s,box-shadow .08s;
+    border:none;border-radius:40px;padding:12px 18px;
+    box-shadow:0 5px 0 #7a4b00,0 8px 18px rgba(0,0,0,.45);transition:transform .08s,box-shadow .08s;
   }
   button:active{transform:translateY(4px);box-shadow:0 1px 0 #7a4b00,0 3px 8px rgba(0,0,0,.45)}
+  button:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+  .mesaj{min-height:52px;font-size:clamp(15px,4.2vw,20px);font-style:italic;color:var(--altin2);padding:4px 8px;transition:opacity .3s}
 
-  .kehanet{min-height:56px;font-size:clamp(16px,4.2vw,21px);font-style:italic;color:var(--altin2);
-    padding:6px 8px;transition:opacity .3s}
+  /* dükkan */
+  .urunler{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .urun{background:rgba(0,0,0,.3);border:1px solid rgba(245,197,66,.4);border-radius:14px;padding:10px;text-align:left;
+    display:flex;flex-direction:column;gap:4px}
+  .urun .ust{display:flex;align-items:center;gap:8px}
+  .urun .ikon{font-size:30px;line-height:1}
+  .urun b{color:var(--altin);font-size:16px}
+  .urun small{opacity:.8;font-size:13px;line-height:1.35}
+  .urun .sv{font:bold 11px Arial,sans-serif;color:#b7f28a;letter-spacing:1px}
+  .urun button{margin-top:auto;padding:8px 12px;font-size:14px;border-radius:12px}
+  .pasif{font-size:13px;opacity:.85;margin-top:8px}
+
+  /* başarımlar */
+  .basarimlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .bas-k{background:rgba(0,0,0,.3);border:1px solid rgba(245,197,66,.5);border-radius:12px;padding:8px 4px;font-size:12px;line-height:1.25}
+  .bas-k .ik{font-size:28px;display:block;margin-bottom:3px}
+  .bas-k b{display:block;font-size:12.5px;color:var(--altin)}
+  .bas-k.kilitli{filter:grayscale(1);opacity:.45;border-color:rgba(255,255,255,.2)}
+  .bas-k.kilitli b{color:#ddd}
+  .ilerleme{font-size:13px;opacity:.75;margin-bottom:8px}
+
+  /* istatistik */
+  .istat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .istat div{background:rgba(0,0,0,.3);border-radius:12px;padding:8px 4px}
+  .istat b{display:block;color:var(--altin);font-size:clamp(18px,5vw,24px)}
+  .istat small{font-size:11.5px;opacity:.8}
+
+  /* kahve köşesi */
+  .kahve{border-color:#c08a5a;background:linear-gradient(180deg,rgba(60,32,14,.92),rgba(20,10,4,.95));
+    box-shadow:0 0 0 4px rgba(192,138,90,.2),0 10px 30px rgba(0,0,0,.5)}
+  .kahve h2{color:#e8c39e}
+  .kahve p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
+  .kahve button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
+  .ihanet{font-size:13px;opacity:.8;margin-top:8px}
+
+  /* sertifika */
+  .sertifika{position:relative;background:#fbf0d0;color:#3a1a05;border-radius:6px;
+    padding:22px 18px 20px;margin:22px auto 26px;
+    box-shadow:0 0 0 6px #c9962a,0 0 0 9px #fbf0d0,0 0 0 12px #8a5a10,0 14px 34px rgba(0,0,0,.6);
+    font-size:clamp(14px,3.7vw,17px);line-height:1.5}
+  .sertifika h2{margin:0 0 4px;font-size:clamp(19px,5.2vw,27px);letter-spacing:3px;color:#7a1c05}
+  .sertifika .kim{font-size:clamp(26px,7vw,38px);font-style:italic;color:#7a1c05;margin:6px 0;
+    border-bottom:1px solid #c9962a;display:inline-block;padding:0 16px}
+  .sertifika .unvan{font-weight:bold;color:#a0400a}
+  .muhur{position:absolute;right:10px;bottom:-16px;width:84px;height:84px;border-radius:50%;
+    background:radial-gradient(circle,#d0201a 0 55%,#a01010 56% 100%);color:#ffe8c0;
+    display:flex;align-items:center;justify-content:center;font:bold 11px/1.1 Arial,sans-serif;
+    transform:rotate(-14deg);box-shadow:0 3px 8px rgba(0,0,0,.4);border:3px dashed #ffd27a}
+  .imza{margin-top:14px;font-size:13px;opacity:.75;text-align:left}
 
   .yemin{font-size:clamp(14px,3.6vw,17px);line-height:1.55}
-  .yemin h2{color:var(--altin);margin:2px 0 8px;font-size:clamp(19px,5vw,26px);letter-spacing:1px}
 
-  footer{position:relative;z-index:2;font-size:12px;opacity:.55;padding:0 14px 30px}
+  footer{position:relative;z-index:2;font-size:12px;opacity:.6;padding:0 14px 30px}
+  footer button{font-size:12px;padding:6px 12px;margin-top:10px;background:#3a1208;color:#f0c9a0;box-shadow:0 3px 0 #1a0604}
 
   /* yağan bardaklar */
   .yagmur{position:fixed;top:-80px;z-index:5;pointer-events:none;animation:dus linear forwards}
   @keyframes dus{to{transform:translateY(120vh) rotate(var(--r))}}
 
-  /* büyük duyuru */
-  .duyuru{
-    position:fixed;left:50%;top:45%;z-index:9;pointer-events:none;width:94vw;
+  /* duyuru ve flaş */
+  .duyuru{position:fixed;left:50%;top:45%;z-index:12;pointer-events:none;width:94vw;
     transform:translate(-50%,-50%) scale(0);
-    font:bold clamp(26px,8vw,60px)/1.1 Georgia,serif;color:var(--altin);
-    text-shadow:0 0 25px #ff9d00,0 5px 0 #5a1a00;
-  }
-  .duyuru.goster{animation:patla 2.4s ease forwards}
+    font:bold clamp(26px,8vw,58px)/1.1 Georgia,serif;color:var(--altin);
+    text-shadow:0 0 25px #ff9d00,0 5px 0 #5a1a00}
+  .duyuru small{display:block;font-size:.5em;color:#fff}
+  .duyuru.goster{animation:patla 2.6s ease forwards}
   @keyframes patla{
     0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:1}
     20%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}
     30%{transform:translate(-50%,-50%) scale(1) rotate(0)}
     80%{opacity:1}
-    100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}
-  }
-  .flas{position:fixed;inset:0;z-index:8;pointer-events:none;background:#fff3c0;opacity:0}
+    100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+  .flas{position:fixed;inset:0;z-index:11;pointer-events:none;background:#fff3c0;opacity:0}
   .flas.ac{animation:flas .5s ease-out}
   @keyframes flas{0%{opacity:.75}100%{opacity:0}}
-  /* demlik ayarı */
-  .ayar label{display:block;font-size:13px;letter-spacing:2px;opacity:.75;margin-bottom:6px}
-  .ayar input[type=range]{width:100%;accent-color:var(--altin);height:28px}
-  .ayar .demAd{font-size:clamp(18px,4.6vw,23px);color:var(--altin);font-weight:bold}
-  .ayar .demYorum{font-size:14px;font-style:italic;opacity:.85;min-height:20px}
 
-  /* kahve köşesi */
-  .kahve{border-color:#c08a5a;background:linear-gradient(180deg,rgba(60,32,14,.92),rgba(20,10,4,.95));
-    box-shadow:0 0 0 4px rgba(192,138,90,.2),0 10px 30px rgba(0,0,0,.5)}
-  .kahve h2{color:#e8c39e;margin:2px 0 6px;font-size:clamp(19px,5vw,26px)}
-  .kahve p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
-  .kahve button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
-  .ihanet{font-size:13px;opacity:.8;margin-top:8px}
-  body.kahve-modu .hale{background:radial-gradient(circle,rgba(190,130,80,.5),transparent 65%)}
-  body.kahve-modu .isinlar{background:repeating-conic-gradient(rgba(190,130,80,.16) 0deg 7deg,transparent 7deg 18deg)}
+  /* başarım bildirimi */
+  .tost{position:fixed;left:50%;top:70px;z-index:13;transform:translate(-50%,-160%);
+    background:linear-gradient(180deg,#3a1a00,#1a0800);border:2px solid var(--altin);border-radius:16px;
+    padding:10px 16px;display:flex;align-items:center;gap:10px;min-width:260px;max-width:92vw;text-align:left;
+    box-shadow:0 0 24px rgba(245,197,66,.6),0 10px 24px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+  .tost.goster{transform:translate(-50%,0)}
+  .tost .ik{font-size:34px}
+  .tost small{display:block;font:bold 11px Arial,sans-serif;letter-spacing:2px;color:#b7f28a}
+  .tost b{color:var(--altin);font-size:17px}
+  .tost div div{font-size:13px;opacity:.85}
 
-  /* sertifika */
-  .sertifika{
-    position:relative;background:#fbf0d0;color:#3a1a05;border:none;border-radius:6px;
-    padding:22px 18px 20px;margin:18px auto;
-    box-shadow:0 0 0 6px #c9962a,0 0 0 9px #fbf0d0,0 0 0 12px #8a5a10,0 14px 34px rgba(0,0,0,.6);
-    font-size:clamp(14px,3.7vw,17px);line-height:1.5;
-  }
-  .sertifika h2{margin:0 0 4px;font-size:clamp(20px,5.4vw,28px);letter-spacing:3px;color:#7a1c05}
-  .sertifika .kim{font-size:clamp(26px,7vw,38px);font-style:italic;color:#7a1c05;margin:6px 0;
-    border-bottom:1px solid #c9962a;display:inline-block;padding:0 16px}
-  .sertifika .unvan{font-weight:bold;color:#a0400a}
-  .muhur{
-    position:absolute;right:10px;bottom:-14px;width:84px;height:84px;border-radius:50%;
-    background:radial-gradient(circle,#d0201a 0 55%,#a01010 56% 100%);color:#ffe8c0;
-    display:flex;align-items:center;justify-content:center;font:bold 11px/1.1 Arial,sans-serif;
-    transform:rotate(-14deg);box-shadow:0 3px 8px rgba(0,0,0,.4);border:3px dashed #ffd27a;
-  }
-  .imza{margin-top:14px;font-size:13px;opacity:.75;text-align:left}
-  @media (prefers-reduced-motion:reduce){
-    .isinlar,.bant span,h1{animation:none}
-  }
+  /* fal penceresi */
+  .perde{position:fixed;inset:0;z-index:14;background:rgba(10,3,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
+  .perde.ac{display:flex}
+  .fal{background:linear-gradient(180deg,#4a2810,#1e0e05);border:2px solid #c08a5a;border-radius:20px;padding:20px 18px;max-width:420px;
+    box-shadow:0 0 40px rgba(192,138,90,.5);animation:gel .4s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes gel{from{transform:scale(.6);opacity:0}}
+  .fal h3{margin:0 0 8px;color:#e8c39e;font-size:24px}
+  .fal .fincanIkon{font-size:56px;display:block;animation:salla 1s ease-in-out infinite}
+  @keyframes salla{50%{transform:rotate(10deg)}}
+  .fal p{font-size:16px;line-height:1.55;text-align:left}
+  .fal button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
+
+  @media (prefers-reduced-motion:reduce){.isinlar,.bant span,h1{animation:none}}
 </style>
 </head>
 <body>
@@ -183,24 +271,46 @@
 <div class="parilti" id="parilti"></div>
 <div class="flas" id="flas"></div>
 <div class="duyuru" id="duyuru"></div>
+<div class="tost" id="tost"><span class="ik" id="tostIk">🏆</span><div><small id="tostUst">BAŞARIM AÇILDI</small><b id="tostAd"></b><div id="tostAc"></div></div></div>
+
+<div class="perde" id="perde">
+  <div class="fal">
+    <span class="fincanIkon">☕</span>
+    <h3>🔮 Kahve Falın</h3>
+    <p id="falYazi"></p>
+    <button id="falKapat">Fincanı yeniden doldur</button>
+  </div>
+</div>
 
 <div class="bant">
   <b>SON DAKİKA</b>
   <div><span id="bantYazi"></span></div>
 </div>
 
+<div class="hud">
+  <div class="lv" id="lv"><small>SV</small><span id="lvSayi">1</span></div>
+  <div class="xpkutu">
+    <div class="xpust"><b id="hudRutbe">Çaylak</b><span id="xpYazi">0 / 30 XP</span></div>
+    <div class="xpbar"><div id="xpBar"></div></div>
+  </div>
+  <div class="yaprak" id="yaprak">🍃 0</div>
+  <button class="sesBtn" id="sesBtn" aria-label="Sesi aç/kapat">🔊</button>
+</div>
+
 <main>
-  <h1>Yüce Çay<br>İmparatorluğu</h1>
+  <h1 id="baslik">Yüce Çay<br>İmparatorluğu</h1>
   <p class="alt">“Su hayattır. Çay ise hayatın demlenmiş hâlidir.”</p>
   <p class="ithaf" id="ithaf"></p>
 
-  <div class="sahne" id="sahne" role="button" aria-label="Kutsal çay bardağı, içmek için dokun">
+  <div class="sahne" id="sahne" role="button" aria-label="Yudum al">
     <div class="hale"></div>
+    <div class="combo" id="combo">x2</div>
     <svg viewBox="0 -10 200 245" aria-hidden="true">
       <defs>
         <clipPath id="bardakKes">
           <path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"/>
         </clipPath>
+        <clipPath id="fincanAgiz"><ellipse cx="100" cy="108" rx="55" ry="11"/></clipPath>
         <linearGradient id="cayRenk" x1="0" x2="1">
           <stop offset="0" stop-color="#7a1c05"/>
           <stop offset=".35" stop-color="#d9531a"/>
@@ -212,48 +322,82 @@
           <stop offset=".5" stop-color="#ffe58a"/>
           <stop offset="1" stop-color="#9c6b00"/>
         </linearGradient>
+        <linearGradient id="porselen" x1="0" x2="1">
+          <stop offset="0" stop-color="#d9cbb8"/>
+          <stop offset=".4" stop-color="#fffaf2"/>
+          <stop offset="1" stop-color="#c9b8a0"/>
+        </linearGradient>
+        <radialGradient id="kopuk" cx=".45" cy=".45" r=".6">
+          <stop offset="0" stop-color="#d8b48a"/>
+          <stop offset=".6" stop-color="#a8754a"/>
+          <stop offset="1" stop-color="#4a2a12"/>
+        </radialGradient>
       </defs>
 
-      <!-- buhar -->
       <g class="buhar" id="buhar">
         <path d="M85,32 C75,20 95,12 85,0"/>
         <path d="M100,30 C90,16 110,8 100,-6"/>
         <path d="M115,32 C105,20 125,12 115,0"/>
       </g>
 
-      <!-- tabak -->
-      <ellipse cx="100" cy="214" rx="86" ry="17" fill="url(#tabakRenk)"/>
-      <ellipse cx="100" cy="210" rx="62" ry="10" fill="#7a5200" opacity=".55"/>
-
-      <!-- çay -->
-      <g clip-path="url(#bardakKes)">
-        <rect id="cayRect" x="40" y="52" width="120" height="170" fill="url(#cayRenk)"/>
-        <rect class="seker" id="seker" x="92" y="20" width="16" height="16" rx="2" fill="#fff" opacity="0"/>
+      <!-- ===== ÇAY BARDAĞI ===== -->
+      <g id="cayGrubu">
+        <ellipse cx="100" cy="214" rx="86" ry="17" fill="url(#tabakRenk)"/>
+        <ellipse cx="100" cy="210" rx="62" ry="10" fill="#7a5200" opacity=".55"/>
+        <g clip-path="url(#bardakKes)">
+          <rect id="cayRect" x="40" y="52" width="120" height="170" fill="url(#cayRenk)"/>
+          <rect class="seker" id="seker" x="92" y="20" width="16" height="16" rx="2" fill="#fff" opacity="0"/>
+        </g>
+        <g id="camGrubu">
+          <path id="cam" d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"
+                fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/>
+          <path d="M68,48 C70,74 86,92 88,112" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M72,168 C70,180 74,192 80,198" stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path id="yaldiz" d="M58,40 L142,40" stroke="#f5c542" stroke-width="5" stroke-linecap="round"/>
+        </g>
       </g>
 
-      <!-- cam -->
-      <path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"
-            fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/>
-      <path d="M68,48 C70,74 86,92 88,112" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M72,168 C70,180 74,192 80,198" stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- altın yaldız -->
-      <path d="M58,40 L142,40" stroke="#f5c542" stroke-width="5" stroke-linecap="round"/>
+      <!-- ===== TÜRK KAHVESİ FİNCANI ===== -->
+      <g id="kahveGrubu">
+        <ellipse cx="100" cy="206" rx="84" ry="17" fill="url(#tabakRenk)"/>
+        <ellipse cx="100" cy="202" rx="58" ry="10" fill="#7a5200" opacity=".5"/>
+        <!-- kulp -->
+        <path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#efe4d2" stroke-width="11" stroke-linecap="round"/>
+        <path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#c9962a" stroke-width="2"/>
+        <!-- gövde -->
+        <path d="M45,108 Q46,176 82,196 L118,196 Q154,176 155,108 Z" fill="url(#porselen)" stroke="#b8a890" stroke-width="1.5"/>
+        <!-- desen -->
+        <path d="M52,136 Q100,152 148,136" fill="none" stroke="#c9962a" stroke-width="3"/>
+        <g fill="#c4000f">
+          <circle cx="70" cy="152" r="4"/><circle cx="100" cy="158" r="4.5"/><circle cx="130" cy="152" r="4"/>
+        </g>
+        <g fill="#c9962a">
+          <circle cx="85" cy="156" r="2"/><circle cx="115" cy="156" r="2"/>
+        </g>
+        <path d="M70,190 Q100,200 130,190" fill="none" stroke="#c9962a" stroke-width="2.5"/>
+        <!-- ağız -->
+        <ellipse cx="100" cy="108" rx="55" ry="11" fill="#1e0d04"/>
+        <g clip-path="url(#fincanAgiz)">
+          <g id="kahveYuzey">
+            <ellipse cx="100" cy="109" rx="53" ry="9.5" fill="#2e1607"/>
+            <ellipse cx="100" cy="109" rx="49" ry="8" fill="url(#kopuk)"/>
+            <g fill="#e8cfae" opacity=".7">
+              <circle cx="86" cy="107" r="1.8"/><circle cx="110" cy="111" r="1.5"/><circle cx="98" cy="105" r="1.2"/><circle cx="120" cy="107" r="1.4"/>
+            </g>
+          </g>
+        </g>
+        <ellipse cx="100" cy="108" rx="55" ry="11" fill="none" stroke="#c9962a" stroke-width="3"/>
+        <path d="M58,118 C60,140 70,160 82,172" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>
+      </g>
     </svg>
   </div>
-  <p class="ipucu">👆 Kutsal bardağa dokun, iç.</p>
-
-  <div class="kart">
-    <div class="sayi" id="sayi">0</div>
-    <div>bardak içildi</div>
-    <div class="rutbe"><small>RÜTBEN</small><span id="rutbe">Çaylak</span></div>
-    <div class="cubuk"><div id="cubuk"></div></div>
-    <div class="sonraki" id="sonraki"></div>
-  </div>
+  <div class="yudumlar" id="yudumlar"></div>
+  <p class="ipucu" id="ipucu">👆 Her dokunuş bir yudum. Hızlı içersen kombo yaparsın!</p>
 
   <div class="kart ayar">
     <label>DEMLİLİK AYARI</label>
     <input type="range" id="dem" min="0" max="3" step="1" value="1" aria-label="Demlilik">
-    <div class="demAd" id="demAd">Tavşan Kanı</div>
+    <div><span class="demAd" id="demAd">Tavşan Kanı</span><span class="carpan" id="demCarpan"></span></div>
     <div class="demYorum" id="demYorum"></div>
   </div>
 
@@ -263,24 +407,41 @@
     <button id="cayciBtn">🛎️ Çaycıyı Çağır</button>
     <button id="yagmurBtn">🌧️ Çay Yağmuru</button>
   </div>
+  <div class="mesaj" id="mesaj">Demlik konuşmak için bekliyor…</div>
 
-  <div class="kehanet" id="kehanet">Demlik konuşmak için bekliyor…</div>
+  <div class="kart">
+    <h2>🏪 ÇAY OCAĞI DÜKKÂNI</h2>
+    <div class="urunler" id="urunler"></div>
+    <div class="pasif" id="pasif"></div>
+  </div>
+
+  <div class="kart">
+    <h2>🏆 BAŞARIMLAR</h2>
+    <div class="ilerleme" id="basIlerleme"></div>
+    <div class="basarimlar" id="basarimlar"></div>
+  </div>
 
   <div class="kart kahve">
     <h2>☕ KAHVE KÖŞESİ</h2>
     <p>Çayın ezelî rakibi. Kırk yıl hatırı olduğunu iddia eden siyah sıvı.<br>
     Fincanı küçük, egosu büyük. Telvesinde kendini anlatır.<br>
-    İmparatorluk ona resmî olarak <b>“tolerans gösterilen içecek”</b> statüsü vermiştir.</p>
+    İmparatorluk ona resmî olarak <b>“tolerans gösterilen içecek”</b> statüsü vermiştir.<br>
+    <small style="opacity:.75">Kahve az XP verir, ama fincan bitince falına bakılır.</small></p>
     <button id="kahveBtn">☕ Kahveye Geç</button>
     <div class="ihanet" id="ihanet"></div>
   </div>
 
-  <div class="sertifika" id="sertifika">
+  <div class="kart">
+    <h2>📊 İSTATİSTİKLER</h2>
+    <div class="istat" id="istat"></div>
+  </div>
+
+  <div class="sertifika">
     <h2>RESMÎ ÇAY SERTİFİKASI</h2>
     İşbu belge ile<br>
     <span class="kim" id="sertKim">Erme</span><br>
     adlı şahsın <span id="sertSayi">0</span> bardak çay içerek<br>
-    <span class="unvan" id="sertUnvan">Çaylak</span><br>
+    <span id="sertSv">1</span>. seviyeye ve <span class="unvan" id="sertUnvan">Çaylak</span><br>
     rütbesine ulaştığı Yüce Çay Meclisi tarafından tasdik olunur.
     <div class="imza">Tarih: <span id="sertTarih"></span><br>Onaylayan: Baş Çaycı & Demlik Kurulu</div>
     <div class="muhur">ÇAY<br>MECLİSİ<br>ONAYLI</div>
@@ -299,33 +460,39 @@
 
 <footer>
   Bu site %100 demli çay enerjisiyle çalışır. Hiçbir semaver zarar görmemiştir.<br>
-  © Yüce Çay İmparatorluğu — Kuruluş: ilk demlik kaynadığı an.
+  © Yüce Çay İmparatorluğu — Kuruluş: ilk demlik kaynadığı an.<br>
+  <button id="sifirla">İlerlemeyi sıfırla</button>
 </footer>
 
 <script>
-/* ==== AYARLAR — arkadaşının adını buraya yaz ==== */
+/* ==== AYARLAR ==== */
 const ISIM = "Erme";
 
-/* ---------- güvenli kayıt ---------- */
+/* ================= kayıt ================= */
 function oku(k, v){ try{ const x = localStorage.getItem(k); return x===null ? v : JSON.parse(x); }catch(e){ return v; } }
 function yaz(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const VARSAYILAN = {
+  xp:0, yaprak:0, toplamYaprak:0, bardak:0, yudum:0, toplamYudum:0, dem:1,
+  tavsanBardak:0, komurBardak:0, seker:0, sekerBuBardak:0, maxSekerBardak:0, cayci:0,
+  kahveYudum:0, ihanet:0, fal:0, tovbe:0, enCombo:0,
+  semaver:0, simit:0, skin:"klasik", skinler:["klasik"],
+  basarim:{}, sonGun:"", seri:0, enSeri:0, ses:true, altinBulundu:false
+};
+let S = Object.assign({}, VARSAYILAN, oku("cay_oyun", {}));
+if (!Array.isArray(S.skinler)) S.skinler = ["klasik"];
+if (typeof S.basarim !== "object" || !S.basarim) S.basarim = {};
+function kaydet(){ yaz("cay_oyun", S); }
 
 const $ = id => document.getElementById(id);
-$("ithaf").textContent = ISIM
-  ? "Bu tapınak, Yüce Çay Efendisi " + ISIM + " adına inşa edilmiştir."
-  : "Bu tapınak, Yüce Çay Efendisi adına inşa edilmiştir.";
+$("ithaf").textContent = "Bu tapınak, Yüce Çay Efendisi " + (ISIM || "") + " adına inşa edilmiştir.";
 
-/* ---------- parıltılar ---------- */
+/* ================= süsler ================= */
 for (let i = 0; i < 40; i++){
   const s = document.createElement("i");
-  s.style.left = Math.random()*100 + "%";
-  s.style.top = Math.random()*100 + "%";
-  s.style.animationDelay = (Math.random()*3) + "s";
-  s.style.animationDuration = (2 + Math.random()*3) + "s";
+  s.style.left = Math.random()*100 + "%"; s.style.top = Math.random()*100 + "%";
+  s.style.animationDelay = (Math.random()*3) + "s"; s.style.animationDuration = (2 + Math.random()*3) + "s";
   $("parilti").appendChild(s);
 }
-
-/* ---------- son dakika ---------- */
 const haberler = [
   "Rize'de bilim insanları şaşkın: çay içtikçe çay içesi geliyor",
   "Uzmanlar açıkladı: günde 1 bardak çay yetmez, 17 bardak yeterlidir",
@@ -337,132 +504,413 @@ const haberler = [
   "Çay ocağındaki abi 3 saniyede 48 bardak doldurarak dünya rekoru kırdı",
   "Bilim dünyası doğruladı: evrenin gerçek rengi tavşan kanı",
   "Kahve, çay ocaklarında 'siyah tehdit' olarak sınıflandırıldı",
-  "Şehirde yeni kahveci açıldı, çay lobisi olağanüstü toplandı",
   "Çaycı abi itiraf etti: 'Bazen ben de gizlice kahve içiyorum'",
   "Yüce Çay Meclisi toplandı, gündem: kahveye vize verilsin mi?",
-  "Kırk yıl hatır meselesi mahkemelik oldu: çay, kahveden hatır alacağını istiyor"
+  "Kırk yıl hatır meselesi mahkemelik oldu: çay, kahveden hatır alacağını istiyor",
+  "Simit fiyatları yükseldi, çay tiryakileri dükkândan toplu alım yapıyor",
+  "Gizli bir altın semaverin varlığı iddia ediliyor; yetkililer başlığa bakın diyor"
 ];
 $("bantYazi").textContent = haberler.join("   ✦   ");
 
-/* ---------- ses (dosyasız, tarayıcının içinde üretilir) ---------- */
+/* ================= ses (dosyasız) ================= */
 let ses = null;
 function ctx(){
-  if(!ses){ try{ ses = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
-  if(ses && ses.state === "suspended"){ try{ ses.resume(); }catch(e){} }
+  if (!S.ses) return null;
+  if (!ses){ try{ ses = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if (ses && ses.state === "suspended"){ try{ ses.resume(); }catch(e){} }
   return ses;
 }
-function tin(frek, sure, guc){
-  const a = ctx(); if(!a) return;
+function tin(frek, sure, guc, tip){
+  const a = ctx(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain();
-  o.type = "sine"; o.frequency.value = frek;
-  g.gain.setValueAtTime(guc || .25, a.currentTime);
+  o.type = tip || "sine"; o.frequency.value = frek;
+  g.gain.setValueAtTime(guc || .22, a.currentTime);
   g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + sure);
   o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + sure);
 }
-const kasik = () => { tin(2600,.35); setTimeout(()=>tin(3100,.3,.18),120); setTimeout(()=>tin(2800,.25,.12),230); };
-function fanfar(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tin(f,.5,.2),i*120)); }
-function hupur(){
-  const a = ctx(); if(!a) return;
+function kayan(f1, f2, sure, guc, tip){
+  const a = ctx(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain();
-  o.type = "triangle";
-  o.frequency.setValueAtTime(220, a.currentTime);
-  o.frequency.exponentialRampToValueAtTime(90, a.currentTime + .5);
-  g.gain.setValueAtTime(.3, a.currentTime);
-  g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .55);
-  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .6);
+  o.type = tip || "triangle";
+  o.frequency.setValueAtTime(f1, a.currentTime);
+  o.frequency.exponentialRampToValueAtTime(f2, a.currentTime + sure);
+  g.gain.setValueAtTime(guc || .25, a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + sure + .05);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + sure + .1);
 }
+const kasik = () => { tin(2600,.35); setTimeout(()=>tin(3100,.3,.16),120); setTimeout(()=>tin(2800,.25,.1),230); };
+const fanfar = () => [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tin(f,.5,.18,"triangle"),i*120));
+const seviyeSesi = () => [523,659,784,1046,1318,1568].forEach((f,i)=>setTimeout(()=>tin(f,.45,.16,"square"),i*90));
+const basarimSesi = () => [988,1318].forEach((f,i)=>setTimeout(()=>tin(f,.5,.16,"square"),i*130));
+const yudumSesi = k => kayan(260 + Math.min(k,20)*18, 110, .18, .22);
 
-/* ---------- rütbeler ---------- */
+$("sesBtn").addEventListener("click", () => {
+  S.ses = !S.ses; $("sesBtn").textContent = S.ses ? "🔊" : "🔇"; kaydet();
+  if (S.ses) tin(880,.2,.15);
+});
+$("sesBtn").textContent = S.ses ? "🔊" : "🔇";
+
+/* ================= seviye ve rütbe ================= */
+const lvlBas = L => Math.round(30 * Math.pow(L - 1, 1.7));
+function seviye(){ let L = 1; while (S.xp >= lvlBas(L + 1)) L++; return L; }
 const rutbeler = [
-  [0,"Çaylak"],
-  [3,"Demlik Çırağı"],
-  [7,"Tavşan Kanı Avcısı"],
-  [12,"İnce Belli Şövalyesi"],
-  [20,"Çay Ocağı Baş Müdürü"],
-  [30,"Semaver Lordu"],
-  [45,"Rize'nin Fahri Hemşehrisi"],
-  [65,"Karadeniz Çay Paşası"],
-  [90,"Çay Fabrikası Onursal Başkanı"],
-  [120,"YÜCE ÇAY TANRISI"],
-  [200,"Böbreklerin Seninle Gurur Duyuyor (biraz da su iç)"]
+  [1,"Çaylak"],[2,"Demlik Çırağı"],[3,"Bardak Taşıyıcı"],[4,"Tavşan Kanı Avcısı"],
+  [5,"İnce Belli Şövalyesi"],[7,"Çay Ocağı Baş Müdürü"],[9,"Semaver Lordu"],
+  [12,"Rize'nin Fahri Hemşehrisi"],[15,"Karadeniz Çay Paşası"],[20,"Çay Fabrikası Onursal Başkanı"],
+  [25,"YÜCE ÇAY TANRISI"],[35,"Çay Evreninin Yaratıcısı"]
 ];
-let sayi = oku("cay_sayi", 0);
-let sekerSayi = 0;
+function rutbe(L){ let r = rutbeler[0][1]; for (const [l, ad] of rutbeler) if (L >= l) r = ad; return r; }
 
-function rutbeBul(n){
-  let i = 0;
-  for (let k = 0; k < rutbeler.length; k++) if (n >= rutbeler[k][0]) i = k;
-  return i;
+/* ================= uçan yazı, duyuru, bildirim ================= */
+function ucan(yazi, x, y, yesil){
+  const d = document.createElement("div");
+  d.className = "ucan" + (yesil ? " yesil" : "");
+  d.textContent = yazi;
+  d.style.left = x + "px"; d.style.top = y + "px";
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1000);
 }
-function guncelle(){
-  $("sayi").textContent = sayi;
-  const i = rutbeBul(sayi);
-  $("rutbe").textContent = rutbeler[i][1];
-  const sonraki = rutbeler[i+1];
-  if (sonraki){
-    const bas = rutbeler[i][0];
-    $("cubuk").style.width = ((sayi - bas) / (sonraki[0] - bas) * 100) + "%";
-    $("sonraki").textContent = "Sonraki rütbe: " + sonraki[1] + " (" + (sonraki[0] - sayi) + " bardak kaldı)";
-  } else {
-    $("cubuk").style.width = "100%";
-    $("sonraki").textContent = "Daha yükselecek yer kalmadı. Efsanesin.";
+function duyuru(html){
+  const d = $("duyuru"), f = $("flas");
+  d.innerHTML = html;
+  d.classList.remove("goster"); f.classList.remove("ac");
+  void d.offsetWidth;
+  d.classList.add("goster"); f.classList.add("ac");
+}
+const tostKuyruk = []; let tostAcik = false;
+function tost(ik, ust, ad, ac){
+  tostKuyruk.push([ik, ust, ad, ac]);
+  if (!tostAcik) tostSiradaki();
+}
+function tostSiradaki(){
+  const t = tostKuyruk.shift();
+  if (!t){ tostAcik = false; return; }
+  tostAcik = true;
+  $("tostIk").textContent = t[0]; $("tostUst").textContent = t[1]; $("tostAd").textContent = t[2]; $("tostAc").textContent = t[3];
+  basarimSesi();
+  $("tost").classList.add("goster");
+  setTimeout(() => { $("tost").classList.remove("goster"); setTimeout(tostSiradaki, 450); }, 2700);
+}
+function mesaj(m){
+  const k = $("mesaj"); k.style.opacity = 0;
+  setTimeout(() => { k.textContent = m; k.style.opacity = 1; }, 180);
+}
+
+/* ================= XP ve yaprak ================= */
+function xpVer(miktar){
+  const once = seviye();
+  S.xp += Math.max(0, Math.round(miktar));
+  const sonra = seviye();
+  if (sonra > once){
+    const ar = once < 1 ? 1 : once;
+    const yeniR = rutbe(sonra) !== rutbe(ar);
+    const odul = 10 * sonra;
+    yaprakVer(odul);
+    duyuru("SEVİYE " + sonra + "!<small>" + (yeniR ? "Yeni rütbe: " + rutbe(sonra) : "+" + odul + " 🍃 ödül") + "</small>");
+    seviyeSesi(); yagdir(yeniR ? 50 : 25);
+    $("lv").classList.remove("zipla"); void $("lv").offsetWidth; $("lv").classList.add("zipla");
   }
-  // sertifika
+}
+function yaprakVer(n){
+  S.yaprak += n; S.toplamYaprak += n;
+  const y = $("yaprak"); y.classList.remove("pop"); void y.offsetWidth; y.classList.add("pop");
+}
+function hud(){
+  const L = seviye(), bas = lvlBas(L), son = lvlBas(L + 1);
+  $("lvSayi").textContent = L;
+  $("hudRutbe").textContent = rutbe(L);
+  $("xpYazi").textContent = (S.xp - bas) + " / " + (son - bas) + " XP";
+  $("xpBar").style.width = ((S.xp - bas) / (son - bas) * 100) + "%";
+  $("yaprak").textContent = "🍃 " + bicim(S.yaprak);
+  // sertifika + istatistik + kahve
   $("sertKim").textContent = ISIM || "Çay Efendisi";
-  $("sertSayi").textContent = sayi;
-  $("sertUnvan").textContent = "“" + rutbeler[i][1] + "”";
-  $("ihanet").textContent = kahveSayi
-    ? "Kayıtlı kahve ihaneti: " + kahveSayi + (kahveSayi > 9 ? " (artık sen bir kahve casususun)" : "")
+  $("sertSayi").textContent = S.bardak;
+  $("sertSv").textContent = L;
+  $("sertUnvan").textContent = "“" + rutbe(L) + "”";
+  $("ihanet").textContent = S.ihanet
+    ? "Kayıtlı kahve ihaneti: " + S.ihanet + (S.ihanet > 9 ? " (artık sen bir kahve casususun)" : "")
     : "Kayıtlı kahve ihaneti: 0 (sicilin temiz)";
+  $("istat").innerHTML = [
+    [S.bardak, "bardak çay"], [S.toplamYudum, "yudum"], [S.enCombo, "en yüksek kombo"],
+    [bicim(S.xp), "toplam XP"], [S.seri + " gün", "çay serisi"], [S.ihanet, "kahve ihaneti"]
+  ].map(([b, s]) => "<div><b>" + b + "</b><small>" + s + "</small></div>").join("");
+  dukkanCiz();
 }
-let kahveSayi = oku("kahve_sayi", 0);
-let kahveModu = false;
-$("sertTarih").textContent = new Date().toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
-guncelle();
+const bicim = n => n >= 10000 ? (n/1000).toFixed(1).replace(".0","") + "B" : String(n);
 
-/* ---------- bardak ---------- */
-let mesgul = false;
-function bosalt(){ $("cayRect").style.transform = "translateY(160px)"; }
-function doldur(){ $("cayRect").style.transform = "translateY(0)"; }
+/* ================= demlilik ================= */
+const paletler = {
+  acik:   ["#a85a1a","#f0a046","#d07a2a","#8a4510"],
+  tavsan: ["#7a1c05","#d9531a","#b23a12","#5e1404"],
+  koyu:   ["#3d0a02","#8a2a0c","#6a1d06","#2a0601"],
+  komur:  ["#120302","#2e0a04","#1f0603","#080101"],
+  altin:  ["#8a6a00","#fff1a8","#f5c542","#7a5200"]
+};
+function boya(ad){
+  const st = document.querySelectorAll("#cayRenk stop");
+  paletler[ad].forEach((r, i) => st[i].setAttribute("stop-color", r));
+}
+const demler = [
+  {ad:"acik",  isim:"Açık",         x:0.8, yorum:"Bu çay utangaç. Biraz daha demlesek mi?"},
+  {ad:"tavsan",isim:"Tavşan Kanı",  x:1.5, yorum:"Mükemmel kıvam. Atalarımız bu renk için yaşadı."},
+  {ad:"koyu",  isim:"Demli",        x:1.2, yorum:"Ciddi bir çay. Toplantıda içilecek türden."},
+  {ad:"komur", isim:"Kömür Karası", x:1.0, yorum:"Bu çay seni izliyor. Her yudumda kalbin titrer."}
+];
+let altinModu = false, kahveModu = false;
+function demUygula(){
+  const d = demler[S.dem];
+  $("dem").value = S.dem;
+  $("demAd").textContent = d.isim;
+  $("demCarpan").textContent = "XP ×" + d.x;
+  $("demYorum").textContent = d.yorum;
+  if (!altinModu) boya(d.ad);
+}
+$("dem").addEventListener("input", () => { S.dem = +$("dem").value; demUygula(); tin(600 + S.dem*250, .2, .15); kaydet(); });
 
-$("sahne").addEventListener("click", () => {
-  if (mesgul) return; mesgul = true;
-  hupur();
-  $("buhar").style.opacity = 0;
-  bosalt();
-  sekerSayi = 0;
-  if (kahveModu){
-    kahveSayi++; yaz("kahve_sayi", kahveSayi);
-    setTimeout(() => {
-      guncelle();
-      if (kahveSayi === 1) duyuru("⚠️ İHANET TESPİT EDİLDİ ⚠️");
-      else if (kahveSayi % 5 === 0) duyuru("☕ " + kahveSayi + ". KAHVE ☕");
-      $("kehanet").textContent = "☕ " + kahveSozleri[Math.floor(Math.random()*kahveSozleri.length)];
-      setTimeout(() => {
-        doldur(); kasik(); $("buhar").style.opacity = 1;
-        setTimeout(() => { mesgul = false; }, 900);
-      }, 500);
-    }, 900);
-    return;
+/* ================= bardak görünümleri ================= */
+const skinler = {
+  klasik:    {ad:"Klasik İnce Belli",  ikon:"🫖", fiyat:0,    cam:"rgba(255,255,255,.75)", yaldiz:"#f5c542", sinif:""},
+  kristal:   {ad:"Kristal Bardak",     ikon:"💎", fiyat:120,  cam:"#9ff6ff", yaldiz:"#d8fbff", sinif:"kristal"},
+  gokkusagi: {ad:"Gökkuşağı Bardak",   ikon:"🌈", fiyat:400,  cam:"#ff5a5a", yaldiz:"#ffd400", sinif:"gokkusagi"},
+  elmas:     {ad:"Elmas Kakmalı",      ikon:"✨", fiyat:1200, cam:"#ffffff", yaldiz:"#ffffff", sinif:"elmas"}
+};
+function skinUygula(){
+  const sk = skinler[S.skin] || skinler.klasik;
+  $("cam").setAttribute("stroke", sk.cam);
+  $("cam").setAttribute("stroke-width", S.skin === "klasik" ? "2.5" : "3.5");
+  $("yaldiz").setAttribute("stroke", sk.yaldiz);
+  $("sahne").classList.remove("kristal","gokkusagi","elmas");
+  if (sk.sinif) $("sahne").classList.add(sk.sinif);
+}
+
+/* ================= dükkân ================= */
+const semaverFiyat = () => Math.round(25 * Math.pow(2.1, S.semaver));
+const simitFiyat   = () => Math.round(40 * Math.pow(2.3, S.simit));
+const MAX_SEVIYE = 10;
+function dukkanCiz(){
+  let h = "";
+  h += urunHTML("🏭", "Semaver", "Sen yokken de çay kaynatır. Saniyede +" + (S.semaver + 1) + " 🍃 kazandırır.",
+                S.semaver, S.semaver >= MAX_SEVIYE ? null : semaverFiyat(), "semaver");
+  h += urunHTML("🥯", "Simit", "Çayın yanına simit. Her seviye XP'yi %25 artırır.",
+                S.simit, S.simit >= MAX_SEVIYE ? null : simitFiyat(), "simit");
+  for (const id in skinler){
+    if (id === "klasik") continue;
+    const sk = skinler[id];
+    const var_ = S.skinler.includes(id);
+    h += '<div class="urun"><div class="ust"><span class="ikon">' + sk.ikon + '</span><div><b>' + sk.ad + '</b><div class="sv">BARDAK GÖRÜNÜMÜ</div></div></div>'
+      + '<small>Sadece havası var. Ama ne hava.</small>'
+      + (S.skin === id
+          ? '<button data-kullan="klasik">✔ Kullanılıyor (çıkar)</button>'
+          : var_ ? '<button data-kullan="' + id + '">Kullan</button>'
+                 : '<button data-skin="' + id + '"' + (S.yaprak < sk.fiyat ? " disabled" : "") + '>Satın al — ' + sk.fiyat + ' 🍃</button>')
+      + '</div>';
   }
-  const eski = rutbeBul(sayi);
-  sayi++; yaz("cay_sayi", sayi);
-  setTimeout(() => {
-    guncelle();
-    if (rutbeBul(sayi) > eski){
-      duyuru("👑 " + rutbeler[rutbeBul(sayi)][1].toLocaleUpperCase("tr") + " 👑");
-      fanfar(); yagdir(45);
-    } else if (sayi % 10 === 0){
-      duyuru(sayi + ". BARDAK!"); yagdir(25);
-    }
-    setTimeout(() => {
-      doldur(); kasik(); $("buhar").style.opacity = 1;
-      setTimeout(() => { mesgul = false; }, 900);
-    }, 500);
-  }, 900);
+  if ($("urunler").innerHTML !== h) $("urunler").innerHTML = h;
+  $("pasif").textContent = S.semaver
+    ? "🏭 Semaverin saniyede " + S.semaver + " 🍃 üretiyor."
+    : "🍃 Yaprakları yudum alarak, bardak bitirerek ve başarım açarak kazanırsın.";
+}
+function urunHTML(ikon, ad, ac, sv, fiyat, id){
+  return '<div class="urun"><div class="ust"><span class="ikon">' + ikon + '</span><div><b>' + ad + '</b><div class="sv">SEVİYE ' + sv + '/' + MAX_SEVIYE + '</div></div></div>'
+    + '<small>' + ac + '</small>'
+    + (fiyat === null ? '<button disabled>MAKSİMUM</button>'
+       : '<button data-al="' + id + '"' + (S.yaprak < fiyat ? " disabled" : "") + '>Geliştir — ' + fiyat + ' 🍃</button>')
+    + '</div>';
+}
+$("urunler").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.al === "semaver" && S.yaprak >= semaverFiyat()){
+    S.yaprak -= semaverFiyat(); S.semaver++; mesaj("🏭 Semaver " + S.semaver + ". seviyeye çıktı. Fokur fokur kaynıyor.");
+  } else if (b.dataset.al === "simit" && S.yaprak >= simitFiyat()){
+    S.yaprak -= simitFiyat(); S.simit++; mesaj("🥯 Simit " + S.simit + ". seviye. Susamlar parlıyor.");
+  } else if (b.dataset.skin){
+    const sk = skinler[b.dataset.skin];
+    if (S.yaprak < sk.fiyat) return;
+    S.yaprak -= sk.fiyat; S.skinler.push(b.dataset.skin); S.skin = b.dataset.skin;
+    skinUygula(); duyuru(sk.ikon + " " + sk.ad.toLocaleUpperCase("tr") + "<small>Yeni bardak alındı</small>"); yagdir(30);
+  } else if (b.dataset.kullan){
+    S.skin = b.dataset.kullan; skinUygula();
+  } else return;
+  kasik(); basarimKontrol(); hud(); kaydet();
 });
 
-/* ---------- şeker ---------- */
+/* ================= yudum (ana oyun) ================= */
+const YUDUM_BARDAK = 5, YUDUM_FINCAN = 3;
+let combo = 0, sonYudum = 0, kilit = false, comboZaman = null;
+function yudumlariCiz(){
+  const n = kahveModu ? YUDUM_FINCAN : YUDUM_BARDAK;
+  const alinan = kahveModu ? S.kahveYudum : S.yudum;
+  let h = "";
+  for (let i = 0; i < n; i++) h += '<i class="' + (i >= alinan ? "dolu" : "") + '"></i>';
+  $("yudumlar").innerHTML = h;
+}
+function cayDolulugu(yavas){
+  const r = $("cayRect");
+  r.classList.toggle("yavas", !!yavas);
+  r.style.transform = "translateY(" + (S.yudum * 30) + "px)";
+  $("buhar").style.opacity = S.yudum >= 3 ? 0 : 1;
+}
+function kahveDolulugu(){
+  const y = $("kahveYuzey");
+  y.style.transform = "translateY(" + (S.kahveYudum * 7) + "px) scale(" + (1 - S.kahveYudum*0.08) + ")";
+  y.style.transformOrigin = "100px 109px";
+  y.style.opacity = S.kahveYudum >= YUDUM_FINCAN ? 0 : 1;
+  $("buhar").style.opacity = S.kahveYudum >= 2 ? 0 : 1;
+}
+function comboGoster(){
+  const c = $("combo");
+  if (combo >= 3){
+    c.textContent = "KOMBO x" + combo;
+    c.classList.remove("goster"); void c.offsetWidth; c.classList.add("goster");
+  }
+  clearTimeout(comboZaman);
+  comboZaman = setTimeout(() => { combo = 0; c.classList.remove("goster"); }, 1300);
+}
+
+$("sahne").addEventListener("pointerdown", () => $("sahne").classList.add("bas"));
+["pointerup","pointerleave","pointercancel"].forEach(ev => $("sahne").addEventListener(ev, () => $("sahne").classList.remove("bas")));
+
+$("sahne").addEventListener("click", e => {
+  const now = Date.now();
+  if (kilit){
+    // bardak dolarken kombo düşmesin
+    if (!kahveModu && now - sonYudum < 1300){ sonYudum = now; comboGoster(); }
+    return;
+  }
+  combo = (now - sonYudum < 1300) ? combo + 1 : 1;
+  sonYudum = now;
+  if (combo > S.enCombo) S.enCombo = combo;
+  comboGoster();
+  const x = e.clientX || window.innerWidth/2, y = e.clientY || window.innerHeight/2;
+  if (kahveModu) kahveYudumu(x, y); else cayYudumu(x, y);
+  basarimKontrol(); hud(); kaydet();
+});
+
+function carpan(){
+  return demler[S.dem].x * (1 + 0.25*S.simit) * (1 + Math.min(combo, 30)*0.04) * (altinModu ? 2 : 1);
+}
+function cayYudumu(x, y){
+  S.yudum++; S.toplamYudum++;
+  yudumSesi(combo);
+  const xp = Math.round(5 * carpan());
+  xpVer(xp);
+  const yp = 1 + (combo >= 10 ? 1 : 0) + (combo >= 25 ? 1 : 0);
+  yaprakVer(yp);
+  ucan("+" + xp + " XP", x, y - 20);
+  ucan("+" + yp + " 🍃", x + 40, y + 10, true);
+  if (S.dem === 3){ document.body.classList.remove("titre"); void document.body.offsetWidth; document.body.classList.add("titre"); }
+  const saat = new Date().getHours();
+  if (saat < 5) S.geceCayi = true;
+  if (saat >= 6 && saat < 9) S.sabahCayi = true;
+  cayDolulugu();
+  yudumlariCiz();
+  if (S.yudum >= YUDUM_BARDAK){
+    kilit = true;
+    S.bardak++;
+    if (S.dem === 1) S.tavsanBardak++;
+    if (S.dem === 3) S.komurBardak++;
+    if (S.sekerBuBardak > S.maxSekerBardak) S.maxSekerBardak = S.sekerBuBardak;
+    S.sekerBuBardak = 0;
+    const bonus = Math.round(10 * carpan());
+    xpVer(bonus); yaprakVer(5);
+    setTimeout(() => ucan("BARDAK BİTTİ! +" + bonus + " XP", window.innerWidth/2, window.innerHeight*0.35), 150);
+    if (S.bardak % 10 === 0){ duyuru(S.bardak + ". BARDAK!<small>Bardak ustası</small>"); yagdir(30); }
+    setTimeout(() => {
+      S.yudum = 0; cayDolulugu(true); yudumlariCiz(); kasik();
+      setTimeout(() => { kilit = false; }, 150);
+      kaydet();
+    }, 320);
+  }
+}
+
+/* ================= kahve ================= */
+const kahveSozleri = [
+  "Siyah bir ihanet. Ama köpüklü.",
+  "Çay meclisi bunu görmedi sayacak. Bu seferlik.",
+  "Kahve içmek suç değil, sadece… şüpheli.",
+  "Kırk yıl hatırı varmış. Çayın hatırı kırk bin yıl.",
+  "Rize'de bir demlik sessizce ağladı.",
+  "Bir yudum kahve, yüz yudum vicdan azabı.",
+  "Bu bir kahve değil, bu bir sadakat testi. Kaybettin."
+];
+function kahveYudumu(x, y){
+  S.kahveYudum++; S.toplamYudum++;
+  kayan(180, 80, .25, .25);
+  xpVer(2); ucan("+2 XP", x, y - 20);
+  kahveDolulugu(); yudumlariCiz();
+  mesaj("☕ " + kahveSozleri[Math.floor(Math.random()*kahveSozleri.length)]);
+  if (S.kahveYudum >= YUDUM_FINCAN){
+    kilit = true;
+    S.ihanet++;
+    if (S.ihanet === 1) duyuru("⚠️ İHANET TESPİT EDİLDİ ⚠️<small>Çay meclisi bilgilendirildi</small>");
+    setTimeout(falAc, S.ihanet === 1 ? 1600 : 600);
+  }
+}
+const falSekiller = [
+  ["bir KUŞ", "yakında haber alacaksın. Haber şu: çaya dönmen lazım."],
+  ["bir YOL", "uzun bir yolculuk var. Yolun sonunda bir çay ocağı bekliyor."],
+  ["bir KALP", "biri seni çok seviyor. Büyük ihtimalle çaycı abi."],
+  ["bir BALIK", "kısmet geliyor. Kısmetin adı: bedava çay."],
+  ["bir DAĞ", "önünde büyük bir engel var. O engel bu fincan. Aşacaksın."],
+  ["bir SEMAVER", "bu çok büyük bir işaret. Kahve içen biri için fazla bile."],
+  ["bir YÜZÜK", "bir bağlılık görüyorum… ama kime? Çaya mı kahveye mi? Karar ver."],
+  ["üç NOKTA", "üç gün, üç hafta ya da üç bardak çay içinde güzel bir şey olacak."],
+  ["bir ANAHTAR", "kapalı bir kapı açılacak. Arkasında demlik var."],
+  ["bir YILAN", "yakınında bir düşman var. Poşet çay olabilir, dikkatli ol."],
+  ["bir TAÇ", "imparatorluk seni bekliyor, ama kahveyle değil."],
+  ["bir İNCE BELLİ BARDAK", "fincanın bile çay özlüyor. Mesajı aldın."]
+];
+const falSonlari = [
+  "Telve diyor ki: 'Kırk yıl hatır mı? Çayın yanında adı bile geçmez.'",
+  "Falın sonu net: Bir çay iç, her şey düzelir.",
+  "Fincan sana küstü. Çaya dönersen barışır.",
+  "Niyetin tutacak. Ama önce bir tavşan kanı çay şart.",
+  "Kahve falına inanma, çaya inan. Ama bu fal doğru."
+];
+function falAc(){
+  const i = Math.floor(Math.random()*falSekiller.length);
+  let j; do { j = Math.floor(Math.random()*falSekiller.length); } while (j === i);
+  const a = falSekiller[i], b = falSekiller[j];
+  $("falYazi").innerHTML =
+    "Fincanının dibinde <b>" + a[0] + "</b> görüyorum: " + a[1] + "<br><br>" +
+    "Kenarda da <b>" + b[0] + "</b> var: " + b[1] + "<br><br><i>" +
+    falSonlari[Math.floor(Math.random()*falSonlari.length)] + "</i>";
+  S.fal++; xpVer(5); yaprakVer(3);
+  [880,1100,1320,1760].forEach((f,k)=>setTimeout(()=>tin(f,.6,.1),k*110));
+  $("perde").classList.add("ac");
+  basarimKontrol(); hud(); kaydet();
+}
+$("falKapat").addEventListener("click", () => {
+  $("perde").classList.remove("ac");
+  S.kahveYudum = 0; kahveDolulugu(); yudumlariCiz(); kasik();
+  kilit = false; kaydet();
+});
+function kahveModunuAyarla(acik){
+  kahveModu = acik;
+  document.body.classList.toggle("kahve-modu", acik);
+  $("kahveBtn").textContent = acik ? "🫖 Çaya Dön (Tövbe Et)" : "☕ Kahveye Geç";
+  $("ipucu").textContent = acik
+    ? "👆 Fincandan yudum al. 3 yudumda fincan biter, falına bakılır."
+    : "👆 Her dokunuş bir yudum. Hızlı içersen kombo yaparsın!";
+  yudumlariCiz(); kahveDolulugu(); cayDolulugu();
+}
+$("kahveBtn").addEventListener("click", () => {
+  if (kilit) return;
+  if (!kahveModu){
+    if (altinModu) altinAyarla(false);
+    kahveModunuAyarla(true);
+    mesaj("☕ Kahve moduna geçtin. Fincandan yudum al, siyah günaha gir.");
+    [700,900,700,500].forEach((f,i)=>setTimeout(()=>tin(f,.25,.13),i*110));
+  } else {
+    kahveModunuAyarla(false);
+    S.tovbe++;
+    mesaj("🫖 Tövben kabul edildi. Yüce Çay seni affetti.");
+    duyuru("🫖 TÖVBE KABUL 🫖"); fanfar();
+  }
+  basarimKontrol(); hud(); kaydet();
+});
+
+/* ================= şeker, kehanet, çaycı, yağmur ================= */
 const sekerSozleri = [
   "Bir şeker. Klasik. Saygın.",
   "İki şeker. Hâlâ kabul edilebilir.",
@@ -472,17 +920,18 @@ const sekerSozleri = [
   "Kaşık bardağın içinde dik duruyor. Durdur bunu."
 ];
 $("sekerBtn").addEventListener("click", () => {
+  if (kahveModu){ mesaj("☕ Türk kahvesine sonradan şeker atılmaz. Bunu kahveciler bile bilir."); return; }
   const s = $("seker");
   s.style.transition = "none"; s.style.transform = "translateY(0)"; s.style.opacity = 1;
-  void s.getBoundingClientRect();
-  s.style.transition = "";
+  void s.getBoundingClientRect(); s.style.transition = "";
   s.style.transform = "translateY(150px)";
   setTimeout(() => { s.style.opacity = 0; tin(1800,.15,.2); setTimeout(kasik,150); }, 700);
-  $("kehanet").textContent = sekerSozleri[Math.min(sekerSayi, sekerSozleri.length - 1)];
-  sekerSayi++;
+  mesaj("🧊 " + sekerSozleri[Math.min(S.sekerBuBardak, sekerSozleri.length - 1)]);
+  S.sekerBuBardak++; S.seker++;
+  if (S.sekerBuBardak > S.maxSekerBardak) S.maxSekerBardak = S.sekerBuBardak;
+  xpVer(1); basarimKontrol(); hud(); kaydet();
 });
 
-/* ---------- kehanet ---------- */
 const kehanetler = [
   "Bugün tam 14 bardak çay içeceksin. Kaçınılmaz.",
   "Yakında biri sana 'Çay koyayım mı?' diyecek. Evet de.",
@@ -495,107 +944,17 @@ const kehanetler = [
   "Yıldızlar hizalandı: bugün demli günü.",
   "Bardağının dibinde geleceğin yazıyor: 'Bir çay daha.'",
   "Çay soğumadan iç. Hayat da öyle.",
-  "Gizli bir hayranın var. Çaydanlık."
+  "Gizli bir hayranın var. Çaydanlık.",
+  "Başlığın bir sırrı var. Sabırlı parmaklar onu bulur."
 ];
 let sonKehanet = -1;
 $("kehanetBtn").addEventListener("click", () => {
   let i; do { i = Math.floor(Math.random()*kehanetler.length); } while (i === sonKehanet);
   sonKehanet = i;
-  const k = $("kehanet");
-  k.style.opacity = 0;
-  [880,1320,1760].forEach((f,j)=>setTimeout(()=>tin(f,.6,.12),j*90));
-  setTimeout(() => { k.textContent = "🔮 " + kehanetler[i]; k.style.opacity = 1; }, 300);
+  [880,1320,1760].forEach((f,j)=>setTimeout(()=>tin(f,.6,.11),j*90));
+  mesaj("🔮 " + kehanetler[i]);
 });
 
-/* ---------- çay yağmuru ---------- */
-const miniBardak = renk => '<svg viewBox="0 30 200 205" width="100%"><path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z" fill="' + renk + '" stroke="#fff" stroke-width="6"/><path d="M58,40 L142,40" stroke="#f5c542" stroke-width="10"/><ellipse cx="100" cy="214" rx="86" ry="17" fill="#f5c542"/></svg>';
-function yagdir(adet){
-  const renk = kahveModu ? "#4a2a12" : (altinModu ? "#f5c542" : "#c0461a");
-  for (let i = 0; i < adet; i++){
-    const d = document.createElement("div");
-    d.className = "yagmur";
-    const w = 22 + Math.random()*34;
-    d.style.width = w + "px";
-    d.style.left = (Math.random()*100) + "vw";
-    d.style.setProperty("--r", (Math.random()*720 - 360) + "deg");
-    d.style.animationDuration = (2 + Math.random()*2.5) + "s";
-    d.style.animationDelay = (Math.random()*1.2) + "s";
-    d.innerHTML = miniBardak(renk);
-    document.body.appendChild(d);
-    setTimeout(() => d.remove(), 6000);
-  }
-}
-$("yagmurBtn").addEventListener("click", () => { yagdir(60); fanfar(); });
-
-/* ---------- büyük duyuru ---------- */
-function duyuru(yazi){
-  const d = $("duyuru"), f = $("flas");
-  d.textContent = yazi;
-  d.classList.remove("goster"); f.classList.remove("ac");
-  void d.offsetWidth;
-  d.classList.add("goster"); f.classList.add("ac");
-}
-
-/* ---------- bardak rengi ---------- */
-const paletler = {
-  acik:   ["#a85a1a","#f0a046","#d07a2a","#8a4510"],
-  tavsan: ["#7a1c05","#d9531a","#b23a12","#5e1404"],
-  koyu:   ["#3d0a02","#8a2a0c","#6a1d06","#2a0601"],
-  komur:  ["#120302","#2e0a04","#1f0603","#080101"],
-  kahve:  ["#1a0d04","#6b3f1d","#3d2210","#0f0702"],
-  altin:  ["#8a6a00","#fff1a8","#f5c542","#7a5200"]
-};
-function boya(ad){
-  const st = document.querySelectorAll("#cayRenk stop");
-  paletler[ad].forEach((r, i) => st[i].setAttribute("stop-color", r));
-}
-
-/* ---------- demlilik ayarı ---------- */
-const demler = [
-  ["acik",  "Açık",           "Bu çay utangaç. Biraz daha demlesek mi?"],
-  ["tavsan","Tavşan Kanı",    "Mükemmel. Atalarımız bu renk için yaşadı."],
-  ["koyu",  "Demli",          "Ciddi bir çay. Toplantıda içilecek türden."],
-  ["komur", "Kömür Karası",   "Bu çay seni izliyor. Kalbin 3 gün atacak."]
-];
-let altinModu = false;
-function demUygula(){
-  const d = demler[+$("dem").value];
-  $("demAd").textContent = d[1];
-  $("demYorum").textContent = d[2];
-  if (!kahveModu && !altinModu) boya(d[0]);
-}
-$("dem").addEventListener("input", () => { demUygula(); tin(600 + (+$("dem").value)*250, .2, .15); });
-demUygula();
-
-/* ---------- kahve (ihanet) ---------- */
-const kahveSozleri = [
-  "Siyah bir ihanet. Ama köpüklü.",
-  "Çay meclisi bunu görmedi sayacak. Bu seferlik.",
-  "Kahve içmek suç değil, sadece… şüpheli.",
-  "Kırk yıl hatırı varmış. Çayın hatırı kırk bin yıl.",
-  "Telveye bakıyorum: içinde bir çay bardağı görüyorum. Pişmansın.",
-  "Rize'de bir demlik sessizce ağladı.",
-  "Bir yudum kahve, yüz yudum vicdan azabı.",
-  "Bu bir kahve değil, bu bir sadakat testi. Kaybettin."
-];
-$("kahveBtn").addEventListener("click", () => {
-  kahveModu = !kahveModu;
-  document.body.classList.toggle("kahve-modu", kahveModu);
-  if (kahveModu){
-    altinModu = false;
-    boya("kahve");
-    $("kahveBtn").textContent = "🫖 Çaya Dön (Tövbe Et)";
-    $("kehanet").textContent = "☕ Kahve moduna geçtin. Bardağa dokun, siyah günaha gir.";
-    [700,900,700,500].forEach((f,i)=>setTimeout(()=>tin(f,.25,.15),i*110));
-  } else {
-    demUygula();
-    $("kahveBtn").textContent = "☕ Kahveye Geç";
-    $("kehanet").textContent = "🫖 Tövben kabul edildi. Yüce Çay seni affetti.";
-    duyuru("🫖 TÖVBE KABUL 🫖"); fanfar();
-  }
-});
-
-/* ---------- çaycı ---------- */
 const cayciSozleri = [
   "Geliyooor abi!",
   "İki dakika abi, demlik yeni kondu.",
@@ -610,35 +969,148 @@ const cayciSozleri = [
 ];
 let sonCayci = -1;
 $("cayciBtn").addEventListener("click", () => {
-  tin(1500,.6,.25); setTimeout(()=>tin(1500,.6,.2),180);
+  tin(1500,.6,.22); setTimeout(()=>tin(1500,.6,.18),180);
   let i; do { i = Math.floor(Math.random()*cayciSozleri.length); } while (i === sonCayci);
   sonCayci = i;
-  setTimeout(() => { $("kehanet").textContent = "🛎️ Çaycı: “" + cayciSozleri[i] + "”"; }, 400);
+  S.cayci++;
+  setTimeout(() => mesaj("🛎️ Çaycı: “" + cayciSozleri[i] + "”"), 300);
+  basarimKontrol(); hud(); kaydet();
 });
 
-/* ---------- gizli: başlığa 7 kez dokun ---------- */
+const miniBardak = renk => '<svg viewBox="0 30 200 205" width="100%"><path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z" fill="' + renk + '" stroke="#fff" stroke-width="6"/><path d="M58,40 L142,40" stroke="#f5c542" stroke-width="10"/><ellipse cx="100" cy="214" rx="86" ry="17" fill="#f5c542"/></svg>';
+const miniFincan = '<svg viewBox="30 90 160 125" width="100%"><ellipse cx="100" cy="206" rx="84" ry="10" fill="#f5c542"/><path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#fff" stroke-width="11"/><path d="M45,108 Q46,176 82,196 L118,196 Q154,176 155,108 Z" fill="#fffaf2"/><ellipse cx="100" cy="108" rx="55" ry="11" fill="#4a2a12"/></svg>';
+function yagdir(adet){
+  const renk = altinModu ? "#f5c542" : "#c0461a";
+  for (let i = 0; i < adet; i++){
+    const d = document.createElement("div");
+    d.className = "yagmur";
+    d.style.width = (22 + Math.random()*34) + "px";
+    d.style.left = (Math.random()*100) + "vw";
+    d.style.setProperty("--r", (Math.random()*720 - 360) + "deg");
+    d.style.animationDuration = (2 + Math.random()*2.5) + "s";
+    d.style.animationDelay = (Math.random()*1.2) + "s";
+    d.innerHTML = kahveModu ? miniFincan : miniBardak(renk);
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 6000);
+  }
+}
+$("yagmurBtn").addEventListener("click", () => { yagdir(60); fanfar(); });
+
+/* ================= gizli altın semaver ================= */
+function altinAyarla(acik){
+  altinModu = acik;
+  document.body.classList.toggle("altin-modu", acik);
+  if (acik) boya("altin"); else demUygula();
+}
 let baslikTik = 0, baslikZaman = 0;
-document.querySelector("h1").addEventListener("click", () => {
+$("baslik").addEventListener("click", () => {
   const simdi = Date.now();
   baslikTik = (simdi - baslikZaman < 1500) ? baslikTik + 1 : 1;
   baslikZaman = simdi;
   if (baslikTik >= 7){
     baslikTik = 0;
-    altinModu = !altinModu;
-    if (altinModu){
-      if (kahveModu) $("kahveBtn").click();
-      boya("altin");
-      duyuru("✨ ALTIN SEMAVER MODU ✨"); fanfar(); yagdir(70);
-      $("kehanet").textContent = "✨ Gizli Altın Semaver'i buldun. Artık sıvı altın içiyorsun.";
+    if (!altinModu){
+      if (kahveModu) kahveModunuAyarla(false);
+      altinAyarla(true);
+      S.altinBulundu = true;
+      duyuru("✨ ALTIN SEMAVER ✨<small>Bu modda XP iki katı</small>"); fanfar(); yagdir(70);
+      mesaj("✨ Gizli Altın Semaver'i buldun. Artık sıvı altın içiyorsun.");
     } else {
-      demUygula();
-      $("kehanet").textContent = "Altın semaver yeniden saklandı.";
+      altinAyarla(false);
+      mesaj("Altın semaver yeniden saklandı.");
     }
+    basarimKontrol(); hud(); kaydet();
   }
 });
 
-/* ilk açılış */
-setTimeout(() => yagdir(18), 400);
+/* ================= başarımlar ================= */
+const BASARIMLAR = [
+  ["ilk",     "🍵", "İlk Yudum",          "İlk yudumunu al",                     () => S.toplamYudum >= 1],
+  ["b10",     "🥉", "Isınma Turu",        "10 bardak çay iç",                    () => S.bardak >= 10],
+  ["b50",     "🥈", "Ciddi Tiryaki",      "50 bardak çay iç",                    () => S.bardak >= 50],
+  ["b100",    "🥇", "Çay Canavarı",       "100 bardak çay iç",                   () => S.bardak >= 100],
+  ["combo10", "🔥", "Hızlı Höpürtü",      "10'luk kombo yap",                    () => S.enCombo >= 10],
+  ["combo25", "⚡", "Işık Hızında Çay",   "25'lik kombo yap",                    () => S.enCombo >= 25],
+  ["tavsan",  "🐰", "Tam Kıvamında",      "Tavşan kanı ile 10 bardak iç",        () => S.tavsanBardak >= 10],
+  ["komur",   "⚫", "Kalp Çarpıntısı",    "Kömür karası bir bardağı bitir",      () => S.komurBardak >= 1],
+  ["seker",   "🍬", "Şeker Koması",       "Tek bardağa 6 şeker at",              () => S.maxSekerBardak >= 6],
+  ["cayci",   "🛎️", "Müdavim",            "Çaycıyı 15 kez çağır",                () => S.cayci >= 15],
+  ["hain",    "☕", "Hain",               "İlk fincan kahveni bitir",            () => S.ihanet >= 1],
+  ["tovbe",   "🫖", "Tövbekâr",           "Kahveden çaya geri dön",              () => S.tovbe >= 1],
+  ["fal",     "🔮", "Falcı Müşterisi",    "3 kez falına baktır",                 () => S.fal >= 3],
+  ["altin",   "✨", "Altın Semaver",      "Gizli modu bul",                      () => S.altinBulundu],
+  ["semaver", "🏭", "Semaver Baronu",     "Semaveri 5. seviyeye çıkar",          () => S.semaver >= 5],
+  ["simit",   "🥯", "Simitçi",            "Simiti 3. seviyeye çıkar",            () => S.simit >= 3],
+  ["skin",    "💎", "Koleksiyoncu",       "Tüm bardak görünümlerini al",         () => S.skinler.length >= 4],
+  ["zengin",  "🍃", "Yaprak Zengini",     "Toplam 1000 yaprak kazan",            () => S.toplamYaprak >= 1000],
+  ["seri3",   "📅", "Sadık Tiryaki",      "3 gün üst üste gel",                  () => S.enSeri >= 3],
+  ["gece",    "🌙", "Gece Kuşu",          "Gece 00.00–05.00 arası çay iç",       () => !!S.geceCayi],
+  ["sabah",   "🌅", "Sabah Çayı",         "Sabah 06.00–09.00 arası çay iç",      () => !!S.sabahCayi],
+  ["sv10",    "👑", "On Numara",          "10. seviyeye ulaş",                   () => seviye() >= 10],
+  ["sv25",    "🌌", "Çay Tanrısı",        "25. seviyeye ulaş",                   () => seviye() >= 25]
+];
+let basarimHazir = false;
+function basarimKontrol(){
+  for (const [id, ik, ad, ac, kosul] of BASARIMLAR){
+    if (!S.basarim[id] && kosul()){
+      S.basarim[id] = Date.now();
+      if (basarimHazir){ yaprakVer(25); tost(ik, "BAŞARIM AÇILDI · +25 🍃", ad, ac); }
+    }
+  }
+  basarimCiz();
+}
+function basarimCiz(){
+  let acik = 0;
+  const h = BASARIMLAR.map(([id, ik, ad, ac]) => {
+    const var_ = !!S.basarim[id]; if (var_) acik++;
+    return '<div class="bas-k' + (var_ ? "" : " kilitli") + '"><span class="ik">' + (var_ ? ik : "🔒") + '</span><b>' + ad + '</b>' + ac + '</div>';
+  }).join("");
+  if ($("basarimlar").innerHTML !== h) $("basarimlar").innerHTML = h;
+  $("basIlerleme").textContent = acik + " / " + BASARIMLAR.length + " başarım açıldı";
+}
+
+/* ================= sıfırla ================= */
+$("sifirla").addEventListener("click", () => {
+  if (confirm("Tüm ilerleme (XP, yaprak, başarımlar) silinecek. Emin misin?")){
+    try{ localStorage.removeItem("cay_oyun"); }catch(e){}
+    location.reload();
+  }
+});
+
+/* ================= semaver (pasif gelir) ================= */
+let tik = 0;
+setInterval(() => {
+  if (S.semaver > 0){
+    S.yaprak += S.semaver; S.toplamYaprak += S.semaver;
+    $("yaprak").textContent = "🍃 " + bicim(S.yaprak);
+    dukkanCiz();
+    if (++tik % 5 === 0){ basarimKontrol(); kaydet(); }
+  }
+}, 1000);
+
+/* ================= açılış ================= */
+(function acilis(){
+  // günlük seri
+  const bugun = new Date().toDateString();
+  if (S.sonGun !== bugun){
+    const dun = new Date(Date.now() - 864e5).toDateString();
+    S.seri = (S.sonGun === dun) ? S.seri + 1 : 1;
+    if (S.seri > S.enSeri) S.enSeri = S.seri;
+    const ilkGiris = !S.sonGun;
+    S.sonGun = bugun;
+    const bonus = Math.min(10 * S.seri, 100);
+    yaprakVer(bonus);
+    setTimeout(() => tost("📅", ilkGiris ? "HOŞ GELDİN" : "GÜNLÜK ÇAY BONUSU", "+" + bonus + " 🍃",
+      ilkGiris ? "İmparatorluğa katıldın. İlk çayın bizden." : S.seri + " gündür seri devam ediyor!"), 900);
+  }
+  S.kahveYudum = 0;  // sayfa açılınca fincan dolu başlar
+  if (S.yudum >= YUDUM_BARDAK) S.yudum = 0;
+  $("sertTarih").textContent = new Date().toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
+  demUygula(); skinUygula(); cayDolulugu(); kahveDolulugu(); yudumlariCiz();
+  basarimKontrol(); basarimHazir = true;
+  hud(); kaydet();
+  setTimeout(() => yagdir(18), 400);
+})();
 </script>
 </body>
 </html>
