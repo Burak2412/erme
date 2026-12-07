@@ -9,6 +9,7 @@
   :root{
     --altin:#f5c542; --altin2:#fff1a8; --cay:#b23a12; --gece:#12060a;
     --kart1:rgba(80,20,5,.88); --kart2:rgba(30,6,6,.93);
+    --seri:#ff7a1a; --termos:#5fc8ff;
   }
   *{box-sizing:border-box}
   html{background:#12060a}
@@ -29,7 +30,6 @@
     animation:don 40s linear infinite;
     -webkit-mask:radial-gradient(circle,#000 0%,transparent 60%);
             mask:radial-gradient(circle,#000 0%,transparent 60%);
-    transition:background .6s;
   }
   @keyframes don{to{transform:translate(-50%,-50%) rotate(360deg)}}
   .parilti{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -37,49 +37,65 @@
     background:var(--altin2);box-shadow:0 0 8px 2px var(--altin);
     animation:goz 3s ease-in-out infinite;opacity:0}
   @keyframes goz{50%{opacity:1;transform:scale(1.8)}}
-  body.kahve-modu .isinlar{background:repeating-conic-gradient(rgba(190,130,80,.16) 0deg 7deg,transparent 7deg 18deg)}
+  body.latte-modu .isinlar{background:repeating-conic-gradient(rgba(230,200,160,.16) 0deg 7deg,transparent 7deg 18deg)}
   body.altin-modu .isinlar{background:repeating-conic-gradient(rgba(255,230,120,.28) 0deg 7deg,transparent 7deg 18deg)}
 
   /* ---------- son dakika ---------- */
-  .bant{position:relative;z-index:7;background:#c4000f;color:#fff;height:34px;
-    font:bold 14px/34px Arial,sans-serif;letter-spacing:.5px;overflow:hidden;white-space:nowrap;display:flex}
+  .bant{position:relative;z-index:7;background:#c4000f;color:#fff;height:32px;
+    font:bold 14px/32px Arial,sans-serif;letter-spacing:.5px;overflow:hidden;white-space:nowrap;display:flex}
   .bant b{flex:none;background:#fff;color:#c4000f;padding:0 10px}
   .bant div{flex:1;overflow:hidden}
-  .bant span{display:inline-block;padding-left:100%;animation:kay 75s linear infinite}
+  .bant span{display:inline-block;padding-left:100%;animation:kay 80s linear infinite}
   @keyframes kay{to{transform:translateX(-100%)}}
 
   /* ---------- HUD ---------- */
-  .hud{
-    position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
-    padding:8px 12px;background:linear-gradient(180deg,rgba(18,4,4,.96),rgba(40,10,6,.92));
-    border-bottom:2px solid var(--altin);box-shadow:0 6px 18px rgba(0,0,0,.5);
-  }
-  .lv{flex:none;width:50px;height:50px;border-radius:50%;
+  .hud{position:sticky;top:0;z-index:6;padding:7px 10px 8px;
+    background:linear-gradient(180deg,rgba(18,4,4,.97),rgba(40,10,6,.94));
+    border-bottom:2px solid var(--altin);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  .hud-ust{display:flex;align-items:center;gap:10px}
+  .lv{flex:none;width:46px;height:46px;border-radius:50%;
     background:radial-gradient(circle at 35% 30%,var(--altin2),var(--altin) 45%,#9c6b00);
     color:#3a1500;display:flex;flex-direction:column;align-items:center;justify-content:center;
     box-shadow:0 0 0 3px #5a2a00,0 0 16px rgba(245,197,66,.6);font-weight:bold}
   .lv small{font:bold 9px Arial,sans-serif;letter-spacing:1px;margin-bottom:-2px}
-  .lv span{font-size:21px;line-height:1}
+  .lv span{font-size:20px;line-height:1}
   .lv.zipla{animation:zipla .6s}
   @keyframes zipla{30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(.95)}}
   .xpkutu{flex:1;min-width:0;text-align:left}
   .xpust{display:flex;justify-content:space-between;font-size:12px;gap:6px}
   .xpust b{color:var(--altin);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
-  .xpbar{height:12px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin-top:4px;
+  .xpbar{height:11px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin-top:4px;
     box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
   .xpbar div{height:100%;width:0;background:linear-gradient(90deg,#d9531a,var(--altin),var(--altin2));
     transition:width .35s;box-shadow:0 0 10px rgba(245,197,66,.8)}
-  .yaprak{flex:none;font:bold 15px Arial,sans-serif;color:#b7f28a;background:rgba(0,0,0,.35);
-    padding:6px 9px;border-radius:20px;border:1px solid rgba(183,242,138,.4);min-width:62px}
-  .yaprak.pop{animation:pop .3s}
-  @keyframes pop{50%{transform:scale(1.2)}}
-  .sesBtn{flex:none;background:none;border:none;font-size:22px;padding:4px;cursor:pointer;box-shadow:none}
+  .sesBtn{flex:none;background:none;border:none;font-size:22px;padding:2px;cursor:pointer;box-shadow:none}
   .sesBtn:active{transform:scale(.9)}
+  .hud-alt{display:flex;gap:6px;justify-content:center;margin-top:7px;flex-wrap:wrap}
+  .cip{display:flex;align-items:center;gap:4px;font:bold 14px/1 Arial,sans-serif;background:rgba(0,0,0,.4);
+    padding:4px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  .cip.pop{animation:pop .3s}
+  @keyframes pop{50%{transform:scale(1.2)}}
+  .cip-seri{color:#bbb;cursor:pointer}
+  .cip-seri.yandi{color:var(--seri);border-color:rgba(255,122,26,.6);box-shadow:0 0 12px rgba(255,122,26,.35)}
+  .cip-yaprak{color:#b7f28a;border-color:rgba(183,242,138,.4)}
+  .cip-altin{color:#ffd84a;border-color:rgba(255,216,74,.5)}
+  .cip-termos{color:var(--termos);border-color:rgba(95,200,255,.5)}
+  .cip-cift{color:#fff;background:linear-gradient(90deg,#c4000f,#ff7a1a);border:none;display:none}
+  .cip-cift.aktif{display:flex}
+
+  /* seri simgesi (alev yerine buharlı çay bardağı) */
+  .sIk{display:inline-block;line-height:0}
+  .sIk .g{fill:#6b5a55}
+  .sIk .b{stroke:#888;opacity:0}
+  .yandi .sIk .g,.sIk.yandi .g{fill:url(#seriGrad)}
+  .yandi .sIk .b,.sIk.yandi .b{opacity:1;animation:tut2 1.8s ease-in-out infinite}
+  .yandi .sIk svg,.sIk.yandi svg{filter:drop-shadow(0 0 4px #ff7a1a)}
+  @keyframes tut2{0%{transform:translateY(3px);opacity:0}50%{opacity:1}100%{transform:translateY(-4px);opacity:0}}
 
   main{position:relative;z-index:2;padding:10px 14px 40px;max-width:760px;margin:auto}
 
   h1{
-    margin:14px 0 4px;font-size:clamp(30px,8vw,64px);line-height:1.02;cursor:default;
+    margin:12px 0 4px;font-size:clamp(30px,8vw,64px);line-height:1.02;cursor:default;
     text-transform:uppercase;letter-spacing:2px;
     background:linear-gradient(100deg,#b8860b 0%,var(--altin2) 25%,var(--altin) 45%,#fff 50%,var(--altin) 55%,#b8860b 80%,var(--altin2) 100%);
     background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -90,14 +106,22 @@
   .alt{font-style:italic;font-size:clamp(14px,3.6vw,19px);color:var(--altin2);margin:0 0 4px}
   .ithaf{font-size:clamp(13px,3.4vw,17px);opacity:.85;margin:0}
 
+  /* ---------- çaycı abi ---------- */
+  .cayci{display:flex;align-items:flex-end;gap:8px;margin:12px auto 0;max-width:520px;text-align:left}
+  .cayci .yuz{flex:none;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd9b0,#d8996a);
+    display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid var(--altin);box-shadow:0 0 10px rgba(245,197,66,.4)}
+  .balon{position:relative;flex:1;background:#fff4dc;color:#3a1a05;border-radius:16px 16px 16px 4px;padding:9px 12px;
+    font-size:clamp(14px,3.8vw,17px);line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.4);min-height:40px;transition:opacity .2s}
+  .balon small{display:block;font:bold 10px Arial,sans-serif;letter-spacing:1.5px;color:#a0400a;margin-bottom:2px}
+
   /* ---------- sahne ---------- */
-  .sahne{position:relative;width:min(290px,70vw);margin:6px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sahne{position:relative;width:min(280px,68vw);margin:4px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .sahne svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(245,197,66,.45));transition:transform .08s}
   .sahne.bas svg{transform:scale(.95)}
   .hale{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);
     border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.45),transparent 65%);
-    animation:nefes 3s ease-in-out infinite;z-index:-1;transition:background .5s}
-  body.kahve-modu .hale{background:radial-gradient(circle,rgba(190,130,80,.5),transparent 65%)}
+    animation:nefes 3s ease-in-out infinite;z-index:-1}
+  body.latte-modu .hale{background:radial-gradient(circle,rgba(240,215,180,.5),transparent 65%)}
   @keyframes nefes{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.7}}
   .buhar{transition:opacity .4s}
   .buhar path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:3;stroke-linecap:round;
@@ -106,14 +130,13 @@
   .buhar path:nth-child(3){animation-delay:2s}
   @keyframes tut{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-28px)}}
   #cayRect{transition:transform .25s ease-out}
-  #cayRect.yavas{transition:transform .7s cubic-bezier(.5,0,.3,1)}
-  #kahveYuzey{transition:transform .3s ease-out,opacity .3s}
-  .seker{transition:transform .7s cubic-bezier(.5,0,1,1),opacity .3s}
-  #kahveGrubu{display:none}
-  body.kahve-modu #kahveGrubu{display:inline}
-  body.kahve-modu #cayGrubu{display:none}
+  #cayRect.yavas{transition:transform .6s cubic-bezier(.5,0,.3,1)}
+  #latteIc{transition:transform .35s ease-out}
+  #latteIc.yavas{transition:transform .7s cubic-bezier(.5,0,.3,1)}
+  #latteGrubu{display:none}
+  body.latte-modu #latteGrubu{display:inline}
+  body.latte-modu #cayGrubu{display:none}
 
-  /* bardak görünümleri */
   .sahne.gokkusagi #camGrubu{animation:renk 3s linear infinite}
   @keyframes renk{to{filter:hue-rotate(360deg)}}
   .sahne.kristal svg{filter:drop-shadow(0 0 26px rgba(120,230,255,.7))}
@@ -128,23 +151,20 @@
   .yudumlar{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}
   .yudumlar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--altin);display:block;transition:background .2s}
   .yudumlar i.dolu{background:var(--altin);box-shadow:0 0 8px var(--altin)}
-  .ipucu{font-size:13px;opacity:.7;margin:2px 0 10px}
+  .ipucu{font-size:13px;opacity:.7;margin:2px 0 6px}
 
-  /* uçan yazılar */
   .ucan{position:fixed;z-index:10;pointer-events:none;font:bold 20px Arial,sans-serif;
     color:var(--altin2);text-shadow:0 2px 0 #5a1a00,0 0 10px rgba(255,180,0,.8);
     animation:uc 1s ease-out forwards;white-space:nowrap}
   .ucan.yesil{color:#b7f28a;text-shadow:0 2px 0 #1d3a00}
   @keyframes uc{from{transform:translate(-50%,0) scale(.8)}to{transform:translate(-50%,-80px) scale(1.15);opacity:0}}
-  body.titre{animation:sars .25s}
+  body.titre main{animation:sars .25s}
   @keyframes sars{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
 
   /* ---------- kartlar ---------- */
-  .kart{
-    background:linear-gradient(180deg,var(--kart1),var(--kart2));
-    border:2px solid var(--altin);border-radius:18px;padding:14px 14px;margin:12px auto;
-    box-shadow:0 0 0 4px rgba(245,197,66,.15),0 10px 30px rgba(0,0,0,.5);
-  }
+  .kart{background:linear-gradient(180deg,var(--kart1),var(--kart2));
+    border:2px solid var(--altin);border-radius:18px;padding:14px;margin:12px auto;
+    box-shadow:0 0 0 4px rgba(245,197,66,.15),0 10px 30px rgba(0,0,0,.5)}
   .kart h2{color:var(--altin);margin:2px 0 10px;font-size:clamp(19px,5vw,25px);letter-spacing:1px}
   .ayar label{display:block;font-size:12px;letter-spacing:2px;opacity:.75;margin-bottom:4px}
   .ayar input[type=range]{width:100%;accent-color:var(--altin);height:28px}
@@ -152,27 +172,62 @@
   .demYorum{font-size:14px;font-style:italic;opacity:.85;min-height:20px}
   .carpan{display:inline-block;margin-left:6px;font:bold 13px Arial,sans-serif;color:#b7f28a}
 
-  .butonlar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 8px}
-  button{
-    font:bold clamp(14px,3.8vw,17px) Georgia,serif;color:#2a0d00;cursor:pointer;
+  button{font:bold clamp(14px,3.8vw,17px) Georgia,serif;color:#2a0d00;cursor:pointer;
     background:linear-gradient(180deg,var(--altin2),var(--altin) 55%,#c48a14);
     border:none;border-radius:40px;padding:12px 18px;
-    box-shadow:0 5px 0 #7a4b00,0 8px 18px rgba(0,0,0,.45);transition:transform .08s,box-shadow .08s;
-  }
+    box-shadow:0 5px 0 #7a4b00,0 8px 18px rgba(0,0,0,.45);transition:transform .08s,box-shadow .08s}
   button:active{transform:translateY(4px);box-shadow:0 1px 0 #7a4b00,0 3px 8px rgba(0,0,0,.45)}
   button:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
-  .mesaj{min-height:52px;font-size:clamp(15px,4.2vw,20px);font-style:italic;color:var(--altin2);padding:4px 8px;transition:opacity .3s}
+
+  /* seri kartı */
+  .seriKart{border-color:var(--seri);box-shadow:0 0 0 4px rgba(255,122,26,.18),0 10px 30px rgba(0,0,0,.5)}
+  .seriKart h2{color:#ffb070}
+  .seriBuyuk{display:flex;align-items:center;justify-content:center;gap:12px}
+  .seriBuyuk .sayi{font:bold clamp(44px,13vw,64px)/1 Arial,sans-serif;color:#888}
+  .seriBuyuk.yandi .sayi{color:var(--seri);text-shadow:0 0 18px rgba(255,122,26,.7)}
+  .seriBuyuk .yazi{text-align:left;font-size:14px;line-height:1.3}
+  .seriBuyuk .yazi b{display:block;font-size:18px;color:#ffb070}
+  .hafta{display:flex;justify-content:center;gap:6px;margin:12px 0 10px}
+  .hafta div{width:38px;font:bold 11px Arial,sans-serif;opacity:.9}
+  .hafta i{display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:4px auto 0;border-radius:50%;
+    background:rgba(255,255,255,.1);font-style:normal;font-size:16px;color:#fff}
+  .hafta i.t{background:var(--seri);box-shadow:0 0 10px rgba(255,122,26,.6)}
+  .hafta i.f{background:var(--termos);box-shadow:0 0 10px rgba(95,200,255,.6)}
+  .hafta .bugun i{outline:2px solid #fff;outline-offset:2px}
+  .hedefBar{height:14px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+  .hedefBar div{height:100%;width:0;background:linear-gradient(90deg,#ff4d00,var(--seri),#ffd27a);transition:width .4s}
+  .hedefYazi{font-size:14px}
+  .hedefSec{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .hedefSec button{font-size:13px;padding:7px 10px;border-radius:12px;background:rgba(0,0,0,.35);color:#ffd9b8;
+    box-shadow:none;border:1px solid rgba(255,122,26,.5)}
+  .hedefSec button.sec{background:var(--seri);color:#2a0d00}
+  .termosBilgi{font-size:13px;opacity:.85;margin-top:10px}
+
+  /* görevler */
+  .gorev{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(0,0,0,.3);border-radius:12px;padding:9px 10px;margin-bottom:8px}
+  .gorev .ik{font-size:24px;flex:none}
+  .gorev .ic{flex:1;min-width:0}
+  .gorev b{font-size:15px}
+  .gorev .gb{height:8px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-top:5px}
+  .gorev .gb div{height:100%;background:linear-gradient(90deg,#6fbf3a,#b7f28a)}
+  .gorev .od{flex:none;font:bold 12px Arial,sans-serif;color:#b7f28a}
+  .gorev.bitti{opacity:.65}
+  .gorev.bitti b{text-decoration:line-through}
+  #sandikBtn{margin-top:4px}
+  .sandikNot{font-size:12.5px;opacity:.75;margin-top:8px}
 
   /* dükkan */
   .urunler{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
   .urun{background:rgba(0,0,0,.3);border:1px solid rgba(245,197,66,.4);border-radius:14px;padding:10px;text-align:left;
     display:flex;flex-direction:column;gap:4px}
+  .urun.ozel{border-color:rgba(255,216,74,.8);box-shadow:inset 0 0 18px rgba(255,216,74,.12)}
   .urun .ust{display:flex;align-items:center;gap:8px}
   .urun .ikon{font-size:30px;line-height:1}
   .urun b{color:var(--altin);font-size:16px}
   .urun small{opacity:.8;font-size:13px;line-height:1.35}
   .urun .sv{font:bold 11px Arial,sans-serif;color:#b7f28a;letter-spacing:1px}
   .urun button{margin-top:auto;padding:8px 12px;font-size:14px;border-radius:12px}
+  .dukkanBaslik{font:bold 12px Arial,sans-serif;letter-spacing:2px;color:#ffd84a;margin:12px 0 6px;text-align:left}
   .pasif{font-size:13px;opacity:.85;margin-top:8px}
 
   /* başarımlar */
@@ -184,18 +239,17 @@
   .bas-k.kilitli b{color:#ddd}
   .ilerleme{font-size:13px;opacity:.75;margin-bottom:8px}
 
-  /* istatistik */
   .istat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .istat div{background:rgba(0,0,0,.3);border-radius:12px;padding:8px 4px}
   .istat b{display:block;color:var(--altin);font-size:clamp(18px,5vw,24px)}
   .istat small{font-size:11.5px;opacity:.8}
 
-  /* kahve köşesi */
-  .kahve{border-color:#c08a5a;background:linear-gradient(180deg,rgba(60,32,14,.92),rgba(20,10,4,.95));
-    box-shadow:0 0 0 4px rgba(192,138,90,.2),0 10px 30px rgba(0,0,0,.5)}
-  .kahve h2{color:#e8c39e}
-  .kahve p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
-  .kahve button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
+  /* latte köşesi */
+  .latte{border-color:#d9b98f;background:linear-gradient(180deg,rgba(80,52,32,.92),rgba(30,18,10,.95));
+    box-shadow:0 0 0 4px rgba(217,185,143,.2),0 10px 30px rgba(0,0,0,.5)}
+  .latte h2{color:#f3dcc0}
+  .latte p{margin:4px 0 10px;font-size:clamp(14px,3.6vw,16px);line-height:1.5}
+  .latte button{color:#3a2210;background:linear-gradient(180deg,#fff8ee,#e8cfae 55%,#b58c62);box-shadow:0 5px 0 #6b4a2a,0 8px 18px rgba(0,0,0,.45)}
   .ihanet{font-size:13px;opacity:.8;margin-top:8px}
 
   /* sertifika */
@@ -212,17 +266,14 @@
     display:flex;align-items:center;justify-content:center;font:bold 11px/1.1 Arial,sans-serif;
     transform:rotate(-14deg);box-shadow:0 3px 8px rgba(0,0,0,.4);border:3px dashed #ffd27a}
   .imza{margin-top:14px;font-size:13px;opacity:.75;text-align:left}
-
   .yemin{font-size:clamp(14px,3.6vw,17px);line-height:1.55}
 
   footer{position:relative;z-index:2;font-size:12px;opacity:.6;padding:0 14px 30px}
   footer button{font-size:12px;padding:6px 12px;margin-top:10px;background:#3a1208;color:#f0c9a0;box-shadow:0 3px 0 #1a0604}
 
-  /* yağan bardaklar */
   .yagmur{position:fixed;top:-80px;z-index:5;pointer-events:none;animation:dus linear forwards}
   @keyframes dus{to{transform:translateY(120vh) rotate(var(--r))}}
 
-  /* duyuru ve flaş */
   .duyuru{position:fixed;left:50%;top:45%;z-index:12;pointer-events:none;width:94vw;
     transform:translate(-50%,-50%) scale(0);
     font:bold clamp(26px,8vw,58px)/1.1 Georgia,serif;color:var(--altin);
@@ -239,8 +290,7 @@
   .flas.ac{animation:flas .5s ease-out}
   @keyframes flas{0%{opacity:.75}100%{opacity:0}}
 
-  /* başarım bildirimi */
-  .tost{position:fixed;left:50%;top:70px;z-index:13;transform:translate(-50%,-160%);
+  .tost{position:fixed;left:50%;top:96px;z-index:13;transform:translate(-50%,-240%);
     background:linear-gradient(180deg,#3a1a00,#1a0800);border:2px solid var(--altin);border-radius:16px;
     padding:10px 16px;display:flex;align-items:center;gap:10px;min-width:260px;max-width:92vw;text-align:left;
     box-shadow:0 0 24px rgba(245,197,66,.6),0 10px 24px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
@@ -250,22 +300,47 @@
   .tost b{color:var(--altin);font-size:17px}
   .tost div div{font-size:13px;opacity:.85}
 
-  /* fal penceresi */
-  .perde{position:fixed;inset:0;z-index:14;background:rgba(10,3,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
+  /* açılır pencereler */
+  .perde{position:fixed;inset:0;z-index:14;background:rgba(10,3,0,.82);display:none;align-items:center;justify-content:center;padding:18px}
   .perde.ac{display:flex}
-  .fal{background:linear-gradient(180deg,#4a2810,#1e0e05);border:2px solid #c08a5a;border-radius:20px;padding:20px 18px;max-width:420px;
-    box-shadow:0 0 40px rgba(192,138,90,.5);animation:gel .4s cubic-bezier(.2,1.4,.4,1)}
+  .pencere{background:linear-gradient(180deg,#4a2810,#1e0e05);border:2px solid #d9b98f;border-radius:20px;padding:20px 18px;max-width:420px;width:100%;
+    box-shadow:0 0 40px rgba(217,185,143,.5);animation:gel .4s cubic-bezier(.2,1.4,.4,1)}
   @keyframes gel{from{transform:scale(.6);opacity:0}}
-  .fal h3{margin:0 0 8px;color:#e8c39e;font-size:24px}
-  .fal .fincanIkon{font-size:56px;display:block;animation:salla 1s ease-in-out infinite}
-  @keyframes salla{50%{transform:rotate(10deg)}}
-  .fal p{font-size:16px;line-height:1.55;text-align:left}
-  .fal button{color:#fff3e0;background:linear-gradient(180deg,#a8754a,#6b3f1d 55%,#3d2210);box-shadow:0 5px 0 #24130a,0 8px 18px rgba(0,0,0,.45)}
+  .pencere h3{margin:0 0 8px;color:#f3dcc0;font-size:23px}
+  .pencere p{font-size:16px;line-height:1.55}
+  .bardakYazi{display:inline-block;background:#fff;color:#1a1a1a;font:bold 28px "Comic Sans MS","Marker Felt",cursive;
+    padding:10px 18px;border-radius:8px 8px 22px 22px;transform:rotate(-4deg);margin:6px 0 4px;box-shadow:0 4px 10px rgba(0,0,0,.4);
+    border-top:6px solid #2e6b4a}
+  .pencere button{color:#3a2210;background:linear-gradient(180deg,#fff8ee,#e8cfae 55%,#b58c62);box-shadow:0 5px 0 #6b4a2a,0 8px 18px rgba(0,0,0,.45)}
+
+  /* seri kutlama (duolingo tarzı) */
+  .seriPerde{background:radial-gradient(circle at 50% 40%,#5a1a00 0%,#1a0500 70%);flex-direction:column}
+  .seriPerde .kocaman{width:min(200px,50vw);animation:buyu .7s cubic-bezier(.2,1.6,.4,1)}
+  .seriPerde .kocaman svg{width:100%;height:auto;filter:drop-shadow(0 0 30px #ff7a1a) drop-shadow(0 0 60px #ff4d00)}
+  @keyframes buyu{from{transform:scale(0) rotate(-30deg)}}
+  .seriPerde .num{font:bold clamp(80px,26vw,130px)/1 Arial,sans-serif;color:var(--seri);
+    text-shadow:0 0 30px rgba(255,122,26,.9),0 6px 0 #6a2000;margin-top:-6px}
+  .seriPerde .num.vur{animation:vur .5s}
+  @keyframes vur{40%{transform:scale(1.35)}}
+  .seriPerde .baslik{font:bold clamp(22px,6.5vw,30px) Arial,sans-serif;color:#ffd9b8;letter-spacing:2px}
+  .seriPerde .alt2{font-size:16px;opacity:.9;margin:6px 0 4px;max-width:360px}
+  .seriPerde .odul{font:bold 16px Arial,sans-serif;color:#ffd84a;margin:6px 0 14px}
+  .seriPerde .hafta{margin:14px 0 8px}
+  .seriPerde button{min-width:220px;background:linear-gradient(180deg,#ffd27a,var(--seri) 55%,#c44a00);box-shadow:0 5px 0 #6a2000,0 8px 18px rgba(0,0,0,.45)}
 
   @media (prefers-reduced-motion:reduce){.isinlar,.bant span,h1{animation:none}}
 </style>
 </head>
 <body>
+
+<!-- seri simgesi için ortak renk geçişi -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="seriGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+  </defs>
+</svg>
 
 <div class="isinlar"></div>
 <div class="parilti" id="parilti"></div>
@@ -273,13 +348,26 @@
 <div class="duyuru" id="duyuru"></div>
 <div class="tost" id="tost"><span class="ik" id="tostIk">🏆</span><div><small id="tostUst">BAŞARIM AÇILDI</small><b id="tostAd"></b><div id="tostAc"></div></div></div>
 
-<div class="perde" id="perde">
-  <div class="fal">
-    <span class="fincanIkon">☕</span>
-    <h3>🔮 Kahve Falın</h3>
-    <p id="falYazi"></p>
-    <button id="falKapat">Fincanı yeniden doldur</button>
+<!-- latte sonrası: barista -->
+<div class="perde" id="baristaPerde">
+  <div class="pencere">
+    <h3>☕ Latten hazır!</h3>
+    <p style="margin:4px 0">Barista bardağına ismini şöyle yazmış:</p>
+    <div class="bardakYazi" id="baristaIsim">ERMEH</div>
+    <p id="baristaYorum"></p>
+    <button id="baristaKapat">Yeni latte söyle</button>
   </div>
+</div>
+
+<!-- seri kutlaması -->
+<div class="perde seriPerde" id="seriPerde">
+  <div class="kocaman" id="seriKocaman"></div>
+  <div class="num" id="seriNum">1</div>
+  <div class="baslik" id="seriBaslik">GÜNLÜK SERİ!</div>
+  <div class="alt2" id="seriAlt"></div>
+  <div class="hafta" id="seriHafta"></div>
+  <div class="odul" id="seriOdul"></div>
+  <button id="seriDevam">DEVAM ET</button>
 </div>
 
 <div class="bant">
@@ -288,19 +376,32 @@
 </div>
 
 <div class="hud">
-  <div class="lv" id="lv"><small>SV</small><span id="lvSayi">1</span></div>
-  <div class="xpkutu">
-    <div class="xpust"><b id="hudRutbe">Çaylak</b><span id="xpYazi">0 / 30 XP</span></div>
-    <div class="xpbar"><div id="xpBar"></div></div>
+  <div class="hud-ust">
+    <div class="lv" id="lv"><small>SV</small><span id="lvSayi">1</span></div>
+    <div class="xpkutu">
+      <div class="xpust"><b id="hudRutbe">Çaylak</b><span id="xpYazi">0 / 30 XP</span></div>
+      <div class="xpbar"><div id="xpBar"></div></div>
+    </div>
+    <button class="sesBtn" id="sesBtn" aria-label="Sesi aç/kapat">🔊</button>
   </div>
-  <div class="yaprak" id="yaprak">🍃 0</div>
-  <button class="sesBtn" id="sesBtn" aria-label="Sesi aç/kapat">🔊</button>
+  <div class="hud-alt">
+    <div class="cip cip-seri" id="cipSeri" title="Günlük seri"></div>
+    <div class="cip cip-yaprak" id="cipYaprak">🍃 0</div>
+    <div class="cip cip-altin" id="cipAltin">🪙 0</div>
+    <div class="cip cip-termos" id="cipTermos"></div>
+    <div class="cip cip-cift" id="cipCift">⚡ 2x</div>
+  </div>
 </div>
 
 <main>
   <h1 id="baslik">Yüce Çay<br>İmparatorluğu</h1>
   <p class="alt">“Su hayattır. Çay ise hayatın demlenmiş hâlidir.”</p>
   <p class="ithaf" id="ithaf"></p>
+
+  <div class="cayci">
+    <div class="yuz">🧔🏻</div>
+    <div class="balon" id="balon"><small>ÇAYCI ABİ</small><span id="balonYazi">Hoş geldin abi!</span></div>
+  </div>
 
   <div class="sahne" id="sahne" role="button" aria-label="Yudum al">
     <div class="hale"></div>
@@ -310,28 +411,22 @@
         <clipPath id="bardakKes">
           <path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"/>
         </clipPath>
-        <clipPath id="fincanAgiz"><ellipse cx="100" cy="108" rx="55" ry="11"/></clipPath>
+        <clipPath id="latteKes">
+          <path d="M62,38 L138,38 L132,194 Q131,204 120,204 L80,204 Q69,204 68,194 Z"/>
+        </clipPath>
         <linearGradient id="cayRenk" x1="0" x2="1">
-          <stop offset="0" stop-color="#7a1c05"/>
-          <stop offset=".35" stop-color="#d9531a"/>
-          <stop offset=".6" stop-color="#b23a12"/>
-          <stop offset="1" stop-color="#5e1404"/>
+          <stop offset="0" stop-color="#7a1c05"/><stop offset=".35" stop-color="#d9531a"/>
+          <stop offset=".6" stop-color="#b23a12"/><stop offset="1" stop-color="#5e1404"/>
         </linearGradient>
         <linearGradient id="tabakRenk" x1="0" x2="1">
-          <stop offset="0" stop-color="#9c6b00"/>
-          <stop offset=".5" stop-color="#ffe58a"/>
-          <stop offset="1" stop-color="#9c6b00"/>
+          <stop offset="0" stop-color="#9c6b00"/><stop offset=".5" stop-color="#ffe58a"/><stop offset="1" stop-color="#9c6b00"/>
         </linearGradient>
-        <linearGradient id="porselen" x1="0" x2="1">
-          <stop offset="0" stop-color="#d9cbb8"/>
-          <stop offset=".4" stop-color="#fffaf2"/>
-          <stop offset="1" stop-color="#c9b8a0"/>
+        <linearGradient id="sutRenk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6e6cf"/><stop offset=".55" stop-color="#e2c29a"/><stop offset="1" stop-color="#b9875a"/>
         </linearGradient>
-        <radialGradient id="kopuk" cx=".45" cy=".45" r=".6">
-          <stop offset="0" stop-color="#d8b48a"/>
-          <stop offset=".6" stop-color="#a8754a"/>
-          <stop offset="1" stop-color="#4a2a12"/>
-        </radialGradient>
+        <linearGradient id="espresso" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5530"/><stop offset=".4" stop-color="#5a3018"/><stop offset="1" stop-color="#2e1608"/>
+        </linearGradient>
       </defs>
 
       <g class="buhar" id="buhar">
@@ -346,7 +441,6 @@
         <ellipse cx="100" cy="210" rx="62" ry="10" fill="#7a5200" opacity=".55"/>
         <g clip-path="url(#bardakKes)">
           <rect id="cayRect" x="40" y="52" width="120" height="170" fill="url(#cayRenk)"/>
-          <rect class="seker" id="seker" x="92" y="20" width="16" height="16" rx="2" fill="#fff" opacity="0"/>
         </g>
         <g id="camGrubu">
           <path id="cam" d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z"
@@ -357,42 +451,60 @@
         </g>
       </g>
 
-      <!-- ===== TÜRK KAHVESİ FİNCANI ===== -->
-      <g id="kahveGrubu">
-        <ellipse cx="100" cy="206" rx="84" ry="17" fill="url(#tabakRenk)"/>
-        <ellipse cx="100" cy="202" rx="58" ry="10" fill="#7a5200" opacity=".5"/>
+      <!-- ===== LATTE BARDAĞI ===== -->
+      <g id="latteGrubu">
+        <ellipse cx="100" cy="212" rx="80" ry="15" fill="#e9e2d6"/>
+        <ellipse cx="100" cy="209" rx="56" ry="9" fill="#cfc4b2"/>
         <!-- kulp -->
-        <path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#efe4d2" stroke-width="11" stroke-linecap="round"/>
-        <path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#c9962a" stroke-width="2"/>
-        <!-- gövde -->
-        <path d="M45,108 Q46,176 82,196 L118,196 Q154,176 155,108 Z" fill="url(#porselen)" stroke="#b8a890" stroke-width="1.5"/>
-        <!-- desen -->
-        <path d="M52,136 Q100,152 148,136" fill="none" stroke="#c9962a" stroke-width="3"/>
-        <g fill="#c4000f">
-          <circle cx="70" cy="152" r="4"/><circle cx="100" cy="158" r="4.5"/><circle cx="130" cy="152" r="4"/>
-        </g>
-        <g fill="#c9962a">
-          <circle cx="85" cy="156" r="2"/><circle cx="115" cy="156" r="2"/>
-        </g>
-        <path d="M70,190 Q100,200 130,190" fill="none" stroke="#c9962a" stroke-width="2.5"/>
-        <!-- ağız -->
-        <ellipse cx="100" cy="108" rx="55" ry="11" fill="#1e0d04"/>
-        <g clip-path="url(#fincanAgiz)">
-          <g id="kahveYuzey">
-            <ellipse cx="100" cy="109" rx="53" ry="9.5" fill="#2e1607"/>
-            <ellipse cx="100" cy="109" rx="49" ry="8" fill="url(#kopuk)"/>
-            <g fill="#e8cfae" opacity=".7">
-              <circle cx="86" cy="107" r="1.8"/><circle cx="110" cy="111" r="1.5"/><circle cx="98" cy="105" r="1.2"/><circle cx="120" cy="107" r="1.4"/>
+        <path d="M137,64 C178,62 180,150 133,150" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M137,64 C178,62 180,150 133,150" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/>
+        <g clip-path="url(#latteKes)">
+          <g id="latteIc">
+            <rect x="55" y="150" width="90" height="70" fill="url(#espresso)"/>
+            <rect x="55" y="84" width="90" height="70" fill="url(#sutRenk)"/>
+            <path d="M55,150 Q78,142 100,150 T145,150 L145,158 L55,158 Z" fill="#c9a074" opacity=".8"/>
+            <rect x="55" y="44" width="90" height="42" fill="#fffaf2"/>
+            <path d="M55,86 Q78,80 100,86 T145,86 L145,92 L55,92 Z" fill="#f3e2c8"/>
+            <g fill="#ffffff" opacity=".9">
+              <circle cx="75" cy="60" r="3"/><circle cx="92" cy="70" r="2"/><circle cx="120" cy="56" r="2.6"/><circle cx="110" cy="74" r="1.8"/><circle cx="84" cy="52" r="1.6"/>
             </g>
+            <ellipse cx="100" cy="42" rx="38" ry="5" fill="#fffaf2"/>
+            <path d="M100,46 C92,38 86,44 100,49 C114,44 108,38 100,46 Z" fill="#b07a4a"/>
           </g>
         </g>
-        <ellipse cx="100" cy="108" rx="55" ry="11" fill="none" stroke="#c9962a" stroke-width="3"/>
-        <path d="M58,118 C60,140 70,160 82,172" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>
+        <!-- cam -->
+        <path id="latteCam" d="M62,38 L138,38 L132,194 Q131,204 120,204 L80,204 Q69,204 68,194 Z"
+              fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/>
+        <path d="M72,50 L76,180" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="38" rx="38" ry="4" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
       </g>
     </svg>
   </div>
   <div class="yudumlar" id="yudumlar"></div>
   <p class="ipucu" id="ipucu">👆 Her dokunuş bir yudum. Hızlı içersen kombo yaparsın!</p>
+
+  <!-- seri -->
+  <div class="kart seriKart">
+    <h2>GÜNLÜK SERİ</h2>
+    <div class="seriBuyuk" id="seriBuyuk">
+      <span class="sIk" id="seriKartIk"></span>
+      <span class="sayi" id="seriKartSayi">0</span>
+      <span class="yazi" id="seriKartYazi"><b>günlük seri</b>Bugün hedefini tamamla, bardağın yansın.</span>
+    </div>
+    <div class="hafta" id="haftaKart"></div>
+    <div class="hedefBar"><div id="hedefBar"></div></div>
+    <div class="hedefYazi" id="hedefYazi">Bugün: 0 / 3 bardak</div>
+    <div class="hedefSec" id="hedefSec"></div>
+    <div class="termosBilgi" id="termosBilgi"></div>
+  </div>
+
+  <!-- görevler -->
+  <div class="kart">
+    <h2>📋 ÇAYCI ABİ'NİN GÖREVLERİ</h2>
+    <div id="gorevler"></div>
+    <button id="sandikBtn" disabled>📦 Günlük Sandığı Aç</button>
+    <div class="sandikNot">Üç görevi de bitir, sandığı aç. Sandıktan 🪙 altın çıkar. Görevler her gün yenilenir.</div>
+  </div>
 
   <div class="kart ayar">
     <label>DEMLİLİK AYARI</label>
@@ -401,16 +513,11 @@
     <div class="demYorum" id="demYorum"></div>
   </div>
 
-  <div class="butonlar">
-    <button id="sekerBtn">🧊 Şeker At</button>
-    <button id="kehanetBtn">🔮 Demlik Kehaneti</button>
-    <button id="cayciBtn">🛎️ Çaycıyı Çağır</button>
-    <button id="yagmurBtn">🌧️ Çay Yağmuru</button>
-  </div>
-  <div class="mesaj" id="mesaj">Demlik konuşmak için bekliyor…</div>
-
   <div class="kart">
     <h2>🏪 ÇAY OCAĞI DÜKKÂNI</h2>
+    <div class="dukkanBaslik">🪙 ALTINLA ALINANLAR</div>
+    <div class="urunler" id="altinUrunler"></div>
+    <div class="dukkanBaslik">🍃 YAPRAKLA ALINANLAR</div>
     <div class="urunler" id="urunler"></div>
     <div class="pasif" id="pasif"></div>
   </div>
@@ -421,13 +528,13 @@
     <div class="basarimlar" id="basarimlar"></div>
   </div>
 
-  <div class="kart kahve">
-    <h2>☕ KAHVE KÖŞESİ</h2>
-    <p>Çayın ezelî rakibi. Kırk yıl hatırı olduğunu iddia eden siyah sıvı.<br>
-    Fincanı küçük, egosu büyük. Telvesinde kendini anlatır.<br>
-    İmparatorluk ona resmî olarak <b>“tolerans gösterilen içecek”</b> statüsü vermiştir.<br>
-    <small style="opacity:.75">Kahve az XP verir, ama fincan bitince falına bakılır.</small></p>
-    <button id="kahveBtn">☕ Kahveye Geç</button>
+  <div class="kart latte">
+    <h2>☕ LATTE KÖŞESİ</h2>
+    <p>Çayın plazalı, laptoplu kuzeni. Üç katlı, köpüklü, pahalı.<br>
+    Bir latte parasına kırk bardak çay içilir. Barista ismini asla doğru yazmaz.<br>
+    İmparatorluk ona isteksizce <b>“tolerans gösterilen içecek”</b> statüsü vermiştir.<br>
+    <small style="opacity:.75">Latte az XP verir ve seriye sayılmaz.</small></p>
+    <button id="latteBtn">🥛 Latteye Geç</button>
     <div class="ihanet" id="ihanet"></div>
   </div>
 
@@ -440,7 +547,7 @@
     <h2>RESMÎ ÇAY SERTİFİKASI</h2>
     İşbu belge ile<br>
     <span class="kim" id="sertKim">Erme</span><br>
-    adlı şahsın <span id="sertSayi">0</span> bardak çay içerek<br>
+    adlı şahsın <span id="sertSayi">0</span> bardak çay içerek, <span id="sertSeri">0</span> günlük seriyle<br>
     <span id="sertSv">1</span>. seviyeye ve <span class="unvan" id="sertUnvan">Çaylak</span><br>
     rütbesine ulaştığı Yüce Çay Meclisi tarafından tasdik olunur.
     <div class="imza">Tarih: <span id="sertTarih"></span><br>Onaylayan: Baş Çaycı & Demlik Kurulu</div>
@@ -453,7 +560,7 @@
     Kupa bardağa asla tenezzül etmeyeyim.<br>
     “Bir çay daha?” sorusuna hayır demeyeyim.<br>
     Tavşan kanı görmeden yerimden kalkmayayım.<br>
-    Poşet çayı gördüğümde gözlerimi kapatayım.<br>
+    Serimi söndürmeyeyim, termosumu boş bırakmayayım.<br>
     <b style="color:var(--altin)">Çay benimdir, ben çayınım.</b>
   </div>
 </main>
@@ -472,19 +579,32 @@ const ISIM = "Erme";
 function oku(k, v){ try{ const x = localStorage.getItem(k); return x===null ? v : JSON.parse(x); }catch(e){ return v; } }
 function yaz(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 const VARSAYILAN = {
-  xp:0, yaprak:0, toplamYaprak:0, bardak:0, yudum:0, toplamYudum:0, dem:1,
-  tavsanBardak:0, komurBardak:0, seker:0, sekerBuBardak:0, maxSekerBardak:0, cayci:0,
-  kahveYudum:0, ihanet:0, fal:0, tovbe:0, enCombo:0,
+  xp:0, yaprak:0, toplamYaprak:0, altin:0, toplamAltin:0, bardak:0, yudum:0, toplamYudum:0, dem:1,
+  tavsanBardak:0, komurBardak:0, enCombo:0,
+  latteYudum:0, ihanet:0, tovbe:0,
   semaver:0, simit:0, skin:"klasik", skinler:["klasik"],
-  basarim:{}, sonGun:"", seri:0, enSeri:0, ses:true, altinBulundu:false
+  termos:0, termosKullanilan:0, ciftBitis:0, ciftKullanilan:0,
+  basarim:{}, ses:true, altinBulundu:false,
+  seri:0, enSeri:0, seriSon:"", seriGunler:{}, hedef:3,
+  gun:null, sandikSayisi:0, geceCayi:false, sabahCayi:false
 };
-let S = Object.assign({}, VARSAYILAN, oku("cay_oyun", {}));
+let S = Object.assign({}, VARSAYILAN, oku("cay_oyun2", {}));
 if (!Array.isArray(S.skinler)) S.skinler = ["klasik"];
-if (typeof S.basarim !== "object" || !S.basarim) S.basarim = {};
-function kaydet(){ yaz("cay_oyun", S); }
+if (!S.basarim || typeof S.basarim !== "object") S.basarim = {};
+if (!S.seriGunler || typeof S.seriGunler !== "object") S.seriGunler = {};
+function kaydet(){ yaz("cay_oyun2", S); }
 
 const $ = id => document.getElementById(id);
-$("ithaf").textContent = "Bu tapınak, Yüce Çay Efendisi " + (ISIM || "") + " adına inşa edilmiştir.";
+$("ithaf").textContent = "Bu tapınak, Yüce Çay Efendisi " + ISIM + " adına inşa edilmiştir.";
+
+/* ================= tarih yardımcıları ================= */
+const gunAnahtar = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const bugun = () => gunAnahtar(new Date());
+function gunFarki(a, b){
+  const [y1,m1,d1] = a.split("-").map(Number), [y2,m2,d2] = b.split("-").map(Number);
+  return Math.round((Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 864e5);
+}
+function gunEkle(k, n){ const [y,m,d] = k.split("-").map(Number); return gunAnahtar(new Date(y, m-1, d+n)); }
 
 /* ================= süsler ================= */
 for (let i = 0; i < 40; i++){
@@ -493,26 +613,22 @@ for (let i = 0; i < 40; i++){
   s.style.animationDelay = (Math.random()*3) + "s"; s.style.animationDuration = (2 + Math.random()*3) + "s";
   $("parilti").appendChild(s);
 }
-const haberler = [
+$("bantYazi").textContent = [
   "Rize'de bilim insanları şaşkın: çay içtikçe çay içesi geliyor",
   "Uzmanlar açıkladı: günde 1 bardak çay yetmez, 17 bardak yeterlidir",
   "Uzaya gönderilen ilk Türk astronotun ilk sorusu: 'Burada çay var mı?'",
   "Poşet çay mahkemeye çıktı, karar: suçlu",
   "Kupa bardakla çay içen vatandaş tüm mahalle tarafından ayıplandı",
-  "Semaverler sendikası grev kararı aldı, sebep: fazla mesai",
   "Araştırma: 'Son çay' cümlesi 40 yıldır yalan söylüyor",
-  "Çay ocağındaki abi 3 saniyede 48 bardak doldurarak dünya rekoru kırdı",
   "Bilim dünyası doğruladı: evrenin gerçek rengi tavşan kanı",
-  "Kahve, çay ocaklarında 'siyah tehdit' olarak sınıflandırıldı",
-  "Çaycı abi itiraf etti: 'Bazen ben de gizlice kahve içiyorum'",
-  "Yüce Çay Meclisi toplandı, gündem: kahveye vize verilsin mi?",
-  "Kırk yıl hatır meselesi mahkemelik oldu: çay, kahveden hatır alacağını istiyor",
-  "Simit fiyatları yükseldi, çay tiryakileri dükkândan toplu alım yapıyor",
+  "Plazada latte fiyatı açıklandı, çay ocağında kahkahalar yükseldi",
+  "Barista bir müşterinin adını 9. kez yanlış yazarak rekor kırdı",
+  "Termos satışları patladı: tiryakiler serilerini korumak istiyor",
+  "Seriyi 100 güne taşıyan tiryakiye çay ocağından ömür boyu 'abi' unvanı",
   "Gizli bir altın semaverin varlığı iddia ediliyor; yetkililer başlığa bakın diyor"
-];
-$("bantYazi").textContent = haberler.join("   ✦   ");
+].join("   ✦   ");
 
-/* ================= ses (dosyasız) ================= */
+/* ================= ses ================= */
 let ses = null;
 function ctx(){
   if (!S.ses) return null;
@@ -542,13 +658,27 @@ const kasik = () => { tin(2600,.35); setTimeout(()=>tin(3100,.3,.16),120); setTi
 const fanfar = () => [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tin(f,.5,.18,"triangle"),i*120));
 const seviyeSesi = () => [523,659,784,1046,1318,1568].forEach((f,i)=>setTimeout(()=>tin(f,.45,.16,"square"),i*90));
 const basarimSesi = () => [988,1318].forEach((f,i)=>setTimeout(()=>tin(f,.5,.16,"square"),i*130));
+const seriSesi = () => [392,523,659,784,1046,1318,1568,2093].forEach((f,i)=>setTimeout(()=>tin(f,.35,.17,"square"),i*70));
 const yudumSesi = k => kayan(260 + Math.min(k,20)*18, 110, .18, .22);
-
 $("sesBtn").addEventListener("click", () => {
   S.ses = !S.ses; $("sesBtn").textContent = S.ses ? "🔊" : "🔇"; kaydet();
   if (S.ses) tin(880,.2,.15);
 });
 $("sesBtn").textContent = S.ses ? "🔊" : "🔇";
+
+/* ================= seri simgesi ================= */
+function seriIkonu(boy){
+  return '<svg width="' + boy + '" height="' + Math.round(boy*1.25) + '" viewBox="0 -12 40 50">'
+    + '<path class="b" d="M14,-1 C11,-5 17,-7 14,-11" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:#ffd9b8"/>'
+    + '<path class="b" d="M22,-2 C19,-6 25,-8 22,-12" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:#ffd9b8;animation-delay:.6s"/>'
+    + '<path class="g" d="M8,2 L32,2 C32,10 25,13 25,19 C25,25 32,28 29,34 Q28,36 24,36 L16,36 Q12,36 11,34 C8,28 15,25 15,19 C15,13 8,10 8,2 Z"/>'
+    + '<path d="M8,2 L32,2" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round"/>'
+    + '<ellipse cx="20" cy="38" rx="16" ry="3.2" fill="#c9962a"/>'
+    + '</svg>';
+}
+$("seriKartIk").innerHTML = seriIkonu(46);
+$("seriKocaman").innerHTML = '<span class="sIk yandi">' + seriIkonu(200) + '</span>';
+const termosIkonu = '<svg width="13" height="18" viewBox="0 0 13 18"><rect x="2" y="4" width="9" height="13" rx="2.5" fill="#5fc8ff"/><rect x="3" y="0.5" width="7" height="4" rx="1.2" fill="#2a7fb0"/><rect x="2" y="8" width="9" height="2" fill="#bfeaff"/></svg>';
 
 /* ================= seviye ve rütbe ================= */
 const lvlBas = L => Math.round(30 * Math.pow(L - 1, 1.7));
@@ -561,82 +691,214 @@ const rutbeler = [
 ];
 function rutbe(L){ let r = rutbeler[0][1]; for (const [l, ad] of rutbeler) if (L >= l) r = ad; return r; }
 
-/* ================= uçan yazı, duyuru, bildirim ================= */
+/* ================= efektler ================= */
 function ucan(yazi, x, y, yesil){
   const d = document.createElement("div");
   d.className = "ucan" + (yesil ? " yesil" : "");
-  d.textContent = yazi;
-  d.style.left = x + "px"; d.style.top = y + "px";
-  document.body.appendChild(d);
-  setTimeout(() => d.remove(), 1000);
+  d.textContent = yazi; d.style.left = x + "px"; d.style.top = y + "px";
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
 }
 function duyuru(html){
   const d = $("duyuru"), f = $("flas");
   d.innerHTML = html;
-  d.classList.remove("goster"); f.classList.remove("ac");
-  void d.offsetWidth;
+  d.classList.remove("goster"); f.classList.remove("ac"); void d.offsetWidth;
   d.classList.add("goster"); f.classList.add("ac");
 }
 const tostKuyruk = []; let tostAcik = false;
-function tost(ik, ust, ad, ac){
-  tostKuyruk.push([ik, ust, ad, ac]);
-  if (!tostAcik) tostSiradaki();
-}
+function tost(ik, ust, ad, ac){ tostKuyruk.push([ik, ust, ad, ac]); if (!tostAcik) tostSiradaki(); }
 function tostSiradaki(){
   const t = tostKuyruk.shift();
   if (!t){ tostAcik = false; return; }
   tostAcik = true;
   $("tostIk").textContent = t[0]; $("tostUst").textContent = t[1]; $("tostAd").textContent = t[2]; $("tostAc").textContent = t[3];
-  basarimSesi();
-  $("tost").classList.add("goster");
+  basarimSesi(); $("tost").classList.add("goster");
   setTimeout(() => { $("tost").classList.remove("goster"); setTimeout(tostSiradaki, 450); }, 2700);
 }
-function mesaj(m){
-  const k = $("mesaj"); k.style.opacity = 0;
-  setTimeout(() => { k.textContent = m; k.style.opacity = 1; }, 180);
-}
+function pop(id){ const e = $(id); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop"); }
 
-/* ================= XP ve yaprak ================= */
+/* ================= çaycı abi ================= */
+let balonZaman = null;
+function abi(yazi){
+  const b = $("balon"); b.style.opacity = 0;
+  clearTimeout(balonZaman);
+  balonZaman = setTimeout(() => { $("balonYazi").textContent = yazi; b.style.opacity = 1; }, 160);
+}
+const abiLaflari = [
+  "Bir çay daha koyuyorum, itiraz istemem.",
+  "Abi bu kaçıncı, saymayı bıraktım.",
+  "Tepsiyi düşürdüm abi, sen içmeye devam et.",
+  "Simit fırından yeni geldi, dükkâna bak istersen.",
+  "Bardak ince belli, gönül geniş abi.",
+  "Çay bitti abi… yalan yalan, çay hiç biter mi.",
+  "Hesaba yazdım abi, ay sonu bakarız.",
+  "Demliği yeni demledim, tam kıvamında.",
+  "Senin gibi müşteri az bulunur abi."
+];
+
+/* ================= XP ve para ================= */
 function xpVer(miktar){
   const once = seviye();
-  S.xp += Math.max(0, Math.round(miktar));
+  const m = Math.max(0, Math.round(miktar));
+  S.xp += m; gunluk().xp += m;
   const sonra = seviye();
   if (sonra > once){
-    const ar = once < 1 ? 1 : once;
-    const yeniR = rutbe(sonra) !== rutbe(ar);
+    const yeniR = rutbe(sonra) !== rutbe(once);
     const odul = 10 * sonra;
     yaprakVer(odul);
-    duyuru("SEVİYE " + sonra + "!<small>" + (yeniR ? "Yeni rütbe: " + rutbe(sonra) : "+" + odul + " 🍃 ödül") + "</small>");
+    let ek = "+" + odul + " 🍃";
+    if (sonra % 5 === 0){ altinVer(1); ek += " +1 🪙"; }
+    duyuru("SEVİYE " + sonra + "!<small>" + (yeniR ? "Yeni rütbe: " + rutbe(sonra) : ek) + "</small>");
     seviyeSesi(); yagdir(yeniR ? 50 : 25);
     $("lv").classList.remove("zipla"); void $("lv").offsetWidth; $("lv").classList.add("zipla");
+    abi(yeniR ? "Maşallah abi, artık " + rutbe(sonra) + " oldun!" : "Seviye atladın abi, bir çay da benden.");
   }
 }
-function yaprakVer(n){
-  S.yaprak += n; S.toplamYaprak += n;
-  const y = $("yaprak"); y.classList.remove("pop"); void y.offsetWidth; y.classList.add("pop");
-}
-function hud(){
-  const L = seviye(), bas = lvlBas(L), son = lvlBas(L + 1);
-  $("lvSayi").textContent = L;
-  $("hudRutbe").textContent = rutbe(L);
-  $("xpYazi").textContent = (S.xp - bas) + " / " + (son - bas) + " XP";
-  $("xpBar").style.width = ((S.xp - bas) / (son - bas) * 100) + "%";
-  $("yaprak").textContent = "🍃 " + bicim(S.yaprak);
-  // sertifika + istatistik + kahve
-  $("sertKim").textContent = ISIM || "Çay Efendisi";
-  $("sertSayi").textContent = S.bardak;
-  $("sertSv").textContent = L;
-  $("sertUnvan").textContent = "“" + rutbe(L) + "”";
-  $("ihanet").textContent = S.ihanet
-    ? "Kayıtlı kahve ihaneti: " + S.ihanet + (S.ihanet > 9 ? " (artık sen bir kahve casususun)" : "")
-    : "Kayıtlı kahve ihaneti: 0 (sicilin temiz)";
-  $("istat").innerHTML = [
-    [S.bardak, "bardak çay"], [S.toplamYudum, "yudum"], [S.enCombo, "en yüksek kombo"],
-    [bicim(S.xp), "toplam XP"], [S.seri + " gün", "çay serisi"], [S.ihanet, "kahve ihaneti"]
-  ].map(([b, s]) => "<div><b>" + b + "</b><small>" + s + "</small></div>").join("");
-  dukkanCiz();
-}
+function yaprakVer(n){ S.yaprak += n; S.toplamYaprak += n; pop("cipYaprak"); }
+function altinVer(n){ S.altin += n; S.toplamAltin += n; pop("cipAltin"); }
 const bicim = n => n >= 10000 ? (n/1000).toFixed(1).replace(".0","") + "B" : String(n);
+const ciftAktif = () => Date.now() < S.ciftBitis;
+
+/* ================= günlük durum ve görevler ================= */
+function rastgele(tohum){
+  let h = 2166136261;
+  for (const c of tohum) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const GOREVLER = {
+  bardak: {ik:"🫖", n:[3,5,7],      ad:n => n + " bardak çay iç",                al:g => g.bardak},
+  combo:  {ik:"🔥", n:[8,12,16],    ad:n => "x" + n + " kombo yap",              al:g => g.enCombo},
+  tavsan: {ik:"🐰", n:[2,3],        ad:n => "Tavşan kanı ile " + n + " bardak iç", al:g => g.tavsan},
+  komur:  {ik:"⚫", n:[1,2],        ad:n => "Kömür karası ile " + n + " bardak iç", al:g => g.komur},
+  xp:     {ik:"⭐", n:[150,250,350], ad:n => n + " XP kazan",                    al:g => g.xp},
+  alim:   {ik:"🛒", n:[1],          ad:() => "Dükkândan bir şey al",              al:g => g.alim}
+};
+function gunluk(){
+  const k = bugun();
+  if (!S.gun || S.gun.tarih !== k){
+    const r = rastgele("cay-" + k);
+    const idler = Object.keys(GOREVLER).sort(() => r() - .5).slice(0, 3);
+    S.gun = {tarih:k, bardak:0, enCombo:0, tavsan:0, komur:0, xp:0, alim:0, sandik:false,
+      gorevler: idler.map(id => { const ns = GOREVLER[id].n; return {id, n: ns[Math.floor(r()*ns.length)], bitti:false}; })};
+  }
+  return S.gun;
+}
+function gorevKontrol(){
+  const g = gunluk();
+  for (const gv of g.gorevler){
+    if (!gv.bitti && GOREVLER[gv.id].al(g) >= gv.n){
+      gv.bitti = true; yaprakVer(20);
+      tost(GOREVLER[gv.id].ik, "GÖREV TAMAM · +20 🍃", GOREVLER[gv.id].ad(gv.n), "Çaycı abi seninle gurur duyuyor.");
+      if (g.gorevler.every(x => x.bitti)) abi("Bütün görevleri bitirdin abi! Sandığın hazır, aç bakalım.");
+    }
+  }
+}
+function gorevCiz(){
+  const g = gunluk();
+  $("gorevler").innerHTML = g.gorevler.map(gv => {
+    const G = GOREVLER[gv.id], v = Math.min(G.al(g), gv.n);
+    return '<div class="gorev' + (gv.bitti ? " bitti" : "") + '"><span class="ik">' + (gv.bitti ? "✅" : G.ik) + '</span>'
+      + '<div class="ic"><b>' + G.ad(gv.n) + '</b><div class="gb"><div style="width:' + (v/gv.n*100) + '%"></div></div></div>'
+      + '<span class="od">' + v + "/" + gv.n + '</span></div>';
+  }).join("");
+  const hepsi = g.gorevler.every(x => x.bitti);
+  $("sandikBtn").disabled = !hepsi || g.sandik;
+  $("sandikBtn").textContent = g.sandik ? "📦 Bugünün sandığı açıldı — yarın yenisi" : "📦 Günlük Sandığı Aç";
+}
+$("sandikBtn").addEventListener("click", () => {
+  const g = gunluk();
+  if (g.sandik || !g.gorevler.every(x => x.bitti)) return;
+  g.sandik = true; S.sandikSayisi++;
+  const yp = 40 + Math.floor(Math.random()*61);
+  const al = Math.random() < .25 ? 2 : 1;
+  yaprakVer(yp); altinVer(al);
+  duyuru("📦 SANDIK AÇILDI!<small>+" + yp + " 🍃  +" + al + " 🪙</small>");
+  seriSesi(); yagdir(40);
+  abi(al === 2 ? "Şanslı günündesin abi, sandıktan iki altın çıktı!" : "Sandıktan bir altın çıktı abi. Biriktir, termos alırsın.");
+  basarimKontrol(); hepsiniCiz(); kaydet();
+});
+
+/* ================= günlük seri (duolingo tarzı) ================= */
+function seriKontrol(acilis){
+  const k = bugun();
+  if (!S.seriSon || S.seri === 0) return;
+  const fark = gunFarki(S.seriSon, k);
+  if (fark <= 1) return;
+  const kacan = fark - 1;
+  if (S.termos >= kacan){
+    for (let i = 1; i <= kacan; i++) S.seriGunler[gunEkle(S.seriSon, i)] = "f";
+    S.termos -= kacan; S.termosKullanilan += kacan;
+    S.seriSon = gunEkle(k, -1);
+    setTimeout(() => tost("🧊", "TERMOS SERİNİ KORUDU", kacan + " termos kullanıldı", "Çayın soğumadı! Serin " + S.seri + " günde devam ediyor."), acilis ? 900 : 0);
+    abi("Dün gelmedin abi ama termosun çayını sıcak tuttu. Serin duruyor!");
+  } else {
+    const eski = S.seri;
+    S.seri = 0;
+    setTimeout(() => tost("💨", "SERİN SÖNDÜ", eski + " günlük seri bitti", "Bardak soğudu. Bugün yeniden başla!"), acilis ? 900 : 0);
+    abi("Abi nerelerdeydin? Serin söndü, çay soğudu. Bugün baştan başlıyoruz.");
+  }
+}
+function bugunYandiMi(){ return S.seriSon === bugun(); }
+function seriIlerle(){
+  const k = bugun();
+  if (bugunYandiMi()) return;
+  S.seri++; S.seriSon = k; S.seriGunler[k] = "t";
+  if (S.seri > S.enSeri) S.enSeri = S.seri;
+  // eski kayıtları temizle
+  const anahtarlar = Object.keys(S.seriGunler).sort();
+  while (anahtarlar.length > 60) delete S.seriGunler[anahtarlar.shift()];
+  // ödül
+  let altin = 1, yp = 10 * S.hedef, not = "";
+  const kilometre = {3:1, 7:2, 14:2, 30:5, 50:5, 100:10, 365:30};
+  if (kilometre[S.seri]){ altin += kilometre[S.seri]; not = S.seri + " GÜN! Kilometre taşı ödülü"; }
+  altinVer(altin); yaprakVer(yp);
+  seriKutla(not, "+" + altin + " 🪙   +" + yp + " 🍃");
+  abi(S.seri === 1 ? "Serin başladı abi! Yarın da gel, bardak sönmesin." : S.seri + " gündür buradasın abi, sana ayrı bardak ayırdım.");
+}
+const seriSozleri = [
+  "Bardağın yanıyor! Yarın da gel, sönmesin.",
+  "Demliğin sıcak kaldı. Çay ocağı seni bekliyor.",
+  "Bu seri çay kadar sıcak, çay kadar demli.",
+  "Semaver sana selam gönderdi.",
+  "Rize'de bir çay bahçesi senin adını fısıldıyor."
+];
+function haftaHTML(){
+  const bugunK = bugun();
+  const d = new Date(), gunNo = (d.getDay() + 6) % 7;
+  const pazartesi = gunEkle(bugunK, -gunNo);
+  const adlar = ["Pt","Sa","Ça","Pe","Cu","Ct","Pz"];
+  let h = "";
+  for (let i = 0; i < 7; i++){
+    const k = gunEkle(pazartesi, i), v = S.seriGunler[k];
+    h += '<div class="' + (k === bugunK ? "bugun" : "") + '">' + adlar[i]
+      + '<i class="' + (v || "") + '">' + (v === "t" ? "🔥" : v === "f" ? "🧊" : "") + '</i></div>';
+  }
+  return h;
+}
+let seriSayac = null;
+function seriKutla(not, odul){
+  $("seriNum").textContent = Math.max(0, S.seri - 1);
+  $("seriBaslik").textContent = not || "GÜNLÜK SERİ!";
+  $("seriAlt").textContent = seriSozleri[Math.floor(Math.random()*seriSozleri.length)];
+  $("seriHafta").innerHTML = haftaHTML();
+  $("seriOdul").textContent = odul;
+  $("seriPerde").classList.add("ac");
+  clearTimeout(seriSayac);
+  seriSayac = setTimeout(() => {
+    $("seriNum").textContent = S.seri;
+    $("seriNum").classList.remove("vur"); void $("seriNum").offsetWidth; $("seriNum").classList.add("vur");
+    seriSesi();
+  }, 700);
+}
+$("seriDevam").addEventListener("click", () => { $("seriPerde").classList.remove("ac"); yagdir(30); basarimKontrol(); hepsiniCiz(); kaydet(); });
+$("cipSeri").addEventListener("click", () => document.querySelector(".seriKart").scrollIntoView({behavior:"smooth", block:"center"}));
+
+const HEDEFLER = [[2,"Rahat"],[3,"Normal"],[5,"Ciddi"],[8,"Çılgın"]];
+$("hedefSec").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  S.hedef = +b.dataset.h; tin(900,.15,.15);
+  hedefKontrol(); hepsiniCiz(); kaydet();
+});
+function hedefKontrol(){ if (gunluk().bardak >= S.hedef) seriIlerle(); }
 
 /* ================= demlilik ================= */
 const paletler = {
@@ -646,33 +908,27 @@ const paletler = {
   komur:  ["#120302","#2e0a04","#1f0603","#080101"],
   altin:  ["#8a6a00","#fff1a8","#f5c542","#7a5200"]
 };
-function boya(ad){
-  const st = document.querySelectorAll("#cayRenk stop");
-  paletler[ad].forEach((r, i) => st[i].setAttribute("stop-color", r));
-}
+function boya(ad){ const st = document.querySelectorAll("#cayRenk stop"); paletler[ad].forEach((r, i) => st[i].setAttribute("stop-color", r)); }
 const demler = [
   {ad:"acik",  isim:"Açık",         x:0.8, yorum:"Bu çay utangaç. Biraz daha demlesek mi?"},
   {ad:"tavsan",isim:"Tavşan Kanı",  x:1.5, yorum:"Mükemmel kıvam. Atalarımız bu renk için yaşadı."},
   {ad:"koyu",  isim:"Demli",        x:1.2, yorum:"Ciddi bir çay. Toplantıda içilecek türden."},
   {ad:"komur", isim:"Kömür Karası", x:1.0, yorum:"Bu çay seni izliyor. Her yudumda kalbin titrer."}
 ];
-let altinModu = false, kahveModu = false;
+let altinModu = false, latteModu = false;
 function demUygula(){
   const d = demler[S.dem];
-  $("dem").value = S.dem;
-  $("demAd").textContent = d.isim;
-  $("demCarpan").textContent = "XP ×" + d.x;
-  $("demYorum").textContent = d.yorum;
+  $("dem").value = S.dem; $("demAd").textContent = d.isim; $("demCarpan").textContent = "XP ×" + d.x; $("demYorum").textContent = d.yorum;
   if (!altinModu) boya(d.ad);
 }
 $("dem").addEventListener("input", () => { S.dem = +$("dem").value; demUygula(); tin(600 + S.dem*250, .2, .15); kaydet(); });
 
 /* ================= bardak görünümleri ================= */
 const skinler = {
-  klasik:    {ad:"Klasik İnce Belli",  ikon:"🫖", fiyat:0,    cam:"rgba(255,255,255,.75)", yaldiz:"#f5c542", sinif:""},
-  kristal:   {ad:"Kristal Bardak",     ikon:"💎", fiyat:120,  cam:"#9ff6ff", yaldiz:"#d8fbff", sinif:"kristal"},
-  gokkusagi: {ad:"Gökkuşağı Bardak",   ikon:"🌈", fiyat:400,  cam:"#ff5a5a", yaldiz:"#ffd400", sinif:"gokkusagi"},
-  elmas:     {ad:"Elmas Kakmalı",      ikon:"✨", fiyat:1200, cam:"#ffffff", yaldiz:"#ffffff", sinif:"elmas"}
+  klasik:    {ad:"Klasik İnce Belli", ikon:"🫖", fiyat:0,    cam:"rgba(255,255,255,.75)", yaldiz:"#f5c542", sinif:""},
+  kristal:   {ad:"Kristal Bardak",    ikon:"💎", fiyat:150,  cam:"#9ff6ff", yaldiz:"#d8fbff", sinif:"kristal"},
+  gokkusagi: {ad:"Gökkuşağı Bardak",  ikon:"🌈", fiyat:500,  cam:"#ff5a5a", yaldiz:"#ffd400", sinif:"gokkusagi"},
+  elmas:     {ad:"Elmas Kakmalı",     ikon:"✨", fiyat:1500, cam:"#ffffff", yaldiz:"#ffffff", sinif:"elmas"}
 };
 function skinUygula(){
   const sk = skinler[S.skin] || skinler.klasik;
@@ -684,111 +940,115 @@ function skinUygula(){
 }
 
 /* ================= dükkân ================= */
+const MAX_SEVIYE = 10, MAX_TERMOS = 2, TERMOS_FIYAT = 10, CIFT_FIYAT = 4, CIFT_DK = 10;
 const semaverFiyat = () => Math.round(25 * Math.pow(2.1, S.semaver));
 const simitFiyat   = () => Math.round(40 * Math.pow(2.3, S.simit));
-const MAX_SEVIYE = 10;
+function urunHTML(o){
+  return '<div class="urun' + (o.ozel ? " ozel" : "") + '"><div class="ust"><span class="ikon">' + o.ikon + '</span><div><b>' + o.ad + '</b><div class="sv">' + o.sv + '</div></div></div>'
+    + '<small>' + o.ac + '</small>' + o.buton + '</div>';
+}
 function dukkanCiz(){
-  let h = "";
-  h += urunHTML("🏭", "Semaver", "Sen yokken de çay kaynatır. Saniyede +" + (S.semaver + 1) + " 🍃 kazandırır.",
-                S.semaver, S.semaver >= MAX_SEVIYE ? null : semaverFiyat(), "semaver");
-  h += urunHTML("🥯", "Simit", "Çayın yanına simit. Her seviye XP'yi %25 artırır.",
-                S.simit, S.simit >= MAX_SEVIYE ? null : simitFiyat(), "simit");
+  const termosBtn = S.termos >= MAX_TERMOS
+    ? '<button disabled>Termos yeri dolu (' + MAX_TERMOS + '/' + MAX_TERMOS + ')</button>'
+    : '<button data-al="termos"' + (S.altin < TERMOS_FIYAT ? " disabled" : "") + '>Satın al — ' + TERMOS_FIYAT + ' 🪙</button>';
+  const ciftBtn = ciftAktif()
+    ? '<button disabled>Aktif</button>'
+    : '<button data-al="cift"' + (S.altin < CIFT_FIYAT ? " disabled" : "") + '>Satın al — ' + CIFT_FIYAT + ' 🪙</button>';
+  const a = urunHTML({ozel:1, ikon:"🧊", ad:"Termos", sv:"ELİNDE: " + S.termos + "/" + MAX_TERMOS,
+      ac:"Bir gün çay içmeyi unutursan çayını sıcak tutar, serin sönmez. Kaçırılan gün başına bir termos harcanır.", buton:termosBtn})
+    + urunHTML({ozel:1, ikon:"⚡", ad:"Çifte Demleme", sv:CIFT_DK + " DAKİKA",
+      ac:"Semaveri son sürat çalıştırır. " + CIFT_DK + " dakika boyunca bütün XP iki katı.", buton:ciftBtn});
+  let h = urunHTML({ikon:"🏭", ad:"Semaver", sv:"SEVİYE " + S.semaver + "/" + MAX_SEVIYE,
+      ac:"Sen yokken de çay kaynatır. Saniyede +" + (S.semaver + 1) + " 🍃 kazandırır.",
+      buton: S.semaver >= MAX_SEVIYE ? '<button disabled>MAKSİMUM</button>' : '<button data-al="semaver"' + (S.yaprak < semaverFiyat() ? " disabled" : "") + '>Geliştir — ' + semaverFiyat() + ' 🍃</button>'})
+    + urunHTML({ikon:"🥯", ad:"Simit", sv:"SEVİYE " + S.simit + "/" + MAX_SEVIYE,
+      ac:"Çayın yanına simit. Her seviye XP'yi %25 artırır.",
+      buton: S.simit >= MAX_SEVIYE ? '<button disabled>MAKSİMUM</button>' : '<button data-al="simit"' + (S.yaprak < simitFiyat() ? " disabled" : "") + '>Geliştir — ' + simitFiyat() + ' 🍃</button>'});
   for (const id in skinler){
     if (id === "klasik") continue;
-    const sk = skinler[id];
-    const var_ = S.skinler.includes(id);
-    h += '<div class="urun"><div class="ust"><span class="ikon">' + sk.ikon + '</span><div><b>' + sk.ad + '</b><div class="sv">BARDAK GÖRÜNÜMÜ</div></div></div>'
-      + '<small>Sadece havası var. Ama ne hava.</small>'
-      + (S.skin === id
-          ? '<button data-kullan="klasik">✔ Kullanılıyor (çıkar)</button>'
-          : var_ ? '<button data-kullan="' + id + '">Kullan</button>'
-                 : '<button data-skin="' + id + '"' + (S.yaprak < sk.fiyat ? " disabled" : "") + '>Satın al — ' + sk.fiyat + ' 🍃</button>')
-      + '</div>';
+    const sk = skinler[id], var_ = S.skinler.includes(id);
+    h += urunHTML({ikon:sk.ikon, ad:sk.ad, sv:"BARDAK GÖRÜNÜMÜ", ac:"Sadece havası var. Ama ne hava.",
+      buton: S.skin === id ? '<button data-kullan="klasik">✔ Kullanılıyor (çıkar)</button>'
+           : var_ ? '<button data-kullan="' + id + '">Kullan</button>'
+           : '<button data-skin="' + id + '"' + (S.yaprak < sk.fiyat ? " disabled" : "") + '>Satın al — ' + sk.fiyat + ' 🍃</button>'});
   }
+  if ($("altinUrunler").innerHTML !== a) $("altinUrunler").innerHTML = a;
   if ($("urunler").innerHTML !== h) $("urunler").innerHTML = h;
-  $("pasif").textContent = S.semaver
-    ? "🏭 Semaverin saniyede " + S.semaver + " 🍃 üretiyor."
-    : "🍃 Yaprakları yudum alarak, bardak bitirerek ve başarım açarak kazanırsın.";
+  $("pasif").textContent = S.semaver ? "🏭 Semaverin saniyede " + S.semaver + " 🍃 üretiyor."
+    : "🍃 Yaprak: yudum, bardak, görev ve başarımlardan. 🪙 Altın: seri, sandık ve her 5 seviyede bir. Altın zor kazanılır, iyi harca.";
 }
-function urunHTML(ikon, ad, ac, sv, fiyat, id){
-  return '<div class="urun"><div class="ust"><span class="ikon">' + ikon + '</span><div><b>' + ad + '</b><div class="sv">SEVİYE ' + sv + '/' + MAX_SEVIYE + '</div></div></div>'
-    + '<small>' + ac + '</small>'
-    + (fiyat === null ? '<button disabled>MAKSİMUM</button>'
-       : '<button data-al="' + id + '"' + (S.yaprak < fiyat ? " disabled" : "") + '>Geliştir — ' + fiyat + ' 🍃</button>')
-    + '</div>';
-}
-$("urunler").addEventListener("click", e => {
+function dukkanTikla(e){
   const b = e.target.closest("button"); if (!b || b.disabled) return;
-  if (b.dataset.al === "semaver" && S.yaprak >= semaverFiyat()){
-    S.yaprak -= semaverFiyat(); S.semaver++; mesaj("🏭 Semaver " + S.semaver + ". seviyeye çıktı. Fokur fokur kaynıyor.");
-  } else if (b.dataset.al === "simit" && S.yaprak >= simitFiyat()){
-    S.yaprak -= simitFiyat(); S.simit++; mesaj("🥯 Simit " + S.simit + ". seviye. Susamlar parlıyor.");
+  const al = b.dataset.al;
+  if (al === "semaver" && S.yaprak >= semaverFiyat()){
+    S.yaprak -= semaverFiyat(); S.semaver++; abi("Semaveri " + S.semaver + ". seviyeye çıkardım abi, fokur fokur kaynıyor.");
+  } else if (al === "simit" && S.yaprak >= simitFiyat()){
+    S.yaprak -= simitFiyat(); S.simit++; abi("Simitler geldi abi, susamlı susamlı.");
+  } else if (al === "termos" && S.altin >= TERMOS_FIYAT && S.termos < MAX_TERMOS){
+    S.altin -= TERMOS_FIYAT; S.termos++;
+    duyuru("🧊 TERMOS ALINDI<small>Bir gün unutursan serin korunacak</small>");
+    abi("Termosu doldurdum abi. Bir gün gelemezsen çayın sıcak kalır.");
+  } else if (al === "cift" && S.altin >= CIFT_FIYAT && !ciftAktif()){
+    S.altin -= CIFT_FIYAT; S.ciftBitis = Date.now() + CIFT_DK*60000; S.ciftKullanilan++;
+    duyuru("⚡ ÇİFTE DEMLEME<small>" + CIFT_DK + " dakika boyunca 2x XP</small>"); yagdir(30);
+    abi("Semaveri son sürate aldım abi, hızlı iç!");
   } else if (b.dataset.skin){
-    const sk = skinler[b.dataset.skin];
-    if (S.yaprak < sk.fiyat) return;
+    const sk = skinler[b.dataset.skin]; if (S.yaprak < sk.fiyat) return;
     S.yaprak -= sk.fiyat; S.skinler.push(b.dataset.skin); S.skin = b.dataset.skin;
     skinUygula(); duyuru(sk.ikon + " " + sk.ad.toLocaleUpperCase("tr") + "<small>Yeni bardak alındı</small>"); yagdir(30);
   } else if (b.dataset.kullan){
-    S.skin = b.dataset.kullan; skinUygula();
+    S.skin = b.dataset.kullan; skinUygula(); kasik(); hepsiniCiz(); kaydet(); return;
   } else return;
-  kasik(); basarimKontrol(); hud(); kaydet();
-});
+  gunluk().alim++;
+  kasik(); gorevKontrol(); basarimKontrol(); hepsiniCiz(); kaydet();
+}
+$("urunler").addEventListener("click", dukkanTikla);
+$("altinUrunler").addEventListener("click", dukkanTikla);
 
-/* ================= yudum (ana oyun) ================= */
-const YUDUM_BARDAK = 5, YUDUM_FINCAN = 3;
+/* ================= yudum ================= */
+const YUDUM_BARDAK = 5, YUDUM_LATTE = 3;
 let combo = 0, sonYudum = 0, kilit = false, comboZaman = null;
 function yudumlariCiz(){
-  const n = kahveModu ? YUDUM_FINCAN : YUDUM_BARDAK;
-  const alinan = kahveModu ? S.kahveYudum : S.yudum;
-  let h = "";
-  for (let i = 0; i < n; i++) h += '<i class="' + (i >= alinan ? "dolu" : "") + '"></i>';
+  const n = latteModu ? YUDUM_LATTE : YUDUM_BARDAK, alinan = latteModu ? S.latteYudum : S.yudum;
+  let h = ""; for (let i = 0; i < n; i++) h += '<i class="' + (i >= alinan ? "dolu" : "") + '"></i>';
   $("yudumlar").innerHTML = h;
 }
 function cayDolulugu(yavas){
-  const r = $("cayRect");
-  r.classList.toggle("yavas", !!yavas);
+  const r = $("cayRect"); r.classList.toggle("yavas", !!yavas);
   r.style.transform = "translateY(" + (S.yudum * 30) + "px)";
-  $("buhar").style.opacity = S.yudum >= 3 ? 0 : 1;
+  if (!latteModu) $("buhar").style.opacity = S.yudum >= 3 ? 0 : 1;
 }
-function kahveDolulugu(){
-  const y = $("kahveYuzey");
-  y.style.transform = "translateY(" + (S.kahveYudum * 7) + "px) scale(" + (1 - S.kahveYudum*0.08) + ")";
-  y.style.transformOrigin = "100px 109px";
-  y.style.opacity = S.kahveYudum >= YUDUM_FINCAN ? 0 : 1;
-  $("buhar").style.opacity = S.kahveYudum >= 2 ? 0 : 1;
+function latteDolulugu(yavas){
+  const g = $("latteIc"); g.classList.toggle("yavas", !!yavas);
+  g.style.transform = "translateY(" + [0, 52, 104, 172][Math.min(S.latteYudum, 3)] + "px)";
+  if (latteModu) $("buhar").style.opacity = S.latteYudum >= 2 ? 0 : .7;
 }
 function comboGoster(){
   const c = $("combo");
-  if (combo >= 3){
-    c.textContent = "KOMBO x" + combo;
-    c.classList.remove("goster"); void c.offsetWidth; c.classList.add("goster");
-  }
+  if (combo >= 3){ c.textContent = "KOMBO x" + combo; c.classList.remove("goster"); void c.offsetWidth; c.classList.add("goster"); }
   clearTimeout(comboZaman);
   comboZaman = setTimeout(() => { combo = 0; c.classList.remove("goster"); }, 1300);
 }
-
 $("sahne").addEventListener("pointerdown", () => $("sahne").classList.add("bas"));
 ["pointerup","pointerleave","pointercancel"].forEach(ev => $("sahne").addEventListener(ev, () => $("sahne").classList.remove("bas")));
-
 $("sahne").addEventListener("click", e => {
   const now = Date.now();
-  if (kilit){
-    // bardak dolarken kombo düşmesin
-    if (!kahveModu && now - sonYudum < 1300){ sonYudum = now; comboGoster(); }
-    return;
-  }
+  if (kilit){ if (!latteModu && now - sonYudum < 1300){ sonYudum = now; comboGoster(); } return; }
   combo = (now - sonYudum < 1300) ? combo + 1 : 1;
   sonYudum = now;
-  if (combo > S.enCombo) S.enCombo = combo;
-  comboGoster();
-  const x = e.clientX || window.innerWidth/2, y = e.clientY || window.innerHeight/2;
-  if (kahveModu) kahveYudumu(x, y); else cayYudumu(x, y);
-  basarimKontrol(); hud(); kaydet();
+  const g = gunluk();
+  if (!latteModu){
+    if (combo > S.enCombo) S.enCombo = combo;
+    if (combo > g.enCombo) g.enCombo = combo;
+    comboGoster();
+    if (combo === 10) abi("Yavaş abi, boğulacaksın! Ama devam, devam!");
+    if (combo === 25) abi("Abi sen insan mısın semaver mi?!");
+  }
+  const x = e.clientX || innerWidth/2, y = e.clientY || innerHeight/2;
+  if (latteModu) latteYudumu(x, y); else cayYudumu(x, y);
+  gorevKontrol(); basarimKontrol(); hepsiniCiz(); kaydet();
 });
-
-function carpan(){
-  return demler[S.dem].x * (1 + 0.25*S.simit) * (1 + Math.min(combo, 30)*0.04) * (altinModu ? 2 : 1);
-}
+const carpan = () => demler[S.dem].x * (1 + 0.25*S.simit) * (1 + Math.min(combo, 30)*0.04) * (altinModu ? 2 : 1) * (ciftAktif() ? 2 : 1);
 function cayYudumu(x, y){
   S.yudum++; S.toplamYudum++;
   yudumSesi(combo);
@@ -796,189 +1056,103 @@ function cayYudumu(x, y){
   xpVer(xp);
   const yp = 1 + (combo >= 10 ? 1 : 0) + (combo >= 25 ? 1 : 0);
   yaprakVer(yp);
-  ucan("+" + xp + " XP", x, y - 20);
-  ucan("+" + yp + " 🍃", x + 40, y + 10, true);
+  ucan("+" + xp + " XP", x, y - 20); ucan("+" + yp + " 🍃", x + 40, y + 10, true);
   if (S.dem === 3){ document.body.classList.remove("titre"); void document.body.offsetWidth; document.body.classList.add("titre"); }
   const saat = new Date().getHours();
   if (saat < 5) S.geceCayi = true;
   if (saat >= 6 && saat < 9) S.sabahCayi = true;
-  cayDolulugu();
-  yudumlariCiz();
+  cayDolulugu(); yudumlariCiz();
   if (S.yudum >= YUDUM_BARDAK){
     kilit = true;
-    S.bardak++;
-    if (S.dem === 1) S.tavsanBardak++;
-    if (S.dem === 3) S.komurBardak++;
-    if (S.sekerBuBardak > S.maxSekerBardak) S.maxSekerBardak = S.sekerBuBardak;
-    S.sekerBuBardak = 0;
+    const g = gunluk();
+    S.bardak++; g.bardak++;
+    if (S.dem === 1){ S.tavsanBardak++; g.tavsan++; }
+    if (S.dem === 3){ S.komurBardak++; g.komur++; }
     const bonus = Math.round(10 * carpan());
     xpVer(bonus); yaprakVer(5);
-    setTimeout(() => ucan("BARDAK BİTTİ! +" + bonus + " XP", window.innerWidth/2, window.innerHeight*0.35), 150);
+    setTimeout(() => ucan("BARDAK BİTTİ! +" + bonus + " XP", innerWidth/2, innerHeight*0.35), 150);
     if (S.bardak % 10 === 0){ duyuru(S.bardak + ". BARDAK!<small>Bardak ustası</small>"); yagdir(30); }
+    else if (Math.random() < .35) abi(abiLaflari[Math.floor(Math.random()*abiLaflari.length)]);
+    if (!bugunYandiMi()){
+      const kalan = S.hedef - g.bardak;
+      if (kalan > 0) setTimeout(() => abi("Bugünkü hedefe " + kalan + " bardak kaldı abi, bardağın yanmak üzere!"), 400);
+    }
     setTimeout(() => {
       S.yudum = 0; cayDolulugu(true); yudumlariCiz(); kasik();
       setTimeout(() => { kilit = false; }, 150);
-      kaydet();
+      hedefKontrol(); hepsiniCiz(); kaydet();
     }, 320);
   }
 }
 
-/* ================= kahve ================= */
-const kahveSozleri = [
-  "Siyah bir ihanet. Ama köpüklü.",
-  "Çay meclisi bunu görmedi sayacak. Bu seferlik.",
-  "Kahve içmek suç değil, sadece… şüpheli.",
-  "Kırk yıl hatırı varmış. Çayın hatırı kırk bin yıl.",
-  "Rize'de bir demlik sessizce ağladı.",
-  "Bir yudum kahve, yüz yudum vicdan azabı.",
-  "Bu bir kahve değil, bu bir sadakat testi. Kaybettin."
+/* ================= latte (ihanet) ================= */
+const latteSozleri = [
+  "Bir yudum latte, yüz yudum vicdan azabı.",
+  "Oat milk mi? Çay ocağı bunu duymamış olsun.",
+  "Latte: çayın plaza versiyonu.",
+  "Bu fiyata kırk bardak çay içilirdi abi.",
+  "Köpük sanatı güzel ama demlik daha güzel.",
+  "Sütlü kahve mi? Bu kadar mı uzaklaştın bizden?",
+  "Laptopun nerede? Latte laptopsuz içilmez diyorlar."
 ];
-function kahveYudumu(x, y){
-  S.kahveYudum++; S.toplamYudum++;
-  kayan(180, 80, .25, .25);
+function latteYudumu(x, y){
+  S.latteYudum++; S.toplamYudum++;
+  kayan(320, 160, .3, .2, "sine");
   xpVer(2); ucan("+2 XP", x, y - 20);
-  kahveDolulugu(); yudumlariCiz();
-  mesaj("☕ " + kahveSozleri[Math.floor(Math.random()*kahveSozleri.length)]);
-  if (S.kahveYudum >= YUDUM_FINCAN){
-    kilit = true;
-    S.ihanet++;
+  latteDolulugu(); yudumlariCiz();
+  abi(latteSozleri[Math.floor(Math.random()*latteSozleri.length)]);
+  if (S.latteYudum >= YUDUM_LATTE){
+    kilit = true; S.ihanet++;
     if (S.ihanet === 1) duyuru("⚠️ İHANET TESPİT EDİLDİ ⚠️<small>Çay meclisi bilgilendirildi</small>");
-    setTimeout(falAc, S.ihanet === 1 ? 1600 : 600);
+    setTimeout(baristaAc, S.ihanet === 1 ? 1600 : 600);
   }
 }
-const falSekiller = [
-  ["bir KUŞ", "yakında haber alacaksın. Haber şu: çaya dönmen lazım."],
-  ["bir YOL", "uzun bir yolculuk var. Yolun sonunda bir çay ocağı bekliyor."],
-  ["bir KALP", "biri seni çok seviyor. Büyük ihtimalle çaycı abi."],
-  ["bir BALIK", "kısmet geliyor. Kısmetin adı: bedava çay."],
-  ["bir DAĞ", "önünde büyük bir engel var. O engel bu fincan. Aşacaksın."],
-  ["bir SEMAVER", "bu çok büyük bir işaret. Kahve içen biri için fazla bile."],
-  ["bir YÜZÜK", "bir bağlılık görüyorum… ama kime? Çaya mı kahveye mi? Karar ver."],
-  ["üç NOKTA", "üç gün, üç hafta ya da üç bardak çay içinde güzel bir şey olacak."],
-  ["bir ANAHTAR", "kapalı bir kapı açılacak. Arkasında demlik var."],
-  ["bir YILAN", "yakınında bir düşman var. Poşet çay olabilir, dikkatli ol."],
-  ["bir TAÇ", "imparatorluk seni bekliyor, ama kahveyle değil."],
-  ["bir İNCE BELLİ BARDAK", "fincanın bile çay özlüyor. Mesajı aldın."]
+const yanlisIsimler = ["ERMEH","HERME","ERNE","IRMA","ERMEK","ERM","ERMEEE","EREM","HERMES","ARMİ","ERMENEGİLDO","ERMİNE","ÖRME","EMRAH","ERMA","ERMEÇ"];
+const baristaYorumlari = [
+  "Fiş: 1 latte = 40 bardak çay parası. Çaycı abi duymasın.",
+  "Barista sana 'iyi günler' dedi. Çaycı abi 'abi' derdi, farkı gördün mü?",
+  "Laptopunu açmadan latte içtin, plaza seni tam kabul etmedi.",
+  "Köpük güzeldi. Ama demlik seni özledi.",
+  "Bardağın üstüne kalp çizmişler. Çaycı abi kalbini sana zaten vermişti.",
+  "İsmini bile doğru yazmayan yere mi gidiyorsun? Çaycı abi seni 'abi' diye tanıyor."
 ];
-const falSonlari = [
-  "Telve diyor ki: 'Kırk yıl hatır mı? Çayın yanında adı bile geçmez.'",
-  "Falın sonu net: Bir çay iç, her şey düzelir.",
-  "Fincan sana küstü. Çaya dönersen barışır.",
-  "Niyetin tutacak. Ama önce bir tavşan kanı çay şart.",
-  "Kahve falına inanma, çaya inan. Ama bu fal doğru."
-];
-function falAc(){
-  const i = Math.floor(Math.random()*falSekiller.length);
-  let j; do { j = Math.floor(Math.random()*falSekiller.length); } while (j === i);
-  const a = falSekiller[i], b = falSekiller[j];
-  $("falYazi").innerHTML =
-    "Fincanının dibinde <b>" + a[0] + "</b> görüyorum: " + a[1] + "<br><br>" +
-    "Kenarda da <b>" + b[0] + "</b> var: " + b[1] + "<br><br><i>" +
-    falSonlari[Math.floor(Math.random()*falSonlari.length)] + "</i>";
-  S.fal++; xpVer(5); yaprakVer(3);
-  [880,1100,1320,1760].forEach((f,k)=>setTimeout(()=>tin(f,.6,.1),k*110));
-  $("perde").classList.add("ac");
-  basarimKontrol(); hud(); kaydet();
+function baristaAc(){
+  $("baristaIsim").textContent = yanlisIsimler[Math.floor(Math.random()*yanlisIsimler.length)];
+  $("baristaYorum").textContent = baristaYorumlari[Math.floor(Math.random()*baristaYorumlari.length)];
+  [660,880,660].forEach((f,k)=>setTimeout(()=>tin(f,.3,.12),k*120));
+  $("baristaPerde").classList.add("ac");
+  basarimKontrol(); hepsiniCiz(); kaydet();
 }
-$("falKapat").addEventListener("click", () => {
-  $("perde").classList.remove("ac");
-  S.kahveYudum = 0; kahveDolulugu(); yudumlariCiz(); kasik();
+$("baristaKapat").addEventListener("click", () => {
+  $("baristaPerde").classList.remove("ac");
+  S.latteYudum = 0; latteDolulugu(true); yudumlariCiz();
   kilit = false; kaydet();
 });
-function kahveModunuAyarla(acik){
-  kahveModu = acik;
-  document.body.classList.toggle("kahve-modu", acik);
-  $("kahveBtn").textContent = acik ? "🫖 Çaya Dön (Tövbe Et)" : "☕ Kahveye Geç";
-  $("ipucu").textContent = acik
-    ? "👆 Fincandan yudum al. 3 yudumda fincan biter, falına bakılır."
-    : "👆 Her dokunuş bir yudum. Hızlı içersen kombo yaparsın!";
-  yudumlariCiz(); kahveDolulugu(); cayDolulugu();
+function latteModunuAyarla(acik){
+  latteModu = acik;
+  document.body.classList.toggle("latte-modu", acik);
+  $("latteBtn").textContent = acik ? "🫖 Çaya Dön (Tövbe Et)" : "🥛 Latteye Geç";
+  $("ipucu").textContent = acik ? "👆 Latteden yudum al. 3 yudumda biter, barista ismini yazar." : "👆 Her dokunuş bir yudum. Hızlı içersen kombo yaparsın!";
+  yudumlariCiz(); latteDolulugu(); cayDolulugu();
 }
-$("kahveBtn").addEventListener("click", () => {
+$("latteBtn").addEventListener("click", () => {
   if (kilit) return;
-  if (!kahveModu){
+  if (!latteModu){
     if (altinModu) altinAyarla(false);
-    kahveModunuAyarla(true);
-    mesaj("☕ Kahve moduna geçtin. Fincandan yudum al, siyah günaha gir.");
+    latteModunuAyarla(true);
+    abi("Abi… latte mi? Burası çay ocağı. Peki, senin bileceğin iş.");
     [700,900,700,500].forEach((f,i)=>setTimeout(()=>tin(f,.25,.13),i*110));
   } else {
-    kahveModunuAyarla(false);
-    S.tovbe++;
-    mesaj("🫖 Tövben kabul edildi. Yüce Çay seni affetti.");
+    latteModunuAyarla(false); S.tovbe++;
+    abi("Hoş geldin abi! Tövben kabul, ilk çay benden.");
     duyuru("🫖 TÖVBE KABUL 🫖"); fanfar();
   }
-  basarimKontrol(); hud(); kaydet();
+  basarimKontrol(); hepsiniCiz(); kaydet();
 });
 
-/* ================= şeker, kehanet, çaycı, yağmur ================= */
-const sekerSozleri = [
-  "Bir şeker. Klasik. Saygın.",
-  "İki şeker. Hâlâ kabul edilebilir.",
-  "Üç şeker?! Çay ustası kaşlarını kaldırdı.",
-  "Dört şeker… Bu artık çay değil, şurup.",
-  "BEŞ ŞEKER. Rize'de birileri ağlıyor.",
-  "Kaşık bardağın içinde dik duruyor. Durdur bunu."
-];
-$("sekerBtn").addEventListener("click", () => {
-  if (kahveModu){ mesaj("☕ Türk kahvesine sonradan şeker atılmaz. Bunu kahveciler bile bilir."); return; }
-  const s = $("seker");
-  s.style.transition = "none"; s.style.transform = "translateY(0)"; s.style.opacity = 1;
-  void s.getBoundingClientRect(); s.style.transition = "";
-  s.style.transform = "translateY(150px)";
-  setTimeout(() => { s.style.opacity = 0; tin(1800,.15,.2); setTimeout(kasik,150); }, 700);
-  mesaj("🧊 " + sekerSozleri[Math.min(S.sekerBuBardak, sekerSozleri.length - 1)]);
-  S.sekerBuBardak++; S.seker++;
-  if (S.sekerBuBardak > S.maxSekerBardak) S.maxSekerBardak = S.sekerBuBardak;
-  xpVer(1); basarimKontrol(); hud(); kaydet();
-});
-
-const kehanetler = [
-  "Bugün tam 14 bardak çay içeceksin. Kaçınılmaz.",
-  "Yakında biri sana 'Çay koyayım mı?' diyecek. Evet de.",
-  "Demlik diyor ki: suyu fazla koyma, kalbimi kırarsın.",
-  "Yolun bir çay ocağından geçecek. Orada otur.",
-  "Bir rüyada semaver göreceksin. Bu çok iyiye işaret.",
-  "Hayatının aşkı açık çay seven biri olabilir. Dikkatli ol.",
-  "Önümüzdeki hafta çok bereketli. En az 3 simit + 6 çay.",
-  "Biri sana kupa bardakta çay uzatacak. Sınav budur.",
-  "Yıldızlar hizalandı: bugün demli günü.",
-  "Bardağının dibinde geleceğin yazıyor: 'Bir çay daha.'",
-  "Çay soğumadan iç. Hayat da öyle.",
-  "Gizli bir hayranın var. Çaydanlık.",
-  "Başlığın bir sırrı var. Sabırlı parmaklar onu bulur."
-];
-let sonKehanet = -1;
-$("kehanetBtn").addEventListener("click", () => {
-  let i; do { i = Math.floor(Math.random()*kehanetler.length); } while (i === sonKehanet);
-  sonKehanet = i;
-  [880,1320,1760].forEach((f,j)=>setTimeout(()=>tin(f,.6,.11),j*90));
-  mesaj("🔮 " + kehanetler[i]);
-});
-
-const cayciSozleri = [
-  "Geliyooor abi!",
-  "İki dakika abi, demlik yeni kondu.",
-  "Açık mı olsun demli mi abi?",
-  "Hesaba yazdım abi, ay sonu bakarız.",
-  "Kahve mi? Abi burası çay ocağı, sen iyi misin?",
-  "Abi bu kaçıncı, saymayı bıraktım.",
-  "Tepsiyi düşürdüm abi, beş dakika.",
-  "Simit de ister misin abi? Fırından yeni geldi.",
-  "Abi bardağı ince belli mi istersin, belli belli de olur.",
-  "Çay bitti abi… yalan yalan, çay hiç biter mi."
-];
-let sonCayci = -1;
-$("cayciBtn").addEventListener("click", () => {
-  tin(1500,.6,.22); setTimeout(()=>tin(1500,.6,.18),180);
-  let i; do { i = Math.floor(Math.random()*cayciSozleri.length); } while (i === sonCayci);
-  sonCayci = i;
-  S.cayci++;
-  setTimeout(() => mesaj("🛎️ Çaycı: “" + cayciSozleri[i] + "”"), 300);
-  basarimKontrol(); hud(); kaydet();
-});
-
+/* ================= yağmur ================= */
 const miniBardak = renk => '<svg viewBox="0 30 200 205" width="100%"><path d="M58,40 L142,40 C142,78 120,92 120,118 C120,146 146,160 136,196 Q132,208 114,208 L86,208 Q68,208 64,196 C54,160 80,146 80,118 C80,92 58,78 58,40 Z" fill="' + renk + '" stroke="#fff" stroke-width="6"/><path d="M58,40 L142,40" stroke="#f5c542" stroke-width="10"/><ellipse cx="100" cy="214" rx="86" ry="17" fill="#f5c542"/></svg>';
-const miniFincan = '<svg viewBox="30 90 160 125" width="100%"><ellipse cx="100" cy="206" rx="84" ry="10" fill="#f5c542"/><path d="M150,122 C188,118 186,170 142,168" fill="none" stroke="#fff" stroke-width="11"/><path d="M45,108 Q46,176 82,196 L118,196 Q154,176 155,108 Z" fill="#fffaf2"/><ellipse cx="100" cy="108" rx="55" ry="11" fill="#4a2a12"/></svg>';
+const miniLatte = '<svg viewBox="50 30 140 185" width="100%"><path d="M137,64 C178,62 180,150 133,150" fill="none" stroke="#fff" stroke-width="10"/><path d="M62,38 L138,38 L132,194 Q131,204 120,204 L80,204 Q69,204 68,194 Z" fill="#e2c29a" stroke="#fff" stroke-width="5"/><rect x="66" y="40" width="70" height="40" fill="#fffaf2"/><rect x="68" y="150" width="64" height="50" fill="#5a3018"/></svg>';
 function yagdir(adet){
   const renk = altinModu ? "#f5c542" : "#c0461a";
   for (let i = 0; i < adet; i++){
@@ -989,19 +1163,14 @@ function yagdir(adet){
     d.style.setProperty("--r", (Math.random()*720 - 360) + "deg");
     d.style.animationDuration = (2 + Math.random()*2.5) + "s";
     d.style.animationDelay = (Math.random()*1.2) + "s";
-    d.innerHTML = kahveModu ? miniFincan : miniBardak(renk);
+    d.innerHTML = latteModu ? miniLatte : miniBardak(renk);
     document.body.appendChild(d);
     setTimeout(() => d.remove(), 6000);
   }
 }
-$("yagmurBtn").addEventListener("click", () => { yagdir(60); fanfar(); });
 
 /* ================= gizli altın semaver ================= */
-function altinAyarla(acik){
-  altinModu = acik;
-  document.body.classList.toggle("altin-modu", acik);
-  if (acik) boya("altin"); else demUygula();
-}
+function altinAyarla(acik){ altinModu = acik; document.body.classList.toggle("altin-modu", acik); if (acik) boya("altin"); else demUygula(); }
 let baslikTik = 0, baslikZaman = 0;
 $("baslik").addEventListener("click", () => {
   const simdi = Date.now();
@@ -1010,44 +1179,44 @@ $("baslik").addEventListener("click", () => {
   if (baslikTik >= 7){
     baslikTik = 0;
     if (!altinModu){
-      if (kahveModu) kahveModunuAyarla(false);
-      altinAyarla(true);
-      S.altinBulundu = true;
+      if (latteModu) latteModunuAyarla(false);
+      altinAyarla(true); S.altinBulundu = true;
       duyuru("✨ ALTIN SEMAVER ✨<small>Bu modda XP iki katı</small>"); fanfar(); yagdir(70);
-      mesaj("✨ Gizli Altın Semaver'i buldun. Artık sıvı altın içiyorsun.");
-    } else {
-      altinAyarla(false);
-      mesaj("Altın semaver yeniden saklandı.");
-    }
-    basarimKontrol(); hud(); kaydet();
+      abi("Abi… altın semaveri nereden buldun? Kimseye söyleme.");
+    } else { altinAyarla(false); abi("Altın semaveri geri sakladım abi."); }
+    basarimKontrol(); hepsiniCiz(); kaydet();
   }
 });
 
 /* ================= başarımlar ================= */
 const BASARIMLAR = [
-  ["ilk",     "🍵", "İlk Yudum",          "İlk yudumunu al",                     () => S.toplamYudum >= 1],
-  ["b10",     "🥉", "Isınma Turu",        "10 bardak çay iç",                    () => S.bardak >= 10],
-  ["b50",     "🥈", "Ciddi Tiryaki",      "50 bardak çay iç",                    () => S.bardak >= 50],
-  ["b100",    "🥇", "Çay Canavarı",       "100 bardak çay iç",                   () => S.bardak >= 100],
-  ["combo10", "🔥", "Hızlı Höpürtü",      "10'luk kombo yap",                    () => S.enCombo >= 10],
-  ["combo25", "⚡", "Işık Hızında Çay",   "25'lik kombo yap",                    () => S.enCombo >= 25],
-  ["tavsan",  "🐰", "Tam Kıvamında",      "Tavşan kanı ile 10 bardak iç",        () => S.tavsanBardak >= 10],
-  ["komur",   "⚫", "Kalp Çarpıntısı",    "Kömür karası bir bardağı bitir",      () => S.komurBardak >= 1],
-  ["seker",   "🍬", "Şeker Koması",       "Tek bardağa 6 şeker at",              () => S.maxSekerBardak >= 6],
-  ["cayci",   "🛎️", "Müdavim",            "Çaycıyı 15 kez çağır",                () => S.cayci >= 15],
-  ["hain",    "☕", "Hain",               "İlk fincan kahveni bitir",            () => S.ihanet >= 1],
-  ["tovbe",   "🫖", "Tövbekâr",           "Kahveden çaya geri dön",              () => S.tovbe >= 1],
-  ["fal",     "🔮", "Falcı Müşterisi",    "3 kez falına baktır",                 () => S.fal >= 3],
-  ["altin",   "✨", "Altın Semaver",      "Gizli modu bul",                      () => S.altinBulundu],
-  ["semaver", "🏭", "Semaver Baronu",     "Semaveri 5. seviyeye çıkar",          () => S.semaver >= 5],
-  ["simit",   "🥯", "Simitçi",            "Simiti 3. seviyeye çıkar",            () => S.simit >= 3],
-  ["skin",    "💎", "Koleksiyoncu",       "Tüm bardak görünümlerini al",         () => S.skinler.length >= 4],
-  ["zengin",  "🍃", "Yaprak Zengini",     "Toplam 1000 yaprak kazan",            () => S.toplamYaprak >= 1000],
-  ["seri3",   "📅", "Sadık Tiryaki",      "3 gün üst üste gel",                  () => S.enSeri >= 3],
-  ["gece",    "🌙", "Gece Kuşu",          "Gece 00.00–05.00 arası çay iç",       () => !!S.geceCayi],
-  ["sabah",   "🌅", "Sabah Çayı",         "Sabah 06.00–09.00 arası çay iç",      () => !!S.sabahCayi],
-  ["sv10",    "👑", "On Numara",          "10. seviyeye ulaş",                   () => seviye() >= 10],
-  ["sv25",    "🌌", "Çay Tanrısı",        "25. seviyeye ulaş",                   () => seviye() >= 25]
+  ["ilk",     "🍵", "İlk Yudum",          "İlk yudumunu al",                  () => S.toplamYudum >= 1],
+  ["b10",     "🥉", "Isınma Turu",        "10 bardak çay iç",                 () => S.bardak >= 10],
+  ["b50",     "🥈", "Ciddi Tiryaki",      "50 bardak çay iç",                 () => S.bardak >= 50],
+  ["b100",    "🥇", "Çay Canavarı",       "100 bardak çay iç",                () => S.bardak >= 100],
+  ["combo10", "🔥", "Hızlı Höpürtü",      "x10 kombo yap",                    () => S.enCombo >= 10],
+  ["combo25", "⚡", "Işık Hızında Çay",   "x25 kombo yap",                    () => S.enCombo >= 25],
+  ["tavsan",  "🐰", "Tam Kıvamında",      "Tavşan kanı ile 10 bardak iç",     () => S.tavsanBardak >= 10],
+  ["komur",   "⚫", "Kalp Çarpıntısı",    "Kömür karası bir bardağı bitir",   () => S.komurBardak >= 1],
+  ["seri1",   "🔥", "Bardak Yandı",       "İlk günlük hedefini tamamla",      () => S.enSeri >= 1],
+  ["seri3",   "♨️", "Demlik Isındı",      "3 günlük seri yap",                () => S.enSeri >= 3],
+  ["seri7",   "📅", "Bir Haftalık Tiryaki","7 günlük seri yap",               () => S.enSeri >= 7],
+  ["seri30",  "🏅", "Bir Ay Kesintisiz",  "30 günlük seri yap",               () => S.enSeri >= 30],
+  ["termos",  "🧊", "Sıcak Tuttu",        "Bir termos serini kurtarsın",      () => S.termosKullanilan >= 1],
+  ["sandik",  "📦", "Görev Adamı",        "5 günlük sandık aç",               () => S.sandikSayisi >= 5],
+  ["cift",    "⚡", "Son Sürat Semaver",  "Çifte Demleme kullan",             () => S.ciftKullanilan >= 1],
+  ["hain",    "🥛", "Hain",               "İlk latteni bitir",                () => S.ihanet >= 1],
+  ["latte5",  "💻", "Plaza Çalışanı",     "5 latte bitir",                    () => S.ihanet >= 5],
+  ["tovbe",   "🫖", "Tövbekâr",           "Latteden çaya geri dön",           () => S.tovbe >= 1],
+  ["altin",   "✨", "Altın Semaver",      "Gizli modu bul",                   () => S.altinBulundu],
+  ["semaver", "🏭", "Semaver Baronu",     "Semaveri 5. seviyeye çıkar",       () => S.semaver >= 5],
+  ["simit",   "🥯", "Simitçi",            "Simiti 3. seviyeye çıkar",         () => S.simit >= 3],
+  ["skin",    "💎", "Koleksiyoncu",       "Tüm bardak görünümlerini al",      () => S.skinler.length >= 4],
+  ["zengin",  "🍃", "Yaprak Zengini",     "Toplam 1000 yaprak kazan",         () => S.toplamYaprak >= 1000],
+  ["gece",    "🌙", "Gece Kuşu",          "Gece 00.00–05.00 arası çay iç",    () => !!S.geceCayi],
+  ["sabah",   "🌅", "Sabah Çayı",         "Sabah 06.00–09.00 arası çay iç",   () => !!S.sabahCayi],
+  ["sv10",    "👑", "On Numara",          "10. seviyeye ulaş",                () => seviye() >= 10],
+  ["sv25",    "🌌", "Çay Tanrısı",        "25. seviyeye ulaş",                () => seviye() >= 25]
 ];
 let basarimHazir = false;
 function basarimKontrol(){
@@ -1057,58 +1226,87 @@ function basarimKontrol(){
       if (basarimHazir){ yaprakVer(25); tost(ik, "BAŞARIM AÇILDI · +25 🍃", ad, ac); }
     }
   }
-  basarimCiz();
 }
 function basarimCiz(){
   let acik = 0;
   const h = BASARIMLAR.map(([id, ik, ad, ac]) => {
-    const var_ = !!S.basarim[id]; if (var_) acik++;
-    return '<div class="bas-k' + (var_ ? "" : " kilitli") + '"><span class="ik">' + (var_ ? ik : "🔒") + '</span><b>' + ad + '</b>' + ac + '</div>';
+    const v = !!S.basarim[id]; if (v) acik++;
+    return '<div class="bas-k' + (v ? "" : " kilitli") + '"><span class="ik">' + (v ? ik : "🔒") + '</span><b>' + ad + '</b>' + ac + '</div>';
   }).join("");
   if ($("basarimlar").innerHTML !== h) $("basarimlar").innerHTML = h;
   $("basIlerleme").textContent = acik + " / " + BASARIMLAR.length + " başarım açıldı";
 }
 
+/* ================= çizim ================= */
+function hepsiniCiz(){
+  const L = seviye(), bas = lvlBas(L), son = lvlBas(L + 1);
+  $("lvSayi").textContent = L;
+  $("hudRutbe").textContent = rutbe(L);
+  $("xpYazi").textContent = (S.xp - bas) + " / " + (son - bas) + " XP";
+  $("xpBar").style.width = ((S.xp - bas) / (son - bas) * 100) + "%";
+  const yandi = bugunYandiMi();
+  $("cipSeri").className = "cip cip-seri" + (yandi ? " yandi" : "");
+  $("cipSeri").innerHTML = '<span class="sIk">' + seriIkonu(15) + '</span>' + S.seri;
+  $("cipYaprak").textContent = "🍃 " + bicim(S.yaprak);
+  $("cipAltin").textContent = "🪙 " + S.altin;
+  $("cipTermos").innerHTML = termosIkonu + " " + S.termos;
+  // seri kartı
+  $("seriBuyuk").className = "seriBuyuk" + (yandi ? " yandi" : "");
+  $("seriKartIk").className = "sIk" + (yandi ? " yandi" : "");
+  $("seriKartSayi").textContent = S.seri;
+  const g = gunluk(), v = Math.min(g.bardak, S.hedef);
+  $("seriKartYazi").innerHTML = "<b>günlük seri</b>" + (yandi ? "Bugün bardağın yandı! 🔥 Yarın da gel." : "Bugün " + (S.hedef - v) + " bardak daha iç, bardağın yansın.");
+  $("haftaKart").innerHTML = haftaHTML();
+  $("hedefBar").style.width = (v / S.hedef * 100) + "%";
+  $("hedefYazi").textContent = "Bugün: " + g.bardak + " / " + S.hedef + " bardak" + (yandi ? " ✅" : "");
+  $("hedefSec").innerHTML = HEDEFLER.map(([n, ad]) => '<button data-h="' + n + '" class="' + (S.hedef === n ? "sec" : "") + '">' + ad + " · " + n + ' bardak</button>').join("");
+  $("termosBilgi").innerHTML = "Termosların: " + S.termos + "/" + MAX_TERMOS + " · En uzun seri: " + S.enSeri + " gün";
+  gorevCiz(); dukkanCiz(); basarimCiz();
+  // latte, istatistik, sertifika
+  $("ihanet").textContent = S.ihanet ? "Kayıtlı latte ihaneti: " + S.ihanet + (S.ihanet > 9 ? " (artık plaza çalışanısın)" : "") : "Kayıtlı latte ihaneti: 0 (sicilin temiz)";
+  $("istat").innerHTML = [
+    [S.bardak, "bardak çay"], [S.toplamYudum, "yudum"], [S.enCombo, "en yüksek kombo"],
+    [bicim(S.xp), "toplam XP"], [S.enSeri + " gün", "en uzun seri"], [S.ihanet, "latte ihaneti"]
+  ].map(([b, s]) => "<div><b>" + b + "</b><small>" + s + "</small></div>").join("");
+  $("sertKim").textContent = ISIM; $("sertSayi").textContent = S.bardak; $("sertSeri").textContent = S.enSeri;
+  $("sertSv").textContent = L; $("sertUnvan").textContent = "“" + rutbe(L) + "”";
+}
+
 /* ================= sıfırla ================= */
 $("sifirla").addEventListener("click", () => {
-  if (confirm("Tüm ilerleme (XP, yaprak, başarımlar) silinecek. Emin misin?")){
-    try{ localStorage.removeItem("cay_oyun"); }catch(e){}
+  if (confirm("Tüm ilerleme (XP, seri, altın, başarımlar) silinecek. Emin misin?")){
+    try{ localStorage.removeItem("cay_oyun2"); }catch(e){}
     location.reload();
   }
 });
 
-/* ================= semaver (pasif gelir) ================= */
-let tik = 0;
+/* ================= saniyelik döngü ================= */
+let tik = 0, sonGun = bugun();
 setInterval(() => {
-  if (S.semaver > 0){
-    S.yaprak += S.semaver; S.toplamYaprak += S.semaver;
-    $("yaprak").textContent = "🍃 " + bicim(S.yaprak);
-    dukkanCiz();
-    if (++tik % 5 === 0){ basarimKontrol(); kaydet(); }
-  }
+  // gün değiştiyse (gece yarısı açık kaldıysa)
+  if (bugun() !== sonGun){ sonGun = bugun(); seriKontrol(false); gunluk(); hepsiniCiz(); kaydet(); }
+  if (S.semaver > 0){ S.yaprak += S.semaver; S.toplamYaprak += S.semaver; $("cipYaprak").textContent = "🍃 " + bicim(S.yaprak); }
+  const c = $("cipCift");
+  if (ciftAktif()){
+    const kalan = Math.ceil((S.ciftBitis - Date.now())/1000);
+    c.classList.add("aktif"); c.textContent = "⚡ 2x " + Math.floor(kalan/60) + ":" + String(kalan%60).padStart(2,"0");
+  } else if (c.classList.contains("aktif")){ c.classList.remove("aktif"); dukkanCiz(); abi("Çifte demleme bitti abi, semaver normale döndü."); }
+  if (++tik % 5 === 0){ dukkanCiz(); basarimKontrol(); kaydet(); }
 }, 1000);
 
 /* ================= açılış ================= */
 (function acilis(){
-  // günlük seri
-  const bugun = new Date().toDateString();
-  if (S.sonGun !== bugun){
-    const dun = new Date(Date.now() - 864e5).toDateString();
-    S.seri = (S.sonGun === dun) ? S.seri + 1 : 1;
-    if (S.seri > S.enSeri) S.enSeri = S.seri;
-    const ilkGiris = !S.sonGun;
-    S.sonGun = bugun;
-    const bonus = Math.min(10 * S.seri, 100);
-    yaprakVer(bonus);
-    setTimeout(() => tost("📅", ilkGiris ? "HOŞ GELDİN" : "GÜNLÜK ÇAY BONUSU", "+" + bonus + " 🍃",
-      ilkGiris ? "İmparatorluğa katıldın. İlk çayın bizden." : S.seri + " gündür seri devam ediyor!"), 900);
-  }
-  S.kahveYudum = 0;  // sayfa açılınca fincan dolu başlar
+  seriKontrol(true);
+  gunluk();
+  S.latteYudum = 0;
   if (S.yudum >= YUDUM_BARDAK) S.yudum = 0;
   $("sertTarih").textContent = new Date().toLocaleDateString("tr-TR", {day:"numeric", month:"long", year:"numeric"});
-  demUygula(); skinUygula(); cayDolulugu(); kahveDolulugu(); yudumlariCiz();
+  demUygula(); skinUygula(); cayDolulugu(); latteDolulugu(); yudumlariCiz();
   basarimKontrol(); basarimHazir = true;
-  hud(); kaydet();
+  hepsiniCiz(); kaydet();
+  if (!S.toplamYudum) abi("Hoş geldin " + ISIM + " abi! Bardağa dokun, iç. Günde " + S.hedef + " bardak içersen serin başlar.");
+  else if (!bugunYandiMi()) abi("Hoş geldin abi! Bugün " + (S.hedef - Math.min(gunluk().bardak, S.hedef)) + " bardak daha içersen bardağın yanar.");
+  else abi("Bugünkü hedef tamam abi, ama bir çay daha kimseye zarar vermez.");
   setTimeout(() => yagdir(18), 400);
 })();
 </script>
